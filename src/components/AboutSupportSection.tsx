@@ -49,10 +49,10 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-          className="flex flex-col justify-between rounded-[26px] border-[2.5px] border-[#111111] bg-[#FFFDF7] p-6 nb-shadow-md sm:p-8"
+          className="flex flex-col justify-between rounded-[26px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-6 sm:p-8"
         >
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#E5D9FF] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#111111] nb-shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-[#E5D9FF] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#111111]">
               <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
               BUILT BY A STUDENT
             </span>
@@ -74,7 +74,7 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="nb-press inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] nb-shadow-sm sm:text-sm"
+              className="nb-press inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
             >
               <GitHubIcon className="h-4 w-4" />
               GitHub
@@ -84,7 +84,7 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
-              className="nb-press inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FFD6E4] px-5 py-2.5 font-display text-xs font-bold text-[#111111] nb-shadow-sm sm:text-sm"
+              className="nb-press inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-[#FFD6E4] px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
             >
               <InstagramIcon className="h-4 w-4" />
               Instagram
@@ -99,10 +99,10 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ type: 'spring', stiffness: 240, damping: 24, delay: 0.06 }}
-          className="flex scroll-mt-28 flex-col justify-between rounded-[26px] border-[2.5px] border-[#111111] bg-[#FFFDF7] p-6 nb-shadow-md sm:p-8"
+          className="flex scroll-mt-28 flex-col justify-between rounded-[26px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-6 sm:p-8"
         >
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFD6E4] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#111111] nb-shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-[#FFD6E4] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#111111]">
               <Heart className="h-3.5 w-3.5" strokeWidth={2.5} />
               READY TO EXPLORE?
             </span>
@@ -123,7 +123,7 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
               <a
                 href={latest.downloadUrl}
                 onClick={() => notifyDownload(latest)}
-                className="nb-press inline-flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-[#111111] bg-white px-5 py-3 font-display text-xs font-bold text-[#111111] nb-shadow-sm sm:text-sm"
+                className="nb-press inline-flex flex-1 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-white px-5 py-3 font-display text-xs font-bold text-[#111111] sm:text-sm"
               >
                 <Download className="h-4 w-4" strokeWidth={2.5} />
                 Download App
@@ -133,7 +133,7 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
                 href={COFFEE_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="nb-press inline-flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-[#111111] bg-[#FDE047] px-5 py-3 font-display text-xs font-bold text-[#111111] nb-shadow-sm sm:text-sm"
+                className="nb-press inline-flex flex-1 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-[#FDE047] px-5 py-3 font-display text-xs font-bold text-[#111111] sm:text-sm"
               >
                 <Coffee className="h-4 w-4" strokeWidth={2.5} />
                 Buy Me a Coffee
@@ -144,7 +144,7 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
             <button
               type="button"
               onClick={handleCopyUpi}
-              className={`nb-press flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#111111] px-5 py-3 font-display text-xs font-bold text-[#111111] nb-shadow-sm sm:text-sm ${
+              className={`nb-press flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[#111111] px-5 py-3 font-display text-xs font-bold text-[#111111] sm:text-sm ${
                 copied ? 'bg-[#D7F9E9]' : 'bg-[#E5D9FF]'
               }`}
             >

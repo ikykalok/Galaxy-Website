@@ -237,7 +237,7 @@ export function VirtualGalaxyPhone({
       <motion.div
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -left-2 top-24 z-20 hidden rounded-full border-[2.5px] border-[#111111] bg-[#FFE566] px-4 py-2 text-xs font-bold text-[#111111] nb-shadow lg:flex lg:items-center lg:gap-1.5"
+        className="pointer-events-none absolute -left-2 top-24 z-20 hidden rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-4 py-2 text-xs font-bold text-[#111111] lg:flex lg:items-center lg:gap-1.5"
       >
         <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
         Tap any photo to zoom & edit
@@ -246,7 +246,7 @@ export function VirtualGalaxyPhone({
       <motion.div
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-        className="pointer-events-none absolute -right-2 top-52 z-20 hidden rounded-full border-[2.5px] border-[#111111] bg-[#E5D9FF] px-4 py-2 text-xs font-bold text-[#111111] nb-shadow lg:flex lg:items-center lg:gap-1.5"
+        className="pointer-events-none absolute -right-2 top-52 z-20 hidden rounded-full border-[1.5px] border-[#111111] bg-[#E5D9FF] px-4 py-2 text-xs font-bold text-[#111111] lg:flex lg:items-center lg:gap-1.5"
       >
         <Moon className="h-3.5 w-3.5" strokeWidth={2.5} />
         Try Dark Mode inside
@@ -255,7 +255,7 @@ export function VirtualGalaxyPhone({
       <motion.div
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        className="pointer-events-none absolute -left-4 bottom-32 z-20 hidden rounded-full border-[2.5px] border-[#111111] bg-[#D7F9E9] px-4 py-2 text-xs font-bold text-[#111111] nb-shadow lg:flex lg:items-center lg:gap-1.5"
+        className="pointer-events-none absolute -left-4 bottom-32 z-20 hidden rounded-full border-[1.5px] border-[#111111] bg-[#D7F9E9] px-4 py-2 text-xs font-bold text-[#111111] lg:flex lg:items-center lg:gap-1.5"
       >
         <Lock className="h-3.5 w-3.5" strokeWidth={2.5} />
         Vault PIN: 1234
@@ -266,11 +266,11 @@ export function VirtualGalaxyPhone({
         initial={{ opacity: 0, y: 28, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 220, damping: 24, delay: 0.15 }}
-        className="relative mx-auto w-full max-w-[370px] rounded-[44px] border-[3.5px] border-[#111111] bg-[#18181B] p-2.5 nb-shadow-lg sm:max-w-[390px]"
+        className="relative mx-auto w-full max-w-[370px] rounded-[44px] border-[1.5px] border-[#111111] bg-[#18181B] p-2.5 sm:max-w-[390px]"
       >
         {/* Inner Phone Screen */}
         <div
-          className={`relative flex h-[690px] w-full flex-col overflow-hidden rounded-[34px] border-2 border-[#111111] transition-colors duration-300 ${bgMain}`}
+          className={`relative flex h-[690px] w-full flex-col overflow-hidden rounded-[34px] border-[1.5px] border-[#111111] transition-colors duration-300 ${bgMain}`}
         >
           {/* Android Status Bar */}
           <div className="flex shrink-0 items-center justify-between px-5 pt-3 pb-2 text-[11px] font-bold">
@@ -390,7 +390,7 @@ export function VirtualGalaxyPhone({
                         <img
                           src="/galaxy-logo.png"
                           alt="Galaxy logo"
-                          className="h-10 w-10 rounded-xl border-2 border-[#111111] object-cover"
+                          className="h-10 w-10 rounded-xl border-[1.5px] border-[#111111] object-cover"
                         />
                         <div>
                           <span className="inline-block rounded-full bg-[#3B4261] px-2 py-0.5 text-[10px] font-bold text-white">
@@ -567,7 +567,7 @@ export function VirtualGalaxyPhone({
                     <button
                       type="button"
                       onClick={() => setShowNewAlbumModal(true)}
-                      className={`flex aspect-square flex-col items-center justify-center rounded-2xl border-2 border-dashed ${
+                      className={`flex aspect-square flex-col items-center justify-center rounded-2xl border-[1.5px] border-dashed ${
                         darkMode ? 'border-white/20' : 'border-black/20'
                       }`}
                     >
@@ -699,7 +699,7 @@ export function VirtualGalaxyPhone({
           {/* Floating Pill Bottom Navigation (Matches screenshot 2.png & 3.png) */}
           <div className="pointer-events-none absolute bottom-4 left-0 right-0 flex justify-center px-5">
             <div
-              className={`pointer-events-auto flex w-full max-w-[260px] items-center justify-between rounded-full border border-[#111111]/15 p-1.5 shadow-lg backdrop-blur-md ${
+              className={`pointer-events-auto flex w-full max-w-[260px] items-center justify-between rounded-full border border-[#111111]/15 p-1.5  backdrop-blur-md ${
                 darkMode ? 'bg-[#22222B]/90' : 'bg-[#ECEDF2]/95'
               }`}
             >
@@ -740,7 +740,7 @@ export function VirtualGalaxyPhone({
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 12 }}
-                className="absolute bottom-20 left-4 right-4 z-30 rounded-xl border-2 border-[#111111] bg-[#FFE566] px-3 py-2 text-center text-xs font-bold text-[#111111] nb-shadow-sm"
+                className="absolute bottom-20 left-4 right-4 z-30 rounded-xl border-[1.5px] border-[#111111] bg-[#FFE566] px-3 py-2 text-center text-xs font-bold text-[#111111]"
               >
                 {phoneBanner}
               </motion.div>
@@ -1249,7 +1249,7 @@ export function VirtualGalaxyPhone({
                           }
                         }}
                         placeholder="••••"
-                        className={`w-32 rounded-xl border-2 border-[#111111]/20 px-3 py-2 text-center font-display text-lg tracking-widest outline-none ${bgSurface}`}
+                        className={`w-32 rounded-xl border-[1.5px] border-[#111111]/20 px-3 py-2 text-center font-display text-lg tracking-widest outline-none ${bgSurface}`}
                       />
                     </div>
                   ) : (
@@ -1337,7 +1337,7 @@ export function VirtualGalaxyPhone({
         <a
           href={latest.downloadUrl}
           onClick={() => notifyDownload(latest)}
-          className="nb-press inline-flex items-center gap-2.5 rounded-full border-[2.5px] border-[#111111] bg-[#FFE566] px-7 py-3.5 font-display text-sm font-bold text-[#111111] nb-shadow sm:text-base"
+          className="nb-press inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-7 py-3.5 font-display text-sm font-bold text-[#111111] sm:text-base"
         >
           <Download className="h-4 w-4" strokeWidth={2.5} />
           Download Full Android App ({latest.version})

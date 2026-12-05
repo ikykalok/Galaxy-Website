@@ -78,12 +78,12 @@ function GalaxyAppShell() {
               initial={{ scale: 0.75, rotate: -6 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-              className="flex flex-col items-center gap-3 rounded-3xl border-[3px] border-[#111111] bg-[#FFFDF7] px-8 py-6 nb-shadow-lg"
+              className="flex flex-col items-center gap-3 rounded-3xl border-[1.5px] border-[#111111] bg-[#FFFDF7] px-8 py-6"
             >
               <img
                 src="/galaxy-logo.png"
                 alt="Galaxy Logo"
-                className="h-16 w-16 rounded-2xl border-[2.5px] border-[#111111] object-cover"
+                className="h-16 w-16 rounded-2xl border-[1.5px] border-[#111111] object-cover"
               />
               <span className="font-display text-2xl font-bold tracking-tight text-[#111111]">
                 Galaxy

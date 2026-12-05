@@ -46,14 +46,14 @@ export function TermsConditions({
       <button
         type="button"
         onClick={() => onNavigate('/')}
-        className="nb-press inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] nb-shadow-sm sm:text-sm"
+        className="nb-press inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
       >
         <ArrowLeft className="h-4 w-4" strokeWidth={2.5} />
         Back to Home
       </button>
 
-      <div className="mt-6 rounded-[28px] border-[2.5px] border-[#111111] bg-[#FFFDF7] p-6 nb-shadow-md sm:p-8">
-        <span className="inline-block rounded-full border-2 border-[#111111] bg-[#FFF3B0] px-3.5 py-1 text-xs font-bold text-[#111111]">
+      <div className="mt-6 rounded-[28px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-6 sm:p-8">
+        <span className="inline-block rounded-full border-[1.5px] border-[#111111] bg-[#FFF3B0] px-3.5 py-1 text-xs font-bold text-[#111111]">
           LAST UPDATED: DECEMBER 2026
         </span>
         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
@@ -70,9 +70,9 @@ export function TermsConditions({
             return (
               <div
                 key={item.title}
-                className={`rounded-[22px] border-[2.5px] border-[#111111] p-5 nb-shadow ${item.pastel}`}
+                className={`rounded-[22px] border-[1.5px] border-[#111111] p-5 ${item.pastel}`}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#111111] bg-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border-[1.5px] border-[#111111] bg-white">
                   <Icon className="h-5 w-5 text-[#111111]" strokeWidth={2.4} />
                 </div>
                 <h2 className="mt-4 font-display text-lg font-bold text-[#111111]">
@@ -86,7 +86,7 @@ export function TermsConditions({
           })}
         </div>
 
-        <div className="mt-6 rounded-2xl border-2 border-[#111111] bg-white p-5">
+        <div className="mt-6 rounded-2xl border-[1.5px] border-[#111111] bg-white p-5">
           <p className="font-display text-sm font-bold text-[#111111]">
             Support & Issue Reporting
           </p>

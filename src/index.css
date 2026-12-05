@@ -29,54 +29,35 @@
   }
 }
 
-/* Subtle Neo-Brutalist dot-grid canvas */
+/* Subtle dot-grid canvas */
 .nb-dot-bg {
   background-color: #faf8f3;
-  background-image: radial-gradient(#11111120 1.25px, transparent 1.25px);
+  background-image: radial-gradient(#11111118 1.15px, transparent 1.15px);
   background-size: 24px 24px;
 }
 
-/* Neo-Brutalist tactile button & card helpers */
-.nb-shadow-sm {
-  box-shadow: 3px 3px 0px #111111;
-}
-
-.nb-shadow {
-  box-shadow: 4px 4px 0px #111111;
-}
-
-.nb-shadow-md {
-  box-shadow: 6px 6px 0px #111111;
-}
-
-.nb-shadow-lg {
-  box-shadow: 8px 8px 0px #111111;
-}
-
+/* Clean flat tactile button & card interactions (no offset shadows) */
 .nb-press {
   transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 140ms ease;
+    background-color 140ms ease,
+    opacity 140ms ease;
 }
 
 .nb-press:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #111111;
+  transform: translateY(-1.5px);
 }
 
 .nb-press:active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0px #111111;
+  transform: scale(0.98);
 }
 
 .nb-card-lift {
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 180ms ease;
 }
 
 .nb-card-lift:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 8px 8px 0px #111111;
+  transform: translateY(-2px);
 }
 
 /* Custom thin scrollbar for virtual phone */

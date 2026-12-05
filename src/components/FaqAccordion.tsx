@@ -22,7 +22,7 @@ export function FaqAccordion() {
         transition={{ type: 'spring', stiffness: 240, damping: 24 }}
         className="text-center"
       >
-        <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#D6EEFF] px-4 py-1 text-xs font-bold text-[#111111] nb-shadow-sm">
+        <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-[#D6EEFF] px-4 py-1 text-xs font-bold text-[#111111]">
           <HelpCircle className="h-3.5 w-3.5" strokeWidth={2.5} />
           QUESTIONS & STRAIGHT ANSWERS
         </span>
@@ -50,7 +50,7 @@ export function FaqAccordion() {
                 damping: 22,
                 delay: idx * 0.04,
               }}
-              className={`overflow-hidden rounded-[22px] border-[2.5px] border-[#111111] transition-colors duration-200 nb-shadow ${
+              className={`overflow-hidden rounded-[22px] border-[1.5px] border-[#111111] transition-colors duration-200 ${
                 isOpen ? item.accent : 'bg-white'
               }`}
             >
@@ -67,7 +67,7 @@ export function FaqAccordion() {
                 <motion.span
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#111111] transition-colors ${
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#111111] transition-colors ${
                     isOpen ? 'bg-[#FFE566]' : 'bg-[#FAF8F3]'
                   }`}
                 >
@@ -88,7 +88,7 @@ export function FaqAccordion() {
                     }}
                     className="overflow-hidden"
                   >
-                    <div className="border-t-2 border-[#111111]/15 px-5 pb-5 pt-3.5 sm:px-6">
+                    <div className="border-t-[1.5px] border-[#111111]/15 px-5 pb-5 pt-3.5 sm:px-6">
                       <p className="text-sm font-medium leading-relaxed text-[#222222] sm:text-base">
                         {item.answer}
                       </p>

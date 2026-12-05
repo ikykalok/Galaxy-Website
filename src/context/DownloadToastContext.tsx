@@ -59,10 +59,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-            className="fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl border-[2.5px] border-[#111111] bg-[#FFE566] p-4 nb-shadow-md"
+            className="fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl border-[1.5px] border-[#111111] bg-[#FFE566] p-4"
           >
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-white">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-[#111111] bg-white">
                 {toast.kind === 'download' ? (
                   <Download className="h-5 w-5 text-[#111111]" strokeWidth={2.5} />
                 ) : (
@@ -92,7 +92,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setToast(null)}
                 aria-label="Close notification"
-                className="rounded-lg border-2 border-[#111111] bg-white p-1 text-[#111111] hover:bg-[#FAF8F3]"
+                className="rounded-lg border-[1.5px] border-[#111111] bg-white p-1 text-[#111111] hover:bg-[#FAF8F3]"
               >
                 <X className="h-3.5 w-3.5" strokeWidth={2.5} />
               </button>

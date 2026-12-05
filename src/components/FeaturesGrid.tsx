@@ -75,7 +75,7 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
         transition={{ type: 'spring', stiffness: 240, damping: 24 }}
         className="text-center"
       >
-        <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFD6E4] px-4 py-1 text-xs font-bold text-[#111111] nb-shadow-sm">
+        <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-[#FFD6E4] px-4 py-1 text-xs font-bold text-[#111111]">
           <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
           18 REAL FEATURES FROM SOURCE
         </span>
@@ -97,9 +97,9 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`nb-press rounded-full border-2 border-[#111111] px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+              className={`nb-press rounded-full border-[1.5px] border-[#111111] px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
                 active
-                  ? 'bg-[#FFE566] text-[#111111] nb-shadow-sm'
+                  ? 'bg-[#FFE566] text-[#111111]'
                   : 'bg-white text-[#111111]/80 hover:bg-[#FFF3B0]'
               }`}
             >
@@ -131,11 +131,11 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
                   damping: 22,
                   delay: Math.min(idx * 0.03, 0.25),
                 }}
-                className={`nb-card-lift flex flex-col justify-between rounded-[22px] border-[2.5px] border-[#111111] p-5 nb-shadow ${feature.pastel}`}
+                className={`nb-card-lift flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#111111] p-5 ${feature.pastel}`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-[#111111] bg-white nb-shadow-sm">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-[1.5px] border-[#111111] bg-white">
                       <Icon className="h-5 w-5 text-[#111111]" strokeWidth={2.4} />
                     </div>
                     <span className="rounded-full border border-[#111111] bg-white/80 px-2.5 py-0.5 text-[10px] font-bold text-[#111111]">
@@ -162,13 +162,13 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-        className="mt-12 flex flex-col items-center justify-between gap-5 rounded-[26px] border-[2.5px] border-[#111111] bg-[#E5D9FF] p-6 text-center nb-shadow-md sm:flex-row sm:p-8 sm:text-left"
+        className="mt-12 flex flex-col items-center justify-between gap-5 rounded-[26px] border-[1.5px] border-[#111111] bg-[#E5D9FF] p-6 text-center sm:flex-row sm:p-8 sm:text-left"
       >
         <div className="flex items-center gap-4">
           <img
             src="/galaxy-logo.png"
             alt="Galaxy logo"
-            className="hidden h-14 w-14 shrink-0 rounded-2xl border-[2.5px] border-[#111111] object-cover nb-shadow-sm sm:block"
+            className="hidden h-14 w-14 shrink-0 rounded-2xl border-[1.5px] border-[#111111] object-cover sm:block"
           />
           <div>
             <p className="font-display text-xl font-bold text-[#111111] sm:text-2xl">
@@ -185,7 +185,7 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
           <a
             href={latest.downloadUrl}
             onClick={() => notifyDownload(latest)}
-            className="nb-press inline-flex items-center gap-2 rounded-full border-[2.5px] border-[#111111] bg-[#FFE566] px-6 py-3 font-display text-sm font-bold text-[#111111] nb-shadow"
+            className="nb-press inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-6 py-3 font-display text-sm font-bold text-[#111111]"
           >
             <Download className="h-4 w-4" strokeWidth={2.5} />
             Download APK
@@ -194,7 +194,7 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
             href={GITHUB_RELEASES_URL}
             target="_blank"
             rel="noreferrer"
-            className="nb-press inline-flex items-center gap-1.5 rounded-full border-[2.5px] border-[#111111] bg-white px-5 py-3 font-display text-sm font-bold text-[#111111] nb-shadow"
+            className="nb-press inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-white px-5 py-3 font-display text-sm font-bold text-[#111111]"
           >
             Releases
             <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.5} />
