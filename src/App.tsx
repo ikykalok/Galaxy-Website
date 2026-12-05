@@ -81,7 +81,7 @@ function GalaxyAppShell() {
               className="flex flex-col items-center gap-3 rounded-3xl border-[1.5px] border-[#111111] bg-[#FFFDF7] px-8 py-6"
             >
               <img
-                src="/galaxy-logo.png"
+                src="/galaxy-logo.jpg"
                 alt="Galaxy Logo"
                 className="h-16 w-16 rounded-2xl border-[1.5px] border-[#111111] object-cover"
               />

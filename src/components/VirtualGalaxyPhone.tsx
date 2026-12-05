@@ -277,7 +277,7 @@ export function VirtualGalaxyPhone({
             <div className="flex items-center gap-1.5">
               <span>18:20</span>
               <img
-                src="/galaxy-logo.png"
+                src="/galaxy-logo.jpg"
                 alt="Galaxy status icon"
                 className="h-3.5 w-3.5 rounded-sm border border-[#111111]/40 object-cover"
               />
@@ -388,7 +388,7 @@ export function VirtualGalaxyPhone({
                     >
                       <div className="flex items-center gap-3">
                         <img
-                          src="/galaxy-logo.png"
+                          src="/galaxy-logo.jpg"
                           alt="Galaxy logo"
                           className="h-10 w-10 rounded-xl border-[1.5px] border-[#111111] object-cover"
                         />

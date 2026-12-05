@@ -11,7 +11,7 @@ export function Footer({
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="flex items-center gap-2.5">
             <img
-              src="/galaxy-logo.png"
+              src="/galaxy-logo.jpg"
               alt="Galaxy logo"
               className="h-7 w-7 rounded-lg border-[1.5px] border-[#111111] object-cover"
             />
