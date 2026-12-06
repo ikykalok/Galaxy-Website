@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Calendar,
   ChevronRight,
   Clock,
   Download,
   List,
+  Plus,
   User,
 } from 'lucide-react'
 import type { RoutePath } from '../components/Navbar'
@@ -73,7 +75,17 @@ export function BlogPostPage({
   const [post, setPost] = useState<CompiledBlogPost | null>(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
+  const [activeHeading, setActiveHeading] = useState<string>('')
+  const [tocOpenMobile, setTocOpenMobile] = useState(false)
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0)
   const { notifyDownload } = useAppToast()
+
+  const { scrollYProgress } = useScroll()
+  const readProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  })
 
   useEffect(() => {
     let active = true
@@ -101,7 +113,7 @@ export function BlogPostPage({
     }
   }, [slug])
 
-  // Update SEO Head tags & JSON-LD structured data
+  // Update SEO Head tags
   useEffect(() => {
     if (!post) return
     document.title = `${post.title} | Galaxy Blog`
@@ -118,6 +130,30 @@ export function BlogPostPage({
       document.head.appendChild(link)
     }
     link.setAttribute('href', canonicalUrl)
+  }, [post])
+
+  // Active TOC heading observer
+  useEffect(() => {
+    if (!post || post.toc.length === 0) return
+    const headings = post.toc
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => Boolean(el))
+
+    if (headings.length === 0) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveHeading(entry.target.id)
+            break
+          }
+        }
+      },
+      { rootMargin: '-96px 0px -65% 0px', threshold: 0.1 }
+    )
+
+    for (const h of headings) observer.observe(h)
+    return () => observer.disconnect()
   }, [post])
 
   const handleContentClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -168,6 +204,7 @@ export function BlogPostPage({
       description: post.description,
       datePublished: post.publishedAt,
       dateModified: post.updatedAt,
+      wordCount: post.wordCount,
       author: {
         '@type': 'Person',
         name: post.author,
@@ -214,6 +251,12 @@ export function BlogPostPage({
       transition={{ duration: 0.22 }}
       className="mx-auto w-full max-w-5xl px-4 pt-10 pb-12"
     >
+      {/* Reading Progress Bar */}
+      <motion.div
+        style={{ scaleX: readProgress }}
+        className="fixed left-0 right-0 top-0 z-50 h-1 origin-left bg-[#E5D9FF]"
+      />
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -248,6 +291,53 @@ export function BlogPostPage({
         <span className="truncate text-[#111111]">{post.title}</span>
       </nav>
 
+      {/* Mobile Collapsible TOC */}
+      {post.toc.length > 0 && (
+        <div className="mt-4 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setTocOpenMobile((o) => !o)}
+            className="flex w-full items-center justify-between rounded-2xl border-[1.5px] border-[#111111] bg-white px-4 py-3 font-display text-xs font-bold text-[#111111]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <List className="h-4 w-4" /> Table of Contents ({post.toc.length})
+            </span>
+            <Plus
+              className={`h-4 w-4 transition-transform ${
+                tocOpenMobile ? 'rotate-45' : ''
+              }`}
+            />
+          </button>
+          <AnimatePresence>
+            {tocOpenMobile && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                className="overflow-hidden"
+              >
+                <ul className="mt-2 space-y-1.5 rounded-2xl border-[1.5px] border-[#111111] bg-white p-4 text-xs font-medium text-[#444444]">
+                  {post.toc.map((item) => (
+                    <li
+                      key={item.id}
+                      className={item.level === 3 ? 'pl-3' : ''}
+                    >
+                      <a
+                        href={`#${item.id}`}
+                        onClick={() => setTocOpenMobile(false)}
+                        className="block rounded-lg px-2 py-1 hover:bg-[#FFF3B0] hover:text-[#111111]"
+                      >
+                        {item.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
+
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_270px]">
         {/* Main Article Card */}
         <article className="min-w-0 rounded-[28px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-6 sm:p-9">
@@ -257,6 +347,9 @@ export function BlogPostPage({
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555]">
               <Clock className="h-3.5 w-3.5" /> {post.readingTime} min read
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555]">
+              <BookOpen className="h-3.5 w-3.5" /> {post.wordCount.toLocaleString()} words
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555]">
               <Calendar className="h-3.5 w-3.5" /> Updated {post.updatedAt}
@@ -282,6 +375,66 @@ export function BlogPostPage({
             className="blog-prose"
             dangerouslySetInnerHTML={{ __html: post.html }}
           />
+
+          {/* Interactive FAQ Accordion from Frontmatter */}
+          {post.faq?.length > 0 && (
+            <section className="mt-10 border-t-[1.5px] border-[#111111]/15 pt-7">
+              <h2 className="font-display text-2xl font-bold text-[#111111]">
+                Frequently Asked Questions
+              </h2>
+              <div className="mt-4 space-y-3">
+                {post.faq.map((item, idx) => {
+                  const isOpen = openFaqIdx === idx
+                  return (
+                    <div
+                      key={item.question}
+                      className={`overflow-hidden rounded-2xl border-[1.5px] border-[#111111] transition-colors ${
+                        isOpen ? 'bg-[#FFF3B0]' : 'bg-white'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenFaqIdx((curr) => (curr === idx ? null : idx))
+                        }
+                        className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
+                      >
+                        <span className="font-display text-sm font-bold text-[#111111] sm:text-base">
+                          {item.question}
+                        </span>
+                        <motion.span
+                          animate={{ rotate: isOpen ? 45 : 0 }}
+                          transition={{
+                            type: 'spring',
+                            stiffness: 320,
+                            damping: 24,
+                          }}
+                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#111111] bg-white"
+                        >
+                          <Plus className="h-3.5 w-3.5 text-[#111111]" />
+                        </motion.span>
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="overflow-hidden"
+                          >
+                            <p className="border-t-[1.5px] border-[#111111]/15 px-4 pb-4 pt-3 text-sm font-medium leading-relaxed text-[#222222]">
+                              {item.answer}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  )
+                })}
+              </div>
+            </section>
+          )}
 
           {/* Tags */}
           {post.tags.length > 0 && (
@@ -318,8 +471,8 @@ export function BlogPostPage({
           </div>
         </article>
 
-        {/* Sidebar: TOC & Quick Back */}
-        <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+        {/* Desktop Sticky Sidebar */}
+        <aside className="hidden space-y-5 lg:sticky lg:top-24 lg:block lg:self-start">
           <button
             type="button"
             onClick={() => onNavigate('/blog')}
@@ -333,20 +486,27 @@ export function BlogPostPage({
               <div className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wide text-[#111111]">
                 <List className="h-4 w-4" /> On This Page
               </div>
-              <ul className="mt-3 space-y-2 text-xs font-medium text-[#444444]">
-                {post.toc.map((item) => (
-                  <li
-                    key={item.id}
-                    className={item.level === 3 ? 'pl-3' : ''}
-                  >
-                    <a
-                      href={`#${item.id}`}
-                      className="block rounded-lg px-2 py-1 hover:bg-[#FFF3B0] hover:text-[#111111]"
+              <ul className="mt-3 space-y-1.5 text-xs font-medium text-[#444444]">
+                {post.toc.map((item) => {
+                  const isActive = activeHeading === item.id
+                  return (
+                    <li
+                      key={item.id}
+                      className={item.level === 3 ? 'pl-3' : ''}
                     >
-                      {item.text}
-                    </a>
-                  </li>
-                ))}
+                      <a
+                        href={`#${item.id}`}
+                        className={`block rounded-lg px-2 py-1 transition-colors ${
+                          isActive
+                            ? 'bg-[#FFE566] font-bold text-[#111111]'
+                            : 'hover:bg-[#FFF3B0] hover:text-[#111111]'
+                        }`}
+                      >
+                        {item.text}
+                      </a>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           )}
@@ -359,7 +519,7 @@ export function BlogPostPage({
           <h2 className="font-display text-2xl font-bold text-[#111111]">
             Related Guides
           </h2>
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {post.related.map((rel) => (
               <button
                 key={rel.slug}

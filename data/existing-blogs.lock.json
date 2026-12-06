@@ -1,0 +1,1606 @@
+﻿{
+    "lockedAt":  "2026-12-06T13:09:39.7272922+05:30",
+    "count":  320,
+    "files":  [
+                  {
+                      "filename":  "360-panorama-photosphere-viewer-android.mdx",
+                      "slug":  "360-panorama-photosphere-viewer-android",
+                      "size":  3934
+                  },
+                  {
+                      "filename":  "accessibility-and-contrast-in-galaxy.mdx",
+                      "slug":  "accessibility-and-contrast-in-galaxy",
+                      "size":  3794
+                  },
+                  {
+                      "filename":  "adjusting-brightness-vs-exposure.mdx",
+                      "slug":  "adjusting-brightness-vs-exposure",
+                      "size":  3943
+                  },
+                  {
+                      "filename":  "ai-classification-thresholds-explained.mdx",
+                      "slug":  "ai-classification-thresholds-explained",
+                      "size":  3851
+                  },
+                  {
+                      "filename":  "ai-search-for-travel-bloggers.mdx",
+                      "slug":  "ai-search-for-travel-bloggers",
+                      "size":  3819
+                  },
+                  {
+                      "filename":  "album-groups-and-collections.mdx",
+                      "slug":  "album-groups-and-collections",
+                      "size":  3847
+                  },
+                  {
+                      "filename":  "android-14-selected-photos-access.mdx",
+                      "slug":  "android-14-selected-photos-access",
+                      "size":  3871
+                  },
+                  {
+                      "filename":  "android-date-grouped-photo-timeline.mdx",
+                      "slug":  "android-date-grouped-photo-timeline",
+                      "size":  4183
+                  },
+                  {
+                      "filename":  "android-encrypted-photo-vault-guide.mdx",
+                      "slug":  "android-encrypted-photo-vault-guide",
+                      "size":  3906
+                  },
+                  {
+                      "filename":  "android-media-scanner-refresh.mdx",
+                      "slug":  "android-media-scanner-refresh",
+                      "size":  3908
+                  },
+                  {
+                      "filename":  "android-private-space-vs-app-vault.mdx",
+                      "slug":  "android-private-space-vs-app-vault",
+                      "size":  3893
+                  },
+                  {
+                      "filename":  "android-scoped-storage-explained.mdx",
+                      "slug":  "android-scoped-storage-explained",
+                      "size":  3921
+                  },
+                  {
+                      "filename":  "android-trash-api-and-recovery.mdx",
+                      "slug":  "android-trash-api-and-recovery",
+                      "size":  3951
+                  },
+                  {
+                      "filename":  "annotating-maps-and-directions-fast.mdx",
+                      "slug":  "annotating-maps-and-directions-fast",
+                      "size":  3887
+                  },
+                  {
+                      "filename":  "apache-2-open-source-license-explained.mdx",
+                      "slug":  "apache-2-open-source-license-explained",
+                      "size":  3877
+                  },
+                  {
+                      "filename":  "archiving-family-home-videos-safely.mdx",
+                      "slug":  "archiving-family-home-videos-safely",
+                      "size":  3847
+                  },
+                  {
+                      "filename":  "archiving-old-years-to-external-ssd.mdx",
+                      "slug":  "archiving-old-years-to-external-ssd",
+                      "size":  3865
+                  },
+                  {
+                      "filename":  "archiving-receipts-into-compressed-albums.mdx",
+                      "slug":  "archiving-receipts-into-compressed-albums",
+                      "size":  4043
+                  },
+                  {
+                      "filename":  "auditing-gallery-app-permissions.mdx",
+                      "slug":  "auditing-gallery-app-permissions",
+                      "size":  4139
+                  },
+                  {
+                      "filename":  "auditing-hidden-app-media-directories.mdx",
+                      "slug":  "auditing-hidden-app-media-directories",
+                      "size":  3862
+                  },
+                  {
+                      "filename":  "auto-contrast-beta-in-galaxy-viewer.mdx",
+                      "slug":  "auto-contrast-beta-in-galaxy-viewer",
+                      "size":  3872
+                  },
+                  {
+                      "filename":  "auto-contrast-enhancement-explained.mdx",
+                      "slug":  "auto-contrast-enhancement-explained",
+                      "size":  4087
+                  },
+                  {
+                      "filename":  "automatic-ai-photo-categories.mdx",
+                      "slug":  "automatic-ai-photo-categories",
+                      "size":  3830
+                  },
+                  {
+                      "filename":  "auto-play-thumbnails-vs-tap-to-play.mdx",
+                      "slug":  "auto-play-thumbnails-vs-tap-to-play",
+                      "size":  3857
+                  },
+                  {
+                      "filename":  "avif-image-format-android-support.mdx",
+                      "slug":  "avif-image-format-android-support",
+                      "size":  3856
+                  },
+                  {
+                      "filename":  "avoiding-fake-gallery-clone-apps.mdx",
+                      "slug":  "avoiding-fake-gallery-clone-apps",
+                      "size":  3950
+                  },
+                  {
+                      "filename":  "avoiding-over-processed-hdr-look.mdx",
+                      "slug":  "avoiding-over-processed-hdr-look",
+                      "size":  4019
+                  },
+                  {
+                      "filename":  "backing-up-photos-over-local-network-smb.mdx",
+                      "slug":  "backing-up-photos-over-local-network-smb",
+                      "size":  3794
+                  },
+                  {
+                      "filename":  "backing-up-your-galaxy-vault-before-switching.mdx",
+                      "slug":  "backing-up-your-galaxy-vault-before-switching",
+                      "size":  3897
+                  },
+                  {
+                      "filename":  "batch-checking-edits-in-grid-view.mdx",
+                      "slug":  "batch-checking-edits-in-grid-view",
+                      "size":  3872
+                  },
+                  {
+                      "filename":  "batch-checking-geotags-before-travel-blogging.mdx",
+                      "slug":  "batch-checking-geotags-before-travel-blogging",
+                      "size":  3819
+                  },
+                  {
+                      "filename":  "batch-renaming-and-moving-media.mdx",
+                      "slug":  "batch-renaming-and-moving-media",
+                      "size":  3894
+                  },
+                  {
+                      "filename":  "biometric-unlock-for-private-photos.mdx",
+                      "slug":  "biometric-unlock-for-private-photos",
+                      "size":  3869
+                  },
+                  {
+                      "filename":  "black-and-white-photo-conversion-tips.mdx",
+                      "slug":  "black-and-white-photo-conversion-tips",
+                      "size":  4105
+                  },
+                  {
+                      "filename":  "bluetooth-audio-latency-in-gallery-videos.mdx",
+                      "slug":  "bluetooth-audio-latency-in-gallery-videos",
+                      "size":  3915
+                  },
+                  {
+                      "filename":  "building-a-3-2-1-photo-backup-habit.mdx",
+                      "slug":  "building-a-3-2-1-photo-backup-habit",
+                      "size":  3838
+                  },
+                  {
+                      "filename":  "building-a-clutter-free-gallery-routine.mdx",
+                      "slug":  "building-a-clutter-free-gallery-routine",
+                      "size":  3927
+                  },
+                  {
+                      "filename":  "building-a-consistent-travel-album-look.mdx",
+                      "slug":  "building-a-consistent-travel-album-look",
+                      "size":  3836
+                  },
+                  {
+                      "filename":  "burst-shot-stacking-android.mdx",
+                      "slug":  "burst-shot-stacking-android",
+                      "size":  3855
+                  },
+                  {
+                      "filename":  "camera-roll-backup-before-reset.mdx",
+                      "slug":  "camera-roll-backup-before-reset",
+                      "size":  3913
+                  },
+                  {
+                      "filename":  "casting-slideshows-to-living-room-tv.mdx",
+                      "slug":  "casting-slideshows-to-living-room-tv",
+                      "size":  4060
+                  },
+                  {
+                      "filename":  "checking-360-panoramas-in-galaxy-viewer.mdx",
+                      "slug":  "checking-360-panoramas-in-galaxy-viewer",
+                      "size":  4100
+                  },
+                  {
+                      "filename":  "checking-corrupted-zero-byte-media-files.mdx",
+                      "slug":  "checking-corrupted-zero-byte-media-files",
+                      "size":  3867
+                  },
+                  {
+                      "filename":  "checking-exact-file-path-in-info-sheet.mdx",
+                      "slug":  "checking-exact-file-path-in-info-sheet",
+                      "size":  3849
+                  },
+                  {
+                      "filename":  "checking-flash-fired-and-metering-tags.mdx",
+                      "slug":  "checking-flash-fired-and-metering-tags",
+                      "size":  3894
+                  },
+                  {
+                      "filename":  "checking-metadata-before-posting-online.mdx",
+                      "slug":  "checking-metadata-before-posting-online",
+                      "size":  4102
+                  },
+                  {
+                      "filename":  "checking-storage-usage-per-album.mdx",
+                      "slug":  "checking-storage-usage-per-album",
+                      "size":  3779
+                  },
+                  {
+                      "filename":  "checking-video-codec-and-fps-in-exif.mdx",
+                      "slug":  "checking-video-codec-and-fps-in-exif",
+                      "size":  3887
+                  },
+                  {
+                      "filename":  "choosing-high-contrast-monochrome-portraits.mdx",
+                      "slug":  "choosing-high-contrast-monochrome-portraits",
+                      "size":  3941
+                  },
+                  {
+                      "filename":  "cleaning-cached-thumbnails-from-other-apps.mdx",
+                      "slug":  "cleaning-cached-thumbnails-from-other-apps",
+                      "size":  4121
+                  },
+                  {
+                      "filename":  "cleaning-up-accidental-pocket-shots-via-exif.mdx",
+                      "slug":  "cleaning-up-accidental-pocket-shots-via-exif",
+                      "size":  3901
+                  },
+                  {
+                      "filename":  "cleaning-up-duplicate-downloaded-images.mdx",
+                      "slug":  "cleaning-up-duplicate-downloaded-images",
+                      "size":  3882
+                  },
+                  {
+                      "filename":  "cleaning-up-social-media-export-folders.mdx",
+                      "slug":  "cleaning-up-social-media-export-folders",
+                      "size":  3853
+                  },
+                  {
+                      "filename":  "clearing-or-resetting-ai-index.mdx",
+                      "slug":  "clearing-or-resetting-ai-index",
+                      "size":  3830
+                  },
+                  {
+                      "filename":  "clustered-photo-markers-explained.mdx",
+                      "slug":  "clustered-photo-markers-explained",
+                      "size":  3876
+                  },
+                  {
+                      "filename":  "color-grading-sunset-and-golden-hour.mdx",
+                      "slug":  "color-grading-sunset-and-golden-hour",
+                      "size":  3812
+                  },
+                  {
+                      "filename":  "color-profile-and-bit-depth-metadata.mdx",
+                      "slug":  "color-profile-and-bit-depth-metadata",
+                      "size":  3826
+                  },
+                  {
+                      "filename":  "combining-text-search-and-album-filters.mdx",
+                      "slug":  "combining-text-search-and-album-filters",
+                      "size":  3889
+                  },
+                  {
+                      "filename":  "comparing-built-in-player-vs-vlc-for-gallery.mdx",
+                      "slug":  "comparing-built-in-player-vs-vlc-for-gallery",
+                      "size":  3882
+                  },
+                  {
+                      "filename":  "comparing-external-otg-flash-drives.mdx",
+                      "slug":  "comparing-external-otg-flash-drives",
+                      "size":  3876
+                  },
+                  {
+                      "filename":  "comparing-keyword-filename-vs-semantic-search.mdx",
+                      "slug":  "comparing-keyword-filename-vs-semantic-search",
+                      "size":  4037
+                  },
+                  {
+                      "filename":  "comparing-resolution-megapixels-vs-file-size.mdx",
+                      "slug":  "comparing-resolution-megapixels-vs-file-size",
+                      "size":  3890
+                  },
+                  {
+                      "filename":  "compass-overlay-in-360-viewer.mdx",
+                      "slug":  "compass-overlay-in-360-viewer",
+                      "size":  3902
+                  },
+                  {
+                      "filename":  "configuring-multi-select-action-sheet.mdx",
+                      "slug":  "configuring-multi-select-action-sheet",
+                      "size":  3824
+                  },
+                  {
+                      "filename":  "contributing-translations-to-galaxy.mdx",
+                      "slug":  "contributing-translations-to-galaxy",
+                      "size":  4089
+                  },
+                  {
+                      "filename":  "converting-or-archiving-raw-after-editing.mdx",
+                      "slug":  "converting-or-archiving-raw-after-editing",
+                      "size":  3789
+                  },
+                  {
+                      "filename":  "creating-clean-product-shots-on-phone.mdx",
+                      "slug":  "creating-clean-product-shots-on-phone",
+                      "size":  3883
+                  },
+                  {
+                      "filename":  "creating-shared-family-event-albums.mdx",
+                      "slug":  "creating-shared-family-event-albums",
+                      "size":  3840
+                  },
+                  {
+                      "filename":  "cropping-aspect-ratios-for-mobile.mdx",
+                      "slug":  "cropping-aspect-ratios-for-mobile",
+                      "size":  3885
+                  },
+                  {
+                      "filename":  "cropping-distracting-edges-out-of-frame.mdx",
+                      "slug":  "cropping-distracting-edges-out-of-frame",
+                      "size":  3839
+                  },
+                  {
+                      "filename":  "cropping-for-android-lock-screen.mdx",
+                      "slug":  "cropping-for-android-lock-screen",
+                      "size":  3899
+                  },
+                  {
+                      "filename":  "curating-yearly-photo-highlights.mdx",
+                      "slug":  "curating-yearly-photo-highlights",
+                      "size":  4100
+                  },
+                  {
+                      "filename":  "custom-album-cover-selection.mdx",
+                      "slug":  "custom-album-cover-selection",
+                      "size":  3916
+                  },
+                  {
+                      "filename":  "customizing-ai-search-categories.mdx",
+                      "slug":  "customizing-ai-search-categories",
+                      "size":  4092
+                  },
+                  {
+                      "filename":  "customizing-timeline-grid-layout-in-galaxy.mdx",
+                      "slug":  "customizing-timeline-grid-layout-in-galaxy",
+                      "size":  3922
+                  },
+                  {
+                      "filename":  "custom-vault-password-vs-device-pin.mdx",
+                      "slug":  "custom-vault-password-vs-device-pin",
+                      "size":  3897
+                  },
+                  {
+                      "filename":  "dcim-folder-structure-explained.mdx",
+                      "slug":  "dcim-folder-structure-explained",
+                      "size":  3840
+                  },
+                  {
+                      "filename":  "deleting-duplicate-whatsapp-forwarded-videos.mdx",
+                      "slug":  "deleting-duplicate-whatsapp-forwarded-videos",
+                      "size":  3849
+                  },
+                  {
+                      "filename":  "detecting-suspicious-background-network-calls.mdx",
+                      "slug":  "detecting-suspicious-background-network-calls",
+                      "size":  3890
+                  },
+                  {
+                      "filename":  "disabling-internet-permission-offline-variant.mdx",
+                      "slug":  "disabling-internet-permission-offline-variant",
+                      "size":  3890
+                  },
+                  {
+                      "filename":  "discovering-forgotten-panoramas.mdx",
+                      "slug":  "discovering-forgotten-panoramas",
+                      "size":  3881
+                  },
+                  {
+                      "filename":  "editing-architecture-symmetry-and-lines.mdx",
+                      "slug":  "editing-architecture-symmetry-and-lines",
+                      "size":  3886
+                  },
+                  {
+                      "filename":  "editing-night-sky-and-star-photos.mdx",
+                      "slug":  "editing-night-sky-and-star-photos",
+                      "size":  3898
+                  },
+                  {
+                      "filename":  "editing-photo-descriptions-and-captions.mdx",
+                      "slug":  "editing-photo-descriptions-and-captions",
+                      "size":  3898
+                  },
+                  {
+                      "filename":  "editing-raw-dng-vs-jpeg-on-android.mdx",
+                      "slug":  "editing-raw-dng-vs-jpeg-on-android",
+                      "size":  3859
+                  },
+                  {
+                      "filename":  "emptying-android-trash-reclaims-space.mdx",
+                      "slug":  "emptying-android-trash-reclaims-space",
+                      "size":  4110
+                  },
+                  {
+                      "filename":  "encrypted-backups-of-android-photos.mdx",
+                      "slug":  "encrypted-backups-of-android-photos",
+                      "size":  4115
+                  },
+                  {
+                      "filename":  "exploring-camera-lens-stats-in-library.mdx",
+                      "slug":  "exploring-camera-lens-stats-in-library",
+                      "size":  3846
+                  },
+                  {
+                      "filename":  "exploring-geotagged-memories-in-galaxy-map.mdx",
+                      "slug":  "exploring-geotagged-memories-in-galaxy-map",
+                      "size":  3811
+                  },
+                  {
+                      "filename":  "exporting-albums-for-windows-and-mac.mdx",
+                      "slug":  "exporting-albums-for-windows-and-mac",
+                      "size":  3895
+                  },
+                  {
+                      "filename":  "exporting-clean-photos-without-location-pins.mdx",
+                      "slug":  "exporting-clean-photos-without-location-pins",
+                      "size":  3924
+                  },
+                  {
+                      "filename":  "extracting-stills-from-4k-video.mdx",
+                      "slug":  "extracting-stills-from-4k-video",
+                      "size":  3839
+                  },
+                  {
+                      "filename":  "fast-search-bar-shortcuts-in-galaxy.mdx",
+                      "slug":  "fast-search-bar-shortcuts-in-galaxy",
+                      "size":  3862
+                  },
+                  {
+                      "filename":  "fast-thumbnail-loading-compose.mdx",
+                      "slug":  "fast-thumbnail-loading-compose",
+                      "size":  4125
+                  },
+                  {
+                      "filename":  "fcast-local-video-casting-android.mdx",
+                      "slug":  "fcast-local-video-casting-android",
+                      "size":  3880
+                  },
+                  {
+                      "filename":  "filtering-by-camera-model-android.mdx",
+                      "slug":  "filtering-by-camera-model-android",
+                      "size":  3890
+                  },
+                  {
+                      "filename":  "filtering-motion-photos-in-library.mdx",
+                      "slug":  "filtering-motion-photos-in-library",
+                      "size":  3900
+                  },
+                  {
+                      "filename":  "filtering-videos-longer-than-one-minute.mdx",
+                      "slug":  "filtering-videos-longer-than-one-minute",
+                      "size":  4056
+                  },
+                  {
+                      "filename":  "finding-all-photos-taken-near-home.mdx",
+                      "slug":  "finding-all-photos-taken-near-home",
+                      "size":  4103
+                  },
+                  {
+                      "filename":  "finding-food-and-recipe-photos-fast.mdx",
+                      "slug":  "finding-food-and-recipe-photos-fast",
+                      "size":  3812
+                  },
+                  {
+                      "filename":  "finding-high-resolution-wallpapers-in-library.mdx",
+                      "slug":  "finding-high-resolution-wallpapers-in-library",
+                      "size":  4105
+                  },
+                  {
+                      "filename":  "finding-night-shots-and-long-exposures.mdx",
+                      "slug":  "finding-night-shots-and-long-exposures",
+                      "size":  3833
+                  },
+                  {
+                      "filename":  "finding-screenshots-with-text-clues.mdx",
+                      "slug":  "finding-screenshots-with-text-clues",
+                      "size":  3904
+                  },
+                  {
+                      "filename":  "fixing-backlit-portraits-on-mobile.mdx",
+                      "slug":  "fixing-backlit-portraits-on-mobile",
+                      "size":  3806
+                  },
+                  {
+                      "filename":  "fixing-tilted-horizons-rotate-straighten.mdx",
+                      "slug":  "fixing-tilted-horizons-rotate-straighten",
+                      "size":  3867
+                  },
+                  {
+                      "filename":  "fixing-underexposed-concert-photos.mdx",
+                      "slug":  "fixing-underexposed-concert-photos",
+                      "size":  4091
+                  },
+                  {
+                      "filename":  "fixing-washed-out-fog-and-mist-shots.mdx",
+                      "slug":  "fixing-washed-out-fog-and-mist-shots",
+                      "size":  3907
+                  },
+                  {
+                      "filename":  "fixing-wrong-photo-dates-android.mdx",
+                      "slug":  "fixing-wrong-photo-dates-android",
+                      "size":  3901
+                  },
+                  {
+                      "filename":  "focal-length-equivalent-in-mobile-exif.mdx",
+                      "slug":  "focal-length-equivalent-in-mobile-exif",
+                      "size":  3917
+                  },
+                  {
+                      "filename":  "frame-accurate-video-seeking.mdx",
+                      "slug":  "frame-accurate-video-seeking",
+                      "size":  3840
+                  },
+                  {
+                      "filename":  "freeing-up-android-storage-without-cloud.mdx",
+                      "slug":  "freeing-up-android-storage-without-cloud",
+                      "size":  3930
+                  },
+                  {
+                      "filename":  "future-of-private-on-device-gallery-ai.mdx",
+                      "slug":  "future-of-private-on-device-gallery-ai",
+                      "size":  3860
+                  },
+                  {
+                      "filename":  "galaxy-material-3-custom-color-palettes.mdx",
+                      "slug":  "galaxy-material-3-custom-color-palettes",
+                      "size":  4143
+                  },
+                  {
+                      "filename":  "galaxy-vs-fossify-gallery-features.mdx",
+                      "slug":  "galaxy-vs-fossify-gallery-features",
+                      "size":  3941
+                  },
+                  {
+                      "filename":  "galaxy-vs-google-photos-offline-comparison.mdx",
+                      "slug":  "galaxy-vs-google-photos-offline-comparison",
+                      "size":  3930
+                  },
+                  {
+                      "filename":  "galaxy-vs-samsung-gallery-stock-apps.mdx",
+                      "slug":  "galaxy-vs-samsung-gallery-stock-apps",
+                      "size":  3883
+                  },
+                  {
+                      "filename":  "gallery-grid-density-2-3-4-columns.mdx",
+                      "slug":  "gallery-grid-density-2-3-4-columns",
+                      "size":  3872
+                  },
+                  {
+                      "filename":  "gesture-controls-in-video-player.mdx",
+                      "slug":  "gesture-controls-in-video-player",
+                      "size":  3827
+                  },
+                  {
+                      "filename":  "getting-started-with-galaxy-android-gallery.mdx",
+                      "slug":  "getting-started-with-galaxy-android-gallery",
+                      "size":  3935
+                  },
+                  {
+                      "filename":  "gps-accuracy-in-mobile-photography.mdx",
+                      "slug":  "gps-accuracy-in-mobile-photography",
+                      "size":  3880
+                  },
+                  {
+                      "filename":  "gyroscope-navigation-in-panoramas.mdx",
+                      "slug":  "gyroscope-navigation-in-panoramas",
+                      "size":  3871
+                  },
+                  {
+                      "filename":  "handling-200mp-and-50mp-camera-files.mdx",
+                      "slug":  "handling-200mp-and-50mp-camera-files",
+                      "size":  3881
+                  },
+                  {
+                      "filename":  "handling-camera-temp-files-and-sidecars.mdx",
+                      "slug":  "handling-camera-temp-files-and-sidecars",
+                      "size":  3800
+                  },
+                  {
+                      "filename":  "handling-edited-photo-copies.mdx",
+                      "slug":  "handling-edited-photo-copies",
+                      "size":  3847
+                  },
+                  {
+                      "filename":  "handling-live-photo-file-size-overhead.mdx",
+                      "slug":  "handling-live-photo-file-size-overhead",
+                      "size":  3883
+                  },
+                  {
+                      "filename":  "handling-mixed-language-photo-searches.mdx",
+                      "slug":  "handling-mixed-language-photo-searches",
+                      "size":  3900
+                  },
+                  {
+                      "filename":  "handling-shared-tablets-and-family-devices.mdx",
+                      "slug":  "handling-shared-tablets-and-family-devices",
+                      "size":  3945
+                  },
+                  {
+                      "filename":  "haptic-feedback-while-scrubbing-timeline.mdx",
+                      "slug":  "haptic-feedback-while-scrubbing-timeline",
+                      "size":  3835
+                  },
+                  {
+                      "filename":  "hardware-vs-software-video-decoding.mdx",
+                      "slug":  "hardware-vs-software-video-decoding",
+                      "size":  4086
+                  },
+                  {
+                      "filename":  "hdr10-and-dolby-vision-mobile-video.mdx",
+                      "slug":  "hdr10-and-dolby-vision-mobile-video",
+                      "size":  4029
+                  },
+                  {
+                      "filename":  "heic-vs-jpeg-on-android.mdx",
+                      "slug":  "heic-vs-jpeg-on-android",
+                      "size":  4082
+                  },
+                  {
+                      "filename":  "hevc-h265-vs-av1-android-video.mdx",
+                      "slug":  "hevc-h265-vs-av1-android-video",
+                      "size":  3886
+                  },
+                  {
+                      "filename":  "hidden-folder-vs-encrypted-vault.mdx",
+                      "slug":  "hidden-folder-vs-encrypted-vault",
+                      "size":  4105
+                  },
+                  {
+                      "filename":  "hide-whatsapp-images-from-gallery.mdx",
+                      "slug":  "hide-whatsapp-images-from-gallery",
+                      "size":  3914
+                  },
+                  {
+                      "filename":  "highlighting-food-and-cafe-shots.mdx",
+                      "slug":  "highlighting-food-and-cafe-shots",
+                      "size":  4037
+                  },
+                  {
+                      "filename":  "horizontal-flip-for-selfie-orientation.mdx",
+                      "slug":  "horizontal-flip-for-selfie-orientation",
+                      "size":  3884
+                  },
+                  {
+                      "filename":  "how-clip-understands-concepts-not-filenames.mdx",
+                      "slug":  "how-clip-understands-concepts-not-filenames",
+                      "size":  3831
+                  },
+                  {
+                      "filename":  "how-galaxy-handles-raw-and-edited-stacks.mdx",
+                      "slug":  "how-galaxy-handles-raw-and-edited-stacks",
+                      "size":  4078
+                  },
+                  {
+                      "filename":  "how-on-device-clip-search-works.mdx",
+                      "slug":  "how-on-device-clip-search-works",
+                      "size":  4066
+                  },
+                  {
+                      "filename":  "how-this-website-auto-detects-latest-apk.mdx",
+                      "slug":  "how-this-website-auto-detects-latest-apk",
+                      "size":  3857
+                  },
+                  {
+                      "filename":  "how-thumbnail-resolution-affects-disk-cache.mdx",
+                      "slug":  "how-thumbnail-resolution-affects-disk-cache",
+                      "size":  3868
+                  },
+                  {
+                      "filename":  "how-to-install-galaxy-apk-from-github.mdx",
+                      "slug":  "how-to-install-galaxy-apk-from-github",
+                      "size":  3882
+                  },
+                  {
+                      "filename":  "identifying-corrupted-video-headers.mdx",
+                      "slug":  "identifying-corrupted-video-headers",
+                      "size":  3905
+                  },
+                  {
+                      "filename":  "identifying-huge-video-files-android.mdx",
+                      "slug":  "identifying-huge-video-files-android",
+                      "size":  3882
+                  },
+                  {
+                      "filename":  "image-to-image-similarity-search.mdx",
+                      "slug":  "image-to-image-similarity-search",
+                      "size":  3881
+                  },
+                  {
+                      "filename":  "improving-search-hits-with-descriptions.mdx",
+                      "slug":  "improving-search-hits-with-descriptions",
+                      "size":  3863
+                  },
+                  {
+                      "filename":  "inspecting-exif-and-editing-captions-in-galaxy.mdx",
+                      "slug":  "inspecting-exif-and-editing-captions-in-galaxy",
+                      "size":  3858
+                  },
+                  {
+                      "filename":  "inspecting-raw-dng-metadata-headers.mdx",
+                      "slug":  "inspecting-raw-dng-metadata-headers",
+                      "size":  3808
+                  },
+                  {
+                      "filename":  "keeping-128gb-android-phones-fast.mdx",
+                      "slug":  "keeping-128gb-android-phones-fast",
+                      "size":  3915
+                  },
+                  {
+                      "filename":  "keeping-dashcam-and-action-cam-clips.mdx",
+                      "slug":  "keeping-dashcam-and-action-cam-clips",
+                      "size":  3917
+                  },
+                  {
+                      "filename":  "keyboard-and-tablet-gallery-navigation.mdx",
+                      "slug":  "keyboard-and-tablet-gallery-navigation",
+                      "size":  3912
+                  },
+                  {
+                      "filename":  "light-vs-dark-mode-oled-battery-gallery.mdx",
+                      "slug":  "light-vs-dark-mode-oled-battery-gallery",
+                      "size":  3882
+                  },
+                  {
+                      "filename":  "lightweight-mobile-vision-models.mdx",
+                      "slug":  "lightweight-mobile-vision-models",
+                      "size":  3866
+                  },
+                  {
+                      "filename":  "lightweight-photo-editor-vs-heavy-suites.mdx",
+                      "slug":  "lightweight-photo-editor-vs-heavy-suites",
+                      "size":  3864
+                  },
+                  {
+                      "filename":  "local-ai-battery-and-indexing-leases.mdx",
+                      "slug":  "local-ai-battery-and-indexing-leases",
+                      "size":  3875
+                  },
+                  {
+                      "filename":  "local-ai-models-without-internet.mdx",
+                      "slug":  "local-ai-models-without-internet",
+                      "size":  3876
+                  },
+                  {
+                      "filename":  "locking-individual-albums-android.mdx",
+                      "slug":  "locking-individual-albums-android",
+                      "size":  3856
+                  },
+                  {
+                      "filename":  "looping-short-clips-and-gifs.mdx",
+                      "slug":  "looping-short-clips-and-gifs",
+                      "size":  3809
+                  },
+                  {
+                      "filename":  "lossless-vs-lossy-photo-compression.mdx",
+                      "slug":  "lossless-vs-lossy-photo-compression",
+                      "size":  3889
+                  },
+                  {
+                      "filename":  "managing-4k-video-clips-in-albums.mdx",
+                      "slug":  "managing-4k-video-clips-in-albums",
+                      "size":  3849
+                  },
+                  {
+                      "filename":  "managing-ai-storage-footprint.mdx",
+                      "slug":  "managing-ai-storage-footprint",
+                      "size":  3884
+                  },
+                  {
+                      "filename":  "managing-burst-shot-storage-overhead.mdx",
+                      "slug":  "managing-burst-shot-storage-overhead",
+                      "size":  3828
+                  },
+                  {
+                      "filename":  "managing-downloaded-meme-and-sticker-packs.mdx",
+                      "slug":  "managing-downloaded-meme-and-sticker-packs",
+                      "size":  3784
+                  },
+                  {
+                      "filename":  "managing-downloaded-wallpapers.mdx",
+                      "slug":  "managing-downloaded-wallpapers",
+                      "size":  3878
+                  },
+                  {
+                      "filename":  "managing-dual-sim-or-work-profile-media.mdx",
+                      "slug":  "managing-dual-sim-or-work-profile-media",
+                      "size":  3930
+                  },
+                  {
+                      "filename":  "managing-edited-video-render-leftovers.mdx",
+                      "slug":  "managing-edited-video-render-leftovers",
+                      "size":  3861
+                  },
+                  {
+                      "filename":  "managing-ignored-albums-list-in-galaxy.mdx",
+                      "slug":  "managing-ignored-albums-list-in-galaxy",
+                      "size":  3896
+                  },
+                  {
+                      "filename":  "managing-medical-and-receipt-photos.mdx",
+                      "slug":  "managing-medical-and-receipt-photos",
+                      "size":  3858
+                  },
+                  {
+                      "filename":  "maplibre-photo-location-map-android.mdx",
+                      "slug":  "maplibre-photo-location-map-android",
+                      "size":  4088
+                  },
+                  {
+                      "filename":  "markup-and-annotation-on-screenshots.mdx",
+                      "slug":  "markup-and-annotation-on-screenshots",
+                      "size":  3829
+                  },
+                  {
+                      "filename":  "matching-screen-brightness-while-editing.mdx",
+                      "slug":  "matching-screen-brightness-while-editing",
+                      "size":  3818
+                  },
+                  {
+                      "filename":  "mdns-device-discovery-for-casting.mdx",
+                      "slug":  "mdns-device-discovery-for-casting",
+                      "size":  3899
+                  },
+                  {
+                      "filename":  "media3-exoplayer-android-gallery-video.mdx",
+                      "slug":  "media3-exoplayer-android-gallery-video",
+                      "size":  3943
+                  },
+                  {
+                      "filename":  "merge-duplicate-subfolders-android.mdx",
+                      "slug":  "merge-duplicate-subfolders-android",
+                      "size":  3964
+                  },
+                  {
+                      "filename":  "metadata-differences-jpg-png-webp-heic.mdx",
+                      "slug":  "metadata-differences-jpg-png-webp-heic",
+                      "size":  3886
+                  },
+                  {
+                      "filename":  "minimalist-editing-in-under-30-seconds.mdx",
+                      "slug":  "minimalist-editing-in-under-30-seconds",
+                      "size":  3874
+                  },
+                  {
+                      "filename":  "mkv-and-webm-support-android-gallery.mdx",
+                      "slug":  "mkv-and-webm-support-android-gallery",
+                      "size":  3854
+                  },
+                  {
+                      "filename":  "mosaic-vs-grid-gallery-layout.mdx",
+                      "slug":  "mosaic-vs-grid-gallery-layout",
+                      "size":  3895
+                  },
+                  {
+                      "filename":  "motion-photo-filmstrip-scrubber.mdx",
+                      "slug":  "motion-photo-filmstrip-scrubber",
+                      "size":  4115
+                  },
+                  {
+                      "filename":  "motion-photos-explained-android.mdx",
+                      "slug":  "motion-photos-explained-android",
+                      "size":  3826
+                  },
+                  {
+                      "filename":  "moving-old-albums-to-microsd-safely.mdx",
+                      "slug":  "moving-old-albums-to-microsd-safely",
+                      "size":  3893
+                  },
+                  {
+                      "filename":  "moving-photos-between-phones-usb.mdx",
+                      "slug":  "moving-photos-between-phones-usb",
+                      "size":  3848
+                  },
+                  {
+                      "filename":  "multi-select-one-handed-gallery.mdx",
+                      "slug":  "multi-select-one-handed-gallery",
+                      "size":  3864
+                  },
+                  {
+                      "filename":  "muting-or-checking-audio-tracks.mdx",
+                      "slug":  "muting-or-checking-audio-tracks",
+                      "size":  3789
+                  },
+                  {
+                      "filename":  "natural-language-photo-search-examples.mdx",
+                      "slug":  "natural-language-photo-search-examples",
+                      "size":  3862
+                  },
+                  {
+                      "filename":  "natural-saturation-without-oversaturating.mdx",
+                      "slug":  "natural-saturation-without-oversaturating",
+                      "size":  3812
+                  },
+                  {
+                      "filename":  "nomedia-file-vs-ignored-albums.mdx",
+                      "slug":  "nomedia-file-vs-ignored-albums",
+                      "size":  3840
+                  },
+                  {
+                      "filename":  "non-destructive-photo-editing-android.mdx",
+                      "slug":  "non-destructive-photo-editing-android",
+                      "size":  3922
+                  },
+                  {
+                      "filename":  "offline-ai-model-source-transparency.mdx",
+                      "slug":  "offline-ai-model-source-transparency",
+                      "size":  3868
+                  },
+                  {
+                      "filename":  "offline-gallery-vs-cloud-sync.mdx",
+                      "slug":  "offline-gallery-vs-cloud-sync",
+                      "size":  3916
+                  },
+                  {
+                      "filename":  "offline-map-caching-vs-live-map-tiles.mdx",
+                      "slug":  "offline-map-caching-vs-live-map-tiles",
+                      "size":  3917
+                  },
+                  {
+                      "filename":  "onnx-runtime-mobile-ai-explained.mdx",
+                      "slug":  "onnx-runtime-mobile-ai-explained",
+                      "size":  3877
+                  },
+                  {
+                      "filename":  "optional-ai-model-downloads-explained.mdx",
+                      "slug":  "optional-ai-model-downloads-explained",
+                      "size":  3881
+                  },
+                  {
+                      "filename":  "organizing-astronomy-and-night-shots.mdx",
+                      "slug":  "organizing-astronomy-and-night-shots",
+                      "size":  3907
+                  },
+                  {
+                      "filename":  "organizing-concert-and-music-videos.mdx",
+                      "slug":  "organizing-concert-and-music-videos",
+                      "size":  3852
+                  },
+                  {
+                      "filename":  "organizing-downloads-before-monthly-purge.mdx",
+                      "slug":  "organizing-downloads-before-monthly-purge",
+                      "size":  4087
+                  },
+                  {
+                      "filename":  "organizing-hiking-trails-via-photo-map.mdx",
+                      "slug":  "organizing-hiking-trails-via-photo-map",
+                      "size":  4053
+                  },
+                  {
+                      "filename":  "organizing-scanned-documents-android.mdx",
+                      "slug":  "organizing-scanned-documents-android",
+                      "size":  4129
+                  },
+                  {
+                      "filename":  "organizing-travel-photos-offline.mdx",
+                      "slug":  "organizing-travel-photos-offline",
+                      "size":  3885
+                  },
+                  {
+                      "filename":  "owning-your-photo-archive-long-term.mdx",
+                      "slug":  "owning-your-photo-archive-long-term",
+                      "size":  3940
+                  },
+                  {
+                      "filename":  "people-and-face-grouping-privacy.mdx",
+                      "slug":  "people-and-face-grouping-privacy",
+                      "size":  4071
+                  },
+                  {
+                      "filename":  "permanently-deleting-sensitive-photos.mdx",
+                      "slug":  "permanently-deleting-sensitive-photos",
+                      "size":  3845
+                  },
+                  {
+                      "filename":  "picture-in-picture-and-rotation-lock.mdx",
+                      "slug":  "picture-in-picture-and-rotation-lock",
+                      "size":  3865
+                  },
+                  {
+                      "filename":  "pinch-to-zoom-fov-in-360-viewer.mdx",
+                      "slug":  "pinch-to-zoom-fov-in-360-viewer",
+                      "size":  3916
+                  },
+                  {
+                      "filename":  "pin-important-albums-android.mdx",
+                      "slug":  "pin-important-albums-android",
+                      "size":  3873
+                  },
+                  {
+                      "filename":  "pinning-and-grouping-albums-in-galaxy.mdx",
+                      "slug":  "pinning-and-grouping-albums-in-galaxy",
+                      "size":  3893
+                  },
+                  {
+                      "filename":  "playing-4k-60fps-video-smoothly.mdx",
+                      "slug":  "playing-4k-60fps-video-smoothly",
+                      "size":  3774
+                  },
+                  {
+                      "filename":  "playing-motion-photos-in-galaxy.mdx",
+                      "slug":  "playing-motion-photos-in-galaxy",
+                      "size":  3927
+                  },
+                  {
+                      "filename":  "playing-vertical-9-16-reels-comfortably.mdx",
+                      "slug":  "playing-vertical-9-16-reels-comfortably",
+                      "size":  3877
+                  },
+                  {
+                      "filename":  "portrait-mode-depth-files-organization.mdx",
+                      "slug":  "portrait-mode-depth-files-organization",
+                      "size":  3928
+                  },
+                  {
+                      "filename":  "preparing-android-storage-for-os-updates.mdx",
+                      "slug":  "preparing-android-storage-for-os-updates",
+                      "size":  3856
+                  },
+                  {
+                      "filename":  "preserving-exif-data-after-editing.mdx",
+                      "slug":  "preserving-exif-data-after-editing",
+                      "size":  3822
+                  },
+                  {
+                      "filename":  "preserving-gps-data-during-usb-transfers.mdx",
+                      "slug":  "preserving-gps-data-during-usb-transfers",
+                      "size":  3871
+                  },
+                  {
+                      "filename":  "preventing-accidental-cloud-backups.mdx",
+                      "slug":  "preventing-accidental-cloud-backups",
+                      "size":  3899
+                  },
+                  {
+                      "filename":  "preventing-screen-timeout-during-playback.mdx",
+                      "slug":  "preventing-screen-timeout-during-playback",
+                      "size":  3907
+                  },
+                  {
+                      "filename":  "privacy-of-local-embeddings-database.mdx",
+                      "slug":  "privacy-of-local-embeddings-database",
+                      "size":  4061
+                  },
+                  {
+                      "filename":  "privacy-risks-of-ad-supported-galleries.mdx",
+                      "slug":  "privacy-risks-of-ad-supported-galleries",
+                      "size":  3924
+                  },
+                  {
+                      "filename":  "protecting-children-photos-privacy.mdx",
+                      "slug":  "protecting-children-photos-privacy",
+                      "size":  3843
+                  },
+                  {
+                      "filename":  "protecting-raw-originals-during-edits.mdx",
+                      "slug":  "protecting-raw-originals-during-edits",
+                      "size":  3881
+                  },
+                  {
+                      "filename":  "protecting-sensitive-id-documents.mdx",
+                      "slug":  "protecting-sensitive-id-documents",
+                      "size":  3928
+                  },
+                  {
+                      "filename":  "quick-edits-before-printing-photos.mdx",
+                      "slug":  "quick-edits-before-printing-photos",
+                      "size":  3874
+                  },
+                  {
+                      "filename":  "raw-dng-file-sizes-explained.mdx",
+                      "slug":  "raw-dng-file-sizes-explained",
+                      "size":  3810
+                  },
+                  {
+                      "filename":  "raw-jpg-pair-grouping-android.mdx",
+                      "slug":  "raw-jpg-pair-grouping-android",
+                      "size":  4071
+                  },
+                  {
+                      "filename":  "reading-exif-metadata-on-android.mdx",
+                      "slug":  "reading-exif-metadata-on-android",
+                      "size":  3873
+                  },
+                  {
+                      "filename":  "recovering-missing-album-thumbnails.mdx",
+                      "slug":  "recovering-missing-album-thumbnails",
+                      "size":  3894
+                  },
+                  {
+                      "filename":  "recovering-photos-after-app-uninstall.mdx",
+                      "slug":  "recovering-photos-after-app-uninstall",
+                      "size":  3913
+                  },
+                  {
+                      "filename":  "redacting-sensitive-info-with-markup.mdx",
+                      "slug":  "redacting-sensitive-info-with-markup",
+                      "size":  4099
+                  },
+                  {
+                      "filename":  "reducing-harsh-glare-on-whiteboards.mdx",
+                      "slug":  "reducing-harsh-glare-on-whiteboards",
+                      "size":  3921
+                  },
+                  {
+                      "filename":  "reducing-video-storage-without-losing-memories.mdx",
+                      "slug":  "reducing-video-storage-without-losing-memories",
+                      "size":  3903
+                  },
+                  {
+                      "filename":  "reindexing-after-importing-old-albums.mdx",
+                      "slug":  "reindexing-after-importing-old-albums",
+                      "size":  3908
+                  },
+                  {
+                      "filename":  "remote-playback-controls-while-casting.mdx",
+                      "slug":  "remote-playback-controls-while-casting",
+                      "size":  3901
+                  },
+                  {
+                      "filename":  "reporting-bugs-and-requesting-features-github.mdx",
+                      "slug":  "reporting-bugs-and-requesting-features-github",
+                      "size":  4097
+                  },
+                  {
+                      "filename":  "restoring-deleted-items-from-galaxy-trash.mdx",
+                      "slug":  "restoring-deleted-items-from-galaxy-trash",
+                      "size":  3855
+                  },
+                  {
+                      "filename":  "roadmap-and-future-of-galaxy-gallery.mdx",
+                      "slug":  "roadmap-and-future-of-galaxy-gallery",
+                      "size":  3924
+                  },
+                  {
+                      "filename":  "safe-photo-cleanup-without-data-loss.mdx",
+                      "slug":  "safe-photo-cleanup-without-data-loss",
+                      "size":  3893
+                  },
+                  {
+                      "filename":  "safe-photo-sharing-with-friends.mdx",
+                      "slug":  "safe-photo-sharing-with-friends",
+                      "size":  3884
+                  },
+                  {
+                      "filename":  "saving-edited-copy-vs-overwriting.mdx",
+                      "slug":  "saving-edited-copy-vs-overwriting",
+                      "size":  3833
+                  },
+                  {
+                      "filename":  "saving-trimmed-highlights-without-losing-source.mdx",
+                      "slug":  "saving-trimmed-highlights-without-losing-source",
+                      "size":  3921
+                  },
+                  {
+                      "filename":  "screen-recordings-folder-management.mdx",
+                      "slug":  "screen-recordings-folder-management",
+                      "size":  3911
+                  },
+                  {
+                      "filename":  "screenshot-folder-organization.mdx",
+                      "slug":  "screenshot-folder-organization",
+                      "size":  3868
+                  },
+                  {
+                      "filename":  "sd-card-photo-indexing-android.mdx",
+                      "slug":  "sd-card-photo-indexing-android",
+                      "size":  4101
+                  },
+                  {
+                      "filename":  "search-by-media-type-raw-gif-video.mdx",
+                      "slug":  "search-by-media-type-raw-gif-video",
+                      "size":  3865
+                  },
+                  {
+                      "filename":  "searching-architecture-and-street-shots.mdx",
+                      "slug":  "searching-architecture-and-street-shots",
+                      "size":  3841
+                  },
+                  {
+                      "filename":  "searching-for-pet-and-nature-photos.mdx",
+                      "slug":  "searching-for-pet-and-nature-photos",
+                      "size":  4060
+                  },
+                  {
+                      "filename":  "searching-geotagged-photos-by-city.mdx",
+                      "slug":  "searching-geotagged-photos-by-city",
+                      "size":  3898
+                  },
+                  {
+                      "filename":  "secure-apk-verification-checksums.mdx",
+                      "slug":  "secure-apk-verification-checksums",
+                      "size":  3906
+                  },
+                  {
+                      "filename":  "securing-private-albums-in-galaxy-vault.mdx",
+                      "slug":  "securing-private-albums-in-galaxy-vault",
+                      "size":  3883
+                  },
+                  {
+                      "filename":  "securing-work-whiteboard-photos.mdx",
+                      "slug":  "securing-work-whiteboard-photos",
+                      "size":  3832
+                  },
+                  {
+                      "filename":  "separating-vault-from-media-scanner.mdx",
+                      "slug":  "separating-vault-from-media-scanner",
+                      "size":  4106
+                  },
+                  {
+                      "filename":  "separating-work-and-personal-photos.mdx",
+                      "slug":  "separating-work-and-personal-photos",
+                      "size":  3923
+                  },
+                  {
+                      "filename":  "setting-up-ai-models-manager-in-galaxy.mdx",
+                      "slug":  "setting-up-ai-models-manager-in-galaxy",
+                      "size":  4083
+                  },
+                  {
+                      "filename":  "sharing-motion-photos-as-still-or-video.mdx",
+                      "slug":  "sharing-motion-photos-as-still-or-video",
+                      "size":  3830
+                  },
+                  {
+                      "filename":  "sharpening-slightly-soft-photos.mdx",
+                      "slug":  "sharpening-slightly-soft-photos",
+                      "size":  3866
+                  },
+                  {
+                      "filename":  "shooting-cleaner-panoramas-on-android.mdx",
+                      "slug":  "shooting-cleaner-panoramas-on-android",
+                      "size":  3892
+                  },
+                  {
+                      "filename":  "slow-motion-120fps-240fps-playback.mdx",
+                      "slug":  "slow-motion-120fps-240fps-playback",
+                      "size":  3848
+                  },
+                  {
+                      "filename":  "smart-scan-phases-explained.mdx",
+                      "slug":  "smart-scan-phases-explained",
+                      "size":  3903
+                  },
+                  {
+                      "filename":  "smart-search-discovery-carousels.mdx",
+                      "slug":  "smart-search-discovery-carousels",
+                      "size":  3888
+                  },
+                  {
+                      "filename":  "smooth-zoom-transitions-into-video-player.mdx",
+                      "slug":  "smooth-zoom-transitions-into-video-player",
+                      "size":  4124
+                  },
+                  {
+                      "filename":  "sort-albums-by-date-count-name.mdx",
+                      "slug":  "sort-albums-by-date-count-name",
+                      "size":  3914
+                  },
+                  {
+                      "filename":  "spherical-vs-cylindrical-panorama-projection.mdx",
+                      "slug":  "spherical-vs-cylindrical-panorama-projection",
+                      "size":  3865
+                  },
+                  {
+                      "filename":  "stripping-exif-gps-before-sharing.mdx",
+                      "slug":  "stripping-exif-gps-before-sharing",
+                      "size":  3849
+                  },
+                  {
+                      "filename":  "supporting-indie-open-source-android-apps.mdx",
+                      "slug":  "supporting-indie-open-source-android-apps",
+                      "size":  3900
+                  },
+                  {
+                      "filename":  "suppressing-unwanted-ai-category-matches.mdx",
+                      "slug":  "suppressing-unwanted-ai-category-matches",
+                      "size":  3891
+                  },
+                  {
+                      "filename":  "testing-galaxy-live-in-your-browser.mdx",
+                      "slug":  "testing-galaxy-live-in-your-browser",
+                      "size":  3920
+                  },
+                  {
+                      "filename":  "timezone-shifts-in-travel-exif-timestamps.mdx",
+                      "slug":  "timezone-shifts-in-travel-exif-timestamps",
+                      "size":  3880
+                  },
+                  {
+                      "filename":  "troubleshooting-fcast-device-not-found.mdx",
+                      "slug":  "troubleshooting-fcast-device-not-found",
+                      "size":  3897
+                  },
+                  {
+                      "filename":  "troubleshooting-missing-map-pins-on-photos.mdx",
+                      "slug":  "troubleshooting-missing-map-pins-on-photos",
+                      "size":  3966
+                  },
+                  {
+                      "filename":  "troubleshooting-missing-photos-in-galaxy.mdx",
+                      "slug":  "troubleshooting-missing-photos-in-galaxy",
+                      "size":  3935
+                  },
+                  {
+                      "filename":  "understanding-android-keystore-security.mdx",
+                      "slug":  "understanding-android-keystore-security",
+                      "size":  4104
+                  },
+                  {
+                      "filename":  "understanding-android-media-provider-database.mdx",
+                      "slug":  "understanding-android-media-provider-database",
+                      "size":  3903
+                  },
+                  {
+                      "filename":  "understanding-android-storage-cache-vs-data.mdx",
+                      "slug":  "understanding-android-storage-cache-vs-data",
+                      "size":  3855
+                  },
+                  {
+                      "filename":  "understanding-aperture-iso-shutter-exif.mdx",
+                      "slug":  "understanding-aperture-iso-shutter-exif",
+                      "size":  3857
+                  },
+                  {
+                      "filename":  "understanding-color-subsampling-420-vs-444.mdx",
+                      "slug":  "understanding-color-subsampling-420-vs-444",
+                      "size":  3790
+                  },
+                  {
+                      "filename":  "understanding-galaxy-three-tab-navigation.mdx",
+                      "slug":  "understanding-galaxy-three-tab-navigation",
+                      "size":  4100
+                  },
+                  {
+                      "filename":  "understanding-jpeg-recompression-loss.mdx",
+                      "slug":  "understanding-jpeg-recompression-loss",
+                      "size":  3855
+                  },
+                  {
+                      "filename":  "understanding-mtp-transfer-speed-limits.mdx",
+                      "slug":  "understanding-mtp-transfer-speed-limits",
+                      "size":  3887
+                  },
+                  {
+                      "filename":  "understanding-orientation-exif-tag.mdx",
+                      "slug":  "understanding-orientation-exif-tag",
+                      "size":  4106
+                  },
+                  {
+                      "filename":  "understanding-play-protect-sideload-prompts.mdx",
+                      "slug":  "understanding-play-protect-sideload-prompts",
+                      "size":  3868
+                  },
+                  {
+                      "filename":  "understanding-read-media-visual-user-selected.mdx",
+                      "slug":  "understanding-read-media-visual-user-selected",
+                      "size":  3938
+                  },
+                  {
+                      "filename":  "understanding-srgb-vs-display-p3-android.mdx",
+                      "slug":  "understanding-srgb-vs-display-p3-android",
+                      "size":  4118
+                  },
+                  {
+                      "filename":  "understanding-video-bitrate-vs-resolution.mdx",
+                      "slug":  "understanding-video-bitrate-vs-resolution",
+                      "size":  3822
+                  },
+                  {
+                      "filename":  "undo-and-restore-original-photo.mdx",
+                      "slug":  "undo-and-restore-original-photo",
+                      "size":  3820
+                  },
+                  {
+                      "filename":  "updating-galaxy-apk-without-losing-data.mdx",
+                      "slug":  "updating-galaxy-apk-without-losing-data",
+                      "size":  3865
+                  },
+                  {
+                      "filename":  "using-exif-date-to-sort-merged-albums.mdx",
+                      "slug":  "using-exif-date-to-sort-merged-albums",
+                      "size":  4021
+                  },
+                  {
+                      "filename":  "using-favorites-heart-for-culling.mdx",
+                      "slug":  "using-favorites-heart-for-culling",
+                      "size":  4128
+                  },
+                  {
+                      "filename":  "using-fcast-with-galaxy-on-home-tvs.mdx",
+                      "slug":  "using-fcast-with-galaxy-on-home-tvs",
+                      "size":  3860
+                  },
+                  {
+                      "filename":  "using-galaxy-as-default-android-gallery.mdx",
+                      "slug":  "using-galaxy-as-default-android-gallery",
+                      "size":  3847
+                  },
+                  {
+                      "filename":  "using-galaxy-built-in-photo-editor.mdx",
+                      "slug":  "using-galaxy-built-in-photo-editor",
+                      "size":  3916
+                  },
+                  {
+                      "filename":  "using-galaxy-on-foldables-and-tablets.mdx",
+                      "slug":  "using-galaxy-on-foldables-and-tablets",
+                      "size":  3896
+                  },
+                  {
+                      "filename":  "using-grid-lines-when-cropping.mdx",
+                      "slug":  "using-grid-lines-when-cropping",
+                      "size":  3839
+                  },
+                  {
+                      "filename":  "using-night-theme-for-cinema-viewing.mdx",
+                      "slug":  "using-night-theme-for-cinema-viewing",
+                      "size":  4118
+                  },
+                  {
+                      "filename":  "using-vivid-filter-for-overcast-skies.mdx",
+                      "slug":  "using-vivid-filter-for-overcast-skies",
+                      "size":  3855
+                  },
+                  {
+                      "filename":  "verifying-sd-card-health-for-photos.mdx",
+                      "slug":  "verifying-sd-card-health-for-photos",
+                      "size":  3911
+                  },
+                  {
+                      "filename":  "viewing-drone-360-panoramas-on-phone.mdx",
+                      "slug":  "viewing-drone-360-panoramas-on-phone",
+                      "size":  3824
+                  },
+                  {
+                      "filename":  "viewing-geotagged-photos-without-google-maps.mdx",
+                      "slug":  "viewing-geotagged-photos-without-google-maps",
+                      "size":  3924
+                  },
+                  {
+                      "filename":  "viewing-photospheres-created-by-gcam.mdx",
+                      "slug":  "viewing-photospheres-created-by-gcam",
+                      "size":  3891
+                  },
+                  {
+                      "filename":  "viewing-stereoscopic-and-vr-panoramas.mdx",
+                      "slug":  "viewing-stereoscopic-and-vr-panoramas",
+                      "size":  3822
+                  },
+                  {
+                      "filename":  "vintage-film-look-with-mobile-filters.mdx",
+                      "slug":  "vintage-film-look-with-mobile-filters",
+                      "size":  3900
+                  },
+                  {
+                      "filename":  "visualizing-a-year-of-travel-on-the-map.mdx",
+                      "slug":  "visualizing-a-year-of-travel-on-the-map",
+                      "size":  3847
+                  },
+                  {
+                      "filename":  "warm-vs-cool-color-temperature.mdx",
+                      "slug":  "warm-vs-cool-color-temperature",
+                      "size":  3849
+                  },
+                  {
+                      "filename":  "webp-vs-png-for-screenshots.mdx",
+                      "slug":  "webp-vs-png-for-screenshots",
+                      "size":  3872
+                  },
+                  {
+                      "filename":  "whatsapp-telegram-media-bloat-cleanup.mdx",
+                      "slug":  "whatsapp-telegram-media-bloat-cleanup",
+                      "size":  3830
+                  },
+                  {
+                      "filename":  "why-accurate-exif-is-a-photographers-best-friend.mdx",
+                      "slug":  "why-accurate-exif-is-a-photographers-best-friend",
+                      "size":  3847
+                  },
+                  {
+                      "filename":  "why-ai-search-works-in-airplane-mode.mdx",
+                      "slug":  "why-ai-search-works-in-airplane-mode",
+                      "size":  3877
+                  },
+                  {
+                      "filename":  "why-deleting-from-cloud-can-delete-local.mdx",
+                      "slug":  "why-deleting-from-cloud-can-delete-local",
+                      "size":  4082
+                  },
+                  {
+                      "filename":  "why-galaxy-has-zero-ads-and-zero-trackers.mdx",
+                      "slug":  "why-galaxy-has-zero-ads-and-zero-trackers",
+                      "size":  3836
+                  },
+                  {
+                      "filename":  "why-galaxy-is-built-with-jetpack-compose.mdx",
+                      "slug":  "why-galaxy-is-built-with-jetpack-compose",
+                      "size":  3877
+                  },
+                  {
+                      "filename":  "why-galaxy-requires-android-11-or-higher.mdx",
+                      "slug":  "why-galaxy-requires-android-11-or-higher",
+                      "size":  3909
+                  },
+                  {
+                      "filename":  "why-galaxy-uses-google-sans-and-clean-type.mdx",
+                      "slug":  "why-galaxy-uses-google-sans-and-clean-type",
+                      "size":  3912
+                  },
+                  {
+                      "filename":  "why-gallery-apps-need-access-media-location.mdx",
+                      "slug":  "why-gallery-apps-need-access-media-location",
+                      "size":  3918
+                  },
+                  {
+                      "filename":  "why-gif-files-are-larger-than-mp4.mdx",
+                      "slug":  "why-gif-files-are-larger-than-mp4",
+                      "size":  4035
+                  },
+                  {
+                      "filename":  "why-google-photos-storage-fills-up-fast.mdx",
+                      "slug":  "why-google-photos-storage-fills-up-fast",
+                      "size":  3873
+                  },
+                  {
+                      "filename":  "why-open-source-galleries-matter.mdx",
+                      "slug":  "why-open-source-galleries-matter",
+                      "size":  3949
+                  },
+                  {
+                      "filename":  "why-screenshots-are-saved-as-png.mdx",
+                      "slug":  "why-screenshots-are-saved-as-png",
+                      "size":  3793
+                  },
+                  {
+                      "filename":  "why-screenshots-lack-exif-camera-data.mdx",
+                      "slug":  "why-screenshots-lack-exif-camera-data",
+                      "size":  3810
+                  },
+                  {
+                      "filename":  "why-social-apps-strip-exif-on-upload.mdx",
+                      "slug":  "why-social-apps-strip-exif-on-upload",
+                      "size":  3897
+                  },
+                  {
+                      "filename":  "xmp-metadata-for-panoramas-and-motion.mdx",
+                      "slug":  "xmp-metadata-for-panoramas-and-motion",
+                      "size":  4093
+                  },
+                  {
+                      "filename":  "zero-cloud-ai-vs-google-photos-search.mdx",
+                      "slug":  "zero-cloud-ai-vs-google-photos-search",
+                      "size":  3833
+                  },
+                  {
+                      "filename":  "zero-permission-photo-picker-android.mdx",
+                      "slug":  "zero-permission-photo-picker-android",
+                      "size":  3912
+                  },
+                  {
+                      "filename":  "zero-telemetry-android-apps.mdx",
+                      "slug":  "zero-telemetry-android-apps",
+                      "size":  3842
+                  }
+              ]
+}

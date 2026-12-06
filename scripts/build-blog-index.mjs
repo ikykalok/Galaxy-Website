@@ -5,12 +5,16 @@ const ROOT = process.cwd()
 const CONTENT_DIR = path.join(ROOT, 'content', 'blog')
 const PUBLIC_DIR = path.join(ROOT, 'public')
 const POSTS_OUT_DIR = path.join(PUBLIC_DIR, 'blog-posts')
+const INDEX_SHARDS_DIR = path.join(PUBLIC_DIR, 'blog-index')
 
 const SITE_URL = (
   process.env.VITE_SITE_URL ||
   process.env.SITE_URL ||
   'https://galaxy-website-and-apk.vercel.app'
 ).replace(/\/+$/, '')
+
+const SITEMAP_SHARD_SIZE = 5000
+const INDEX_SHARD_SIZE = 240
 
 function escapeHtml(str) {
   return str
@@ -67,16 +71,27 @@ function parseFrontmatter(raw, filename) {
     const key = kv[1]
     let val = kv[2].trim()
 
-    if (key === 'faq' && val === '') {
+    if ((key === 'faq' || key === 'faqs') && val === '') {
       const faqItems = []
       i++
-      while (i < lines.length && (lines[i].startsWith('  ') || lines[i].startsWith('- '))) {
+      while (
+        i < lines.length &&
+        (lines[i].startsWith('  ') || lines[i].startsWith('- '))
+      ) {
         const sub = lines[i].trim()
         if (sub.startsWith('- question:')) {
-          const q = sub.replace(/^- question:\s*/, '').replace(/^["']|["']$/g, '')
+          const q = sub
+            .replace(/^- question:\s*/, '')
+            .replace(/^["']|["']$/g, '')
           let a = ''
-          if (i + 1 < lines.length && lines[i + 1].trim().startsWith('answer:')) {
-            a = lines[i + 1].trim().replace(/^answer:\s*/, '').replace(/^["']|["']$/g, '')
+          if (
+            i + 1 < lines.length &&
+            lines[i + 1].trim().startsWith('answer:')
+          ) {
+            a = lines[i + 1]
+              .trim()
+              .replace(/^answer:\s*/, '')
+              .replace(/^["']|["']$/g, '')
             i++
           }
           faqItems.push({ question: q, answer: a })
@@ -107,24 +122,26 @@ function parseFrontmatter(raw, filename) {
 
 function renderInline(text) {
   let out = escapeHtml(text)
-  // Inline code
   out = out.replace(/`([^`]+)`/g, '<code>$1</code>')
-  // Links [label](url)
-  out = out.replace(
-    /\[([^\]]+)\]\(([^)]+)\)/g,
-    (_, label, url) => {
-      const safeUrl = url.replace(/"/g, '&quot;')
-      const isExternal = /^https?:\/\//i.test(safeUrl)
-      return isExternal
-        ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`
-        : `<a href="${safeUrl}" data-internal-link="true">${label}</a>`
-    }
-  )
-  // Bold
+  out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+    const safeUrl = url.replace(/"/g, '&quot;')
+    const isExternal = /^https?:\/\//i.test(safeUrl)
+    return isExternal
+      ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`
+      : `<a href="${safeUrl}" data-internal-link="true">${label}</a>`
+  })
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-  // Italic
   out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>')
   return out
+}
+
+const MDX_TAG_MAP = {
+  KeyTakeaways: 'div class="mdx-box mdx-takeaways"',
+  Timeline: 'div class="mdx-box mdx-timeline"',
+  StepGuide: 'div class="mdx-box mdx-steps"',
+  ProConCard: 'div class="mdx-box mdx-procon"',
+  ComparisonTable: 'div class="mdx-box mdx-comparison"',
+  AppCtaCard: 'div class="mdx-box mdx-cta"',
 }
 
 function compileMarkdown(md) {
@@ -170,25 +187,62 @@ function compileMarkdown(md) {
       continue
     }
 
-    // Extract internal links for validation
     const linkMatches = line.matchAll(/\]\((\/blog\/[a-z0-9-]+)\)/g)
     for (const m of linkMatches) {
       internalLinks.push(m[1].replace('/blog/', ''))
     }
 
-    if (!line.trim()) {
+    const trimmed = line.trim()
+    if (!trimmed) {
       i++
       continue
     }
 
-    // Horizontal rule
-    if (/^---+$/.test(line.trim())) {
+    // Handle custom MDX container tags cleanly
+    const openCallout = trimmed.match(
+      /^<Callout(?:\s+type=["']([a-z-]+)["'])?\s*>$/
+    )
+    if (openCallout) {
+      const ctype = openCallout[1] || 'tip'
+      html.push(`<div class="mdx-box mdx-callout mdx-callout-${ctype}">`)
+      i++
+      continue
+    }
+    if (trimmed === '</Callout>') {
+      html.push('</div>')
+      i++
+      continue
+    }
+
+    const openGeneric = trimmed.match(
+      /^<(KeyTakeaways|Timeline|StepGuide|ProConCard|ComparisonTable|AppCtaCard)\s*>$/
+    )
+    if (openGeneric) {
+      html.push(`<${MDX_TAG_MAP[openGeneric[1]]}>`)
+      i++
+      continue
+    }
+
+    const closeGeneric = trimmed.match(
+      /^<\/(KeyTakeaways|Timeline|StepGuide|ProConCard|ComparisonTable|AppCtaCard)>$/
+    )
+    if (closeGeneric) {
+      html.push('</div>')
+      i++
+      continue
+    }
+
+    if (/^<(FaqAccordion|AppCtaCard)\s*\/>$/.test(trimmed)) {
+      i++
+      continue
+    }
+
+    if (/^---+$/.test(trimmed)) {
       html.push('<hr />')
       i++
       continue
     }
 
-    // Headings
     const headingMatch = line.match(/^(#{1,4})\s+(.+)$/)
     if (headingMatch) {
       const level = headingMatch[1].length
@@ -202,18 +256,18 @@ function compileMarkdown(md) {
       continue
     }
 
-    // Blockquote / Callout
-    if (line.trim().startsWith('>')) {
+    if (trimmed.startsWith('>')) {
       const quoteLines = []
       while (i < lines.length && lines[i].trim().startsWith('>')) {
         quoteLines.push(lines[i].trim().replace(/^>\s?/, ''))
         i++
       }
-      html.push(`<blockquote><p>${renderInline(quoteLines.join(' '))}</p></blockquote>`)
+      html.push(
+        `<blockquote><p>${renderInline(quoteLines.join(' '))}</p></blockquote>`
+      )
       continue
     }
 
-    // Markdown Table
     if (
       line.includes('|') &&
       i + 1 < lines.length &&
@@ -248,7 +302,6 @@ function compileMarkdown(md) {
       continue
     }
 
-    // Unordered List
     if (/^\s*[-*]\s+/.test(line)) {
       const items = []
       while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
@@ -261,7 +314,6 @@ function compileMarkdown(md) {
       continue
     }
 
-    // Ordered List
     if (/^\s*\d+\.\s+/.test(line)) {
       const items = []
       while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
@@ -274,7 +326,6 @@ function compileMarkdown(md) {
       continue
     }
 
-    // Paragraph
     const paraLines = []
     while (
       i < lines.length &&
@@ -282,13 +333,16 @@ function compileMarkdown(md) {
       !lines[i].trim().startsWith('#') &&
       !lines[i].trim().startsWith('>') &&
       !lines[i].trim().startsWith('```') &&
+      !lines[i].trim().startsWith('<') &&
       !/^\s*[-*]\s+/.test(lines[i]) &&
       !/^\s*\d+\.\s+/.test(lines[i])
     ) {
       paraLines.push(lines[i].trim())
       i++
     }
-    html.push(`<p>${renderInline(paraLines.join(' '))}</p>`)
+    if (paraLines.length > 0) {
+      html.push(`<p>${renderInline(paraLines.join(' '))}</p>`)
+    }
   }
 
   return {
@@ -315,6 +369,7 @@ function main() {
   }
 
   fs.mkdirSync(POSTS_OUT_DIR, { recursive: true })
+  fs.mkdirSync(INDEX_SHARDS_DIR, { recursive: true })
 
   const seenSlugs = new Set()
   const allPosts = []
@@ -328,7 +383,9 @@ function main() {
     const expectedSlug = file.replace(/\.mdx$/, '')
     const slug = data.slug || expectedSlug
     if (slug !== expectedSlug) {
-      throw new Error(`Slug mismatch in ${file}: frontmatter="${slug}" vs file="${expectedSlug}"`)
+      throw new Error(
+        `Slug mismatch in ${file}: frontmatter="${slug}" vs file="${expectedSlug}"`
+      )
     }
     if (!/^[a-z0-9-]+$/.test(slug)) {
       throw new Error(`Invalid slug "${slug}" in ${file}`)
@@ -368,6 +425,7 @@ function main() {
       author: String(data.author),
       readingTime,
       featured: Boolean(data.featured),
+      trending: Boolean(data.trending),
       wordCount: words,
     }
 
@@ -385,7 +443,9 @@ function main() {
   for (const [slug, post] of compiledMap.entries()) {
     for (const target of post.internalLinks) {
       if (!seenSlugs.has(target)) {
-        throw new Error(`Broken internal link in ${slug}.mdx -> /blog/${target}`)
+        throw new Error(
+          `Broken internal link in ${slug}.mdx -> /blog/${target}`
+        )
       }
     }
   }
@@ -393,7 +453,7 @@ function main() {
   // Sort newest first
   allPosts.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 
-  // Compute related posts per article and write individual JSON payloads
+  // Write individual post JSON payloads with 6 related posts
   for (const meta of allPosts) {
     const full = compiledMap.get(meta.slug)
     const related = allPosts
@@ -407,7 +467,7 @@ function main() {
         return { other, score }
       })
       .sort((a, b) => b.score - a.score)
-      .slice(0, 4)
+      .slice(0, 6)
       .map(({ other }) => ({
         title: other.title,
         description: other.description,
@@ -416,10 +476,7 @@ function main() {
         readingTime: other.readingTime,
       }))
 
-    const payload = {
-      ...full,
-      related,
-    }
+    const payload = { ...full, related }
     delete payload.internalLinks
 
     fs.writeFileSync(
@@ -428,8 +485,32 @@ function main() {
     )
   }
 
-  // Write blog-index.json
   const categories = Array.from(new Set(allPosts.map((p) => p.category))).sort()
+
+  // Write chunked index shards for high-scale lookup + manifest
+  const shardCount = Math.ceil(allPosts.length / INDEX_SHARD_SIZE)
+  for (let s = 0; s < shardCount; s++) {
+    const slice = allPosts.slice(
+      s * INDEX_SHARD_SIZE,
+      (s + 1) * INDEX_SHARD_SIZE
+    )
+    fs.writeFileSync(
+      path.join(INDEX_SHARDS_DIR, `shard-${s}.json`),
+      JSON.stringify({ shard: s, posts: slice })
+    )
+  }
+
+  fs.writeFileSync(
+    path.join(INDEX_SHARDS_DIR, 'manifest.json'),
+    JSON.stringify({
+      total: allPosts.length,
+      shardSize: INDEX_SHARD_SIZE,
+      shardCount,
+      categories,
+    })
+  )
+
+  // Keep unified blog-index.json for instant client search
   fs.writeFileSync(
     path.join(PUBLIC_DIR, 'blog-index.json'),
     JSON.stringify({
@@ -439,38 +520,52 @@ function main() {
     })
   )
 
-  // Write sitemap.xml
-  const staticUrls = [
+  // Sharded Sitemaps (max 5,000 URLs per shard) + Sitemap Index at /sitemap.xml
+  const allUrls = [
     { loc: `${SITE_URL}/`, priority: '1.0', lastmod: '2026-12-06' },
     { loc: `${SITE_URL}/blog`, priority: '0.9', lastmod: '2026-12-06' },
     { loc: `${SITE_URL}/releases`, priority: '0.8', lastmod: '2026-12-06' },
     { loc: `${SITE_URL}/privacy`, priority: '0.5', lastmod: '2026-12-06' },
     { loc: `${SITE_URL}/terms`, priority: '0.5', lastmod: '2026-12-06' },
+    ...allPosts.map((p) => ({
+      loc: `${SITE_URL}/blog/${p.slug}`,
+      priority: '0.7',
+      lastmod: p.updatedAt,
+    })),
   ]
 
-  const sitemapEntries = [
-    ...staticUrls.map(
-      (u) =>
-        `  <url>\n    <loc>${escapeXml(u.loc)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`
-    ),
-    ...allPosts.map(
-      (p) =>
-        `  <url>\n    <loc>${escapeXml(`${SITE_URL}/blog/${p.slug}`)}</loc>\n    <lastmod>${p.updatedAt}</lastmod>\n    <priority>0.7</priority>\n  </url>`
-    ),
-  ]
+  const sitemapShards = Math.ceil(allUrls.length / SITEMAP_SHARD_SIZE)
+  const indexEntries = []
+
+  for (let i = 0; i < sitemapShards; i++) {
+    const slice = allUrls.slice(
+      i * SITEMAP_SHARD_SIZE,
+      (i + 1) * SITEMAP_SHARD_SIZE
+    )
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${slice
+      .map(
+        (u) =>
+          `  <url>\n    <loc>${escapeXml(u.loc)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`
+      )
+      .join('\n')}\n</urlset>\n`
+
+    const shardName = `sitemap-${i}.xml`
+    fs.writeFileSync(path.join(PUBLIC_DIR, shardName), xml)
+    indexEntries.push(
+      `  <sitemap>\n    <loc>${escapeXml(`${SITE_URL}/${shardName}`)}</loc>\n    <lastmod>2026-12-06</lastmod>\n  </sitemap>`
+    )
+  }
 
   fs.writeFileSync(
     path.join(PUBLIC_DIR, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</urlset>\n`
+    `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexEntries.join('\n')}\n</sitemapindex>\n`
   )
 
-  // Write robots.txt
   fs.writeFileSync(
     path.join(PUBLIC_DIR, 'robots.txt'),
     `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
   )
 
-  // Write RSS 2.0 feed (latest 50 posts)
   const rssItems = allPosts
     .slice(0, 50)
     .map(
@@ -485,7 +580,7 @@ function main() {
   )
 
   console.log(
-    `Built blog index: ${allPosts.length} posts across ${categories.length} categories, sitemap.xml, robots.txt, and rss.xml.`
+    `Built blog index: ${allPosts.length} posts (${shardCount} index shards, ${sitemapShards} sitemap shards), sitemap.xml index, robots.txt, and rss.xml.`
   )
 }
 
