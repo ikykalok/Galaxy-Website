@@ -5,7 +5,13 @@ import { GITHUB_REPO_URL, type ReleaseInfo } from '../hooks/useLatestRelease'
 import { useAppToast } from '../context/DownloadToastContext'
 import { GitHubIcon } from './BrandIcons'
 
-export type RoutePath = '/' | '/privacy' | '/terms' | '/releases'
+export type RoutePath =
+  | '/'
+  | '/privacy'
+  | '/terms'
+  | '/releases'
+  | '/blog'
+  | `/blog/${string}`
 
 interface NavbarProps {
   currentPath: RoutePath
@@ -38,6 +44,7 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
     { label: 'FAQ', path: '/', hash: '#faq' },
     { label: 'About', path: '/', hash: '#about' },
     { label: 'Support', path: '/', hash: '#support' },
+    { label: 'Blog', path: '/blog' },
     { label: 'Releases', path: '/releases' },
   ]
 
@@ -80,7 +87,8 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
           <div className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => {
               const isActive =
-                item.path === '/releases' && currentPath === '/releases'
+                (item.path === '/releases' && currentPath === '/releases') ||
+                (item.path === '/blog' && currentPath.startsWith('/blog'))
               return (
                 <button
                   key={item.label}

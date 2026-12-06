@@ -23,6 +23,13 @@ export function Footer({
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
+              onClick={() => onNavigate('/blog')}
+              className="nb-press rounded-full border-[1.5px] border-[#111111] bg-[#E5D9FF] px-4 py-2 text-xs font-bold text-[#111111]"
+            >
+              Blog
+            </button>
+            <button
+              type="button"
               onClick={() => onNavigate('/privacy')}
               className="nb-press rounded-full border-[1.5px] border-[#111111] bg-white px-4 py-2 text-xs font-bold text-[#111111]"
             >

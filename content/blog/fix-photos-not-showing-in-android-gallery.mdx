@@ -1,0 +1,49 @@
+---
+title: "Why Photos Are Not Showing in Android Gallery (Fixes)"
+slug: "fix-photos-not-showing-in-android-gallery"
+metaTitle: "Photos Not Showing in Android Gallery? 5 Real Fixes"
+metaDescription: "Downloaded or snapped photos missing from your Android gallery? Fix .nomedia files, ignored albums, and MediaStore sync issues fast."
+excerpt: "If new photos or downloaded images are missing from your Android gallery, one of these five quick checks usually fixes it."
+category: "Troubleshooting"
+tags: ["troubleshooting", "android-gallery", "nomedia", "fixes"]
+primaryKeyword: "photos not showing in android gallery"
+secondaryKeywords: ["missing photos android gallery", "gallery not updating android", "fix nomedia android"]
+searchIntent: "troubleshooting"
+cluster: "gallery-troubleshooting"
+publishedAt: "2026-12-06"
+updatedAt: "2026-12-06"
+author:
+  name: "Alok"
+  role: "Independent Android Developer"
+readingTime: 5
+featured: false
+status: "published"
+coverAlt: "Fixing missing photos in Android gallery"
+faqs:
+  - question: "Why do downloaded images sometimes not appear in my gallery?"
+    answer: "Some apps save images inside private app directories or folders containing a .nomedia file, which tells Android's MediaStore to skip them."
+  - question: "Will restarting my phone fix a stuck MediaStore scan?"
+    answer: "Often yes. A reboot forces Android's MediaProvider service to re-index new files in DCIM, Pictures, and Downloads."
+  - question: "Can an ignored album setting hide my photos?"
+    answer: "Yes. Check your gallery app's Ignored Albums or Hidden Folders list to make sure the folder wasn't excluded by mistake."
+---
+
+**Quick Takeaway:** Missing photos in an Android gallery are almost always caused by a hidden `.nomedia` file, an excluded/ignored album setting, or a stalled MediaStore scan.
+
+You just saved an image or finished a shoot, but the photo is nowhere in your timeline. Before assuming the file is lost, check where Android stores and indexes it.
+
+## 1. Check for a `.nomedia` File
+
+Android skips any folder that contains an empty `.nomedia` file. Open your file manager, enable **Show hidden files**, and look inside `Pictures` or `Download`. If you see `.nomedia` in a folder you want visible, delete that file and wait a few seconds.
+
+## 2. Review Ignored Albums
+
+In **Galaxy**, open **Settings > Ignored Albums** to confirm you didn't accidentally hide `Downloads`, `Screenshots`, or a specific camera folder.
+
+## 3. Verify Storage Permissions
+
+On Android 14 and newer, selecting **Allow limited access** restricts your gallery to only a handful of chosen photos. Switch the permission to **Allow all** in **Settings > Apps > Galaxy > Permissions > Photos and videos**.
+
+## 4. Force a MediaStore Refresh
+
+Restarting your phone triggers a fresh media scan. If you moved files over USB, safely eject and reboot so thumbnails rebuild cleanly.

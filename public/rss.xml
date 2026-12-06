@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Galaxy Android Gallery Blog</title>
+    <link>https://galaxy-gallery.vercel.app/blog</link>
+    <description>Practical Android photography, gallery organization, privacy, and media format guides.</description>
+    <item>
+      <title>Top Ad-Free Android Gallery Apps Worth Using</title>
+      <link>https://galaxy-gallery.vercel.app/blog/ad-free-android-gallery-apps-2026</link>
+      <guid>https://galaxy-gallery.vercel.app/blog/ad-free-android-gallery-apps-2026</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Discover fast, ad-free Android gallery apps that respect your storage and privacy. Compare features, speed, and local album tools.</description>
+    </item>
+    <item>
+      <title>Best Offline Gallery Apps for Android Without Ads</title>
+      <link>https://galaxy-gallery.vercel.app/blog/best-offline-gallery-apps-android</link>
+      <guid>https://galaxy-gallery.vercel.app/blog/best-offline-gallery-apps-android</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Compare the fastest offline Android gallery apps with zero ads, local storage control, and built-in privacy tools. Find the right fit for your phone.</description>
+    </item>
+    <item>
+      <title>Why Photos Are Not Showing in Android Gallery (Fixes)</title>
+      <link>https://galaxy-gallery.vercel.app/blog/fix-photos-not-showing-in-android-gallery</link>
+      <guid>https://galaxy-gallery.vercel.app/blog/fix-photos-not-showing-in-android-gallery</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Downloaded or snapped photos missing from your Android gallery? Fix .nomedia files, ignored albums, and MediaStore sync issues fast.</description>
+    </item>
+    <item>
+      <title>Free Up Android Storage Without Deleting Memories</title>
+      <link>https://galaxy-gallery.vercel.app/blog/free-up-android-storage-without-deleting-photos</link>
+      <guid>https://galaxy-gallery.vercel.app/blog/free-up-android-storage-without-deleting-photos</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Reclaim gigabytes of Android storage without losing your favorite photos. Practical steps for WhatsApp bloat, 4K videos, and caches.</description>
+    </item>
+    <item>
+      <title>Galaxy vs Google Photos: Offline Speed and Privacy</title>
+      <link>https://galaxy-gallery.vercel.app/blog/galaxy-vs-google-photos-offline</link>
+      <guid>https://galaxy-gallery.vercel.app/blog/galaxy-vs-google-photos-offline</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Compare Galaxy and Google Photos on offline browsing speed, local storage control, AI search privacy, and ad-free usability.</description>
+    </item>
+    <item>
+      <title>How to Remove EXIF &amp; GPS Data From Android Photos</title>
+      <link>https://galaxy-gallery.vercel.app/blog/remove-exif-gps-data-android-photos</link>
+      <guid>https://galaxy-gallery.vercel.app/blog/remove-exif-gps-data-android-photos</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Learn how to view and strip hidden GPS coordinates and camera EXIF metadata from Android photos before sharing them online.</description>
+    </item>
+  </channel>
+</rss>

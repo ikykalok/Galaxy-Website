@@ -12,11 +12,15 @@ import { Footer } from './components/Footer'
 import { PrivacyPolicy } from './pages/PrivacyPolicy'
 import { TermsConditions } from './pages/TermsConditions'
 import { ReleasesPage } from './pages/ReleasesPage'
+import { BlogIndexPage } from './pages/BlogIndexPage'
+import { BlogPostPage } from './pages/BlogPostPage'
 
 function normalizePath(pathname: string): RoutePath {
   if (pathname === '/privacy') return '/privacy'
   if (pathname === '/terms') return '/terms'
   if (pathname === '/releases') return '/releases'
+  if (pathname === '/blog') return '/blog'
+  if (pathname.startsWith('/blog/')) return pathname as RoutePath
   return '/'
 }
 
@@ -133,6 +137,19 @@ function GalaxyAppShell() {
               key="releases"
               releases={releases}
               loading={loading}
+              onNavigate={navigate}
+            />
+          )}
+
+          {currentPath === '/blog' && (
+            <BlogIndexPage key="blog-index" onNavigate={navigate} />
+          )}
+
+          {currentPath.startsWith('/blog/') && (
+            <BlogPostPage
+              key={currentPath}
+              slug={currentPath.replace('/blog/', '')}
+              latest={latest}
               onNavigate={navigate}
             />
           )}
