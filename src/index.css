@@ -71,3 +71,137 @@
   background: rgba(17, 17, 17, 0.2);
   border-radius: 9999px;
 }
+
+/* Blog article prose styling */
+.blog-prose {
+  color: #1f1f1f;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.blog-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111111;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 6.5rem;
+}
+
+.blog-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111111;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  scroll-margin-top: 6.5rem;
+}
+
+.blog-prose p {
+  margin-bottom: 1.15rem;
+}
+
+.blog-prose ul,
+.blog-prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.4rem;
+}
+
+.blog-prose ul {
+  list-style-type: disc;
+}
+
+.blog-prose ol {
+  list-style-type: decimal;
+}
+
+.blog-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.blog-prose a {
+  color: #111111;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.blog-prose a:hover {
+  background-color: #ffe566;
+}
+
+.blog-prose blockquote {
+  margin: 1.5rem 0;
+  border: 1.5px solid #111111;
+  border-radius: 18px;
+  background-color: #fff3b0;
+  padding: 1rem 1.25rem;
+  font-weight: 500;
+}
+
+.blog-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.blog-prose code {
+  border-radius: 6px;
+  border: 1px solid #11111130;
+  background-color: #eceae2;
+  padding: 0.12rem 0.4rem;
+  font-size: 0.875em;
+  font-weight: 600;
+}
+
+.blog-prose pre {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1.5px solid #111111;
+  background-color: #18181b;
+  padding: 1rem 1.25rem;
+  color: #faf8f3;
+}
+
+.blog-prose pre code {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-weight: 400;
+}
+
+.blog-prose .table-wrap {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1.5px solid #111111;
+  background-color: #ffffff;
+}
+
+.blog-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.blog-prose th {
+  background-color: #e5d9ff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-bottom: 1.5px solid #111111;
+}
+
+.blog-prose td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #11111120;
+}
+
+.blog-prose tr:last-child td {
+  border-bottom: none;
+}

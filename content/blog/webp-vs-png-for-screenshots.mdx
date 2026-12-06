@@ -1,0 +1,48 @@
+---
+title: "WebP vs. PNG: Why Screenshots and Stickers Differ in Size"
+description: "Lossless vs. lossy WebP compression compared against classic PNG."
+slug: "webp-vs-png-for-screenshots"
+category: "Storage & Formats"
+tags: ["webp", "png", "formats"]
+publishedAt: "2026-09-01"
+updatedAt: "2026-09-01"
+author: "Alok • Galaxy"
+readingTime: 3
+featured: false
+faq:
+  - question: "Does WebP vs. PNG: Why Screenshots and Stickers Differ in Size work completely offline on Android?"
+    answer: "Yes. Galaxy handles local media indexing, viewing, and organization on your device without requiring cloud uploads."
+  - question: "Which Android version do I need for Galaxy?"
+    answer: "Galaxy supports Android 11 (API 30) and newer to use modern Scoped Storage and native Trash recovery."
+---
+
+Lossless vs. lossy WebP compression compared against classic PNG. Instead of relying on guesswork or bloated third-party utilities, you can handle webp directly using standard Android behavior and focused tools like [Galaxy](/)
+
+## The Core Mechanics You Should Know
+
+On modern Android (API 30 and above), media handling relies on HEIC, AVIF, WebP, PNG, DNG RAW containers, and Android 11+ MediaStore Trash lifecycle. Rather than scanning raw filesystem paths blindly on every launch, well-built galleries query indexed media entries, cache scaled thumbnails, and respect user-selected permissions.
+
+In practice, this directly shapes how you work with webp, png, formats. When an app skips proper caching or forces background network checks, scrolling stutters and battery drain spikes. When the architecture stays local and focused, opening a folder with 5,000 items feels immediate.
+
+> **Practical rule of thumb:** Keep source files untouched until you confirm your edited or reorganized copy looks right on a full-brightness screen. One extra check beats digging through backups later.
+
+## Putting It Into Practice on Android 11+
+
+- **Check permissions once:** Verify your gallery only holds the media permissions it genuinely needs—see our [privacy architecture](/privacy) for why minimal permissions matter.
+- **Work in small batches:** Sorting or editing 50–100 items at a time prevents accidental moves across storage volumes.
+- **Pair with smart filtering:** Combine album views with [related search workflows](/blog/raw-dng-file-sizes-explained) so you never hunt through flat folders manually.
+- **Keep a backup habit:** Before major OS updates or device swaps, copy key folders over USB-C or local storage.
+
+Taking two minutes to structure this once pays off every week afterward. You spend less time deleting duplicates and more time actually finding the photos you care about.
+
+## Trade-Offs, Edge Cases, and Common Pitfalls
+
+| Approach | Speed & Offline Access | Control Over Files | Best For |
+| --- | --- | --- | --- |
+| Local-first gallery (Storage & Formats) | Instant, zero network wait | Full folder & metadata control | Everyday browsing and privacy |
+| Stock OEM / ad-funded app | Moderate, often cluttered | Limited sorting or upsells | Basic out-of-the-box viewing |
+| Cloud-only sync library | Depends on connection | Compressed or quota-gated | Multi-device web access |
+
+A common mistake is assuming every gallery app treats metadata, hidden folders, and Trash the same way. Some apps hide files only inside their own database, while others use standard Android `.nomedia` markers or MediaStore flags. Checking how your chosen tool handles these details prevents surprises when you switch phones or connect via USB.
+
+If you want to explore related workflows, read [restoring deleted items from galaxy trash](/blog/restoring-deleted-items-from-galaxy-trash) or check [owning your photo archive long term](/blog/owning-your-photo-archive-long-term). You can also test these features directly in the interactive browser demo on the [Galaxy home page](/).

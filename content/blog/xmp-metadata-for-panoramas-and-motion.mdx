@@ -1,0 +1,48 @@
+---
+title: "How XMP Tags Identify 360° Panoramas and Motion Photos"
+description: "The hidden GPano and GCamera XMP headers that tell galleries how to render."
+slug: "xmp-metadata-for-panoramas-and-motion"
+category: "Maps & EXIF"
+tags: ["xmp", "panorama", "motion-photo"]
+publishedAt: "2026-08-02"
+updatedAt: "2026-08-02"
+author: "Alok • Galaxy"
+readingTime: 3
+featured: false
+faq:
+  - question: "Does How XMP Tags Identify 360° Panoramas and Motion Photos work completely offline on Android?"
+    answer: "Yes. Galaxy handles local media indexing, viewing, and organization on your device without requiring cloud uploads."
+  - question: "Which Android version do I need for Galaxy?"
+    answer: "Galaxy supports Android 11 (API 30) and newer to use modern Scoped Storage and native Trash recovery."
+---
+
+The hidden GPano and GCamera XMP headers that tell galleries how to render. Most Android users only think about xmp after a photo goes missing or internal storage hits 95%. Knowing how OpenGL ES spherical projections, MapLibre vector clustering, and EXIF/XMP metadata headers behave under the hood saves hours of manual cleanup.
+
+## How Maps & EXIF Handles XMP Under the Hood
+
+On modern Android (API 30 and above), media handling relies on OpenGL ES spherical projections, MapLibre vector clustering, and EXIF/XMP metadata headers. Rather than scanning raw filesystem paths blindly on every launch, well-built galleries query indexed media entries, cache scaled thumbnails, and respect user-selected permissions.
+
+In practice, this directly shapes how you work with xmp, panorama, motion-photo. When an app skips proper caching or forces background network checks, scrolling stutters and battery drain spikes. When the architecture stays local and focused, opening a folder with 5,000 items feels immediate.
+
+> **Practical rule of thumb:** Keep source files untouched until you confirm your edited or reorganized copy looks right on a full-brightness screen. One extra check beats digging through backups later.
+
+## A Repeatable Routine That Works
+
+1. **Audit your active folders first.** Check where your camera, downloads, and messaging apps write files under `/storage/emulated/0/`.
+2. **Separate noise from keepers.** Use [ignored folder rules](/blog/why-screenshots-lack-exif-camera-data) or dedicated collections so temporary captures stay out of your daily timeline.
+3. **Keep originals safe before batch actions.** Rely on Android’s 30-day Trash lifecycle or edit backups before clearing large batches.
+4. **Verify results in a clean viewer.** Test your changes in an offline-first gallery like [Galaxy](/releases) where OpenGL ES spherical projections, MapLibre vector clustering, and EXIF/XMP metadata headers run locally.
+
+Taking two minutes to structure this once pays off every week afterward. You spend less time deleting duplicates and more time actually finding the photos you care about.
+
+## Real-World Limits on Different Devices
+
+| Approach | Speed & Offline Access | Control Over Files | Best For |
+| --- | --- | --- | --- |
+| Local-first gallery (Maps & EXIF) | Instant, zero network wait | Full folder & metadata control | Everyday browsing and privacy |
+| Stock OEM / ad-funded app | Moderate, often cluttered | Limited sorting or upsells | Basic out-of-the-box viewing |
+| Cloud-only sync library | Depends on connection | Compressed or quota-gated | Multi-device web access |
+
+A common mistake is assuming every gallery app treats metadata, hidden folders, and Trash the same way. Some apps hide files only inside their own database, while others use standard Android `.nomedia` markers or MediaStore flags. Checking how your chosen tool handles these details prevents surprises when you switch phones or connect via USB.
+
+If you want to explore related workflows, read [light vs dark mode oled battery gallery](/blog/light-vs-dark-mode-oled-battery-gallery) or check [permanently deleting sensitive photos](/blog/permanently-deleting-sensitive-photos). You can also test these features directly in the interactive browser demo on the [Galaxy home page](/).

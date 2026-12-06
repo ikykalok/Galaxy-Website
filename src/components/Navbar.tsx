@@ -88,7 +88,8 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
             {navItems.map((item) => {
               const isActive =
                 (item.path === '/releases' && currentPath === '/releases') ||
-                (item.path === '/blog' && currentPath.startsWith('/blog'))
+                (item.path === '/blog' &&
+                  (currentPath === '/blog' || currentPath.startsWith('/blog/')))
               return (
                 <button
                   key={item.label}

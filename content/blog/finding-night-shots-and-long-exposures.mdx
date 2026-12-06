@@ -1,0 +1,48 @@
+---
+title: "Instant Filters for Night Shots and Long Exposures"
+description: "Surface low-light and tripod captures across years of photos in one tap."
+slug: "finding-night-shots-and-long-exposures"
+category: "On-Device AI"
+tags: ["night-mode", "search", "photography"]
+publishedAt: "2026-05-17"
+updatedAt: "2026-05-17"
+author: "Alok • Galaxy"
+readingTime: 3
+featured: false
+faq:
+  - question: "Does Instant Filters for Night Shots and Long Exposures work completely offline on Android?"
+    answer: "Yes. Galaxy handles local media indexing, viewing, and organization on your device without requiring cloud uploads."
+  - question: "Which Android version do I need for Galaxy?"
+    answer: "Galaxy supports Android 11 (API 30) and newer to use modern Scoped Storage and native Trash recovery."
+---
+
+Most default phone galleries hide how night-mode actually works. Underneath the thumbnails, quantized CLIP ONNX models, local Room vector storage, and Smart Scan background leases determine whether your library feels instant or sluggish.
+
+## Breaking Down the Workflow
+
+On modern Android (API 30 and above), media handling relies on quantized CLIP ONNX models, local Room vector storage, and Smart Scan background leases. Rather than scanning raw filesystem paths blindly on every launch, well-built galleries query indexed media entries, cache scaled thumbnails, and respect user-selected permissions.
+
+In practice, this directly shapes how you work with night-mode, search, photography. When an app skips proper caching or forces background network checks, scrolling stutters and battery drain spikes. When the architecture stays local and focused, opening a folder with 5,000 items feels immediate.
+
+> **Device note:** Behavior across Pixel, Samsung, OnePlus, and Xiaomi devices can vary slightly because OEM camera apps write custom sidecar tags, even though Android’s underlying MediaStore API follows the same rules.
+
+## Clean Execution Without Extra Apps
+
+1. **Audit your active folders first.** Check where your camera, downloads, and messaging apps write files under `/storage/emulated/0/`.
+2. **Separate noise from keepers.** Use [ignored folder rules](/blog/filtering-by-camera-model-android) or dedicated collections so temporary captures stay out of your daily timeline.
+3. **Keep originals safe before batch actions.** Rely on Android’s 30-day Trash lifecycle or edit backups before clearing large batches.
+4. **Verify results in a clean viewer.** Test your changes in an offline-first gallery like [Galaxy](/releases) where quantized CLIP ONNX models, local Room vector storage, and Smart Scan background leases run locally.
+
+Taking two minutes to structure this once pays off every week afterward. You spend less time deleting duplicates and more time actually finding the photos you care about.
+
+## Comparison: Local Control vs. Automated Defaults
+
+| Factor | What Helps Most | What Causes Friction |
+| --- | --- | --- |
+| Storage & indexing | Clean DCIM / Pictures folders | Hidden app caches in MediaStore |
+| Performance | Downsampled disk thumbnails | Decoding full 48MP frames on scroll |
+| Safety | Trash bin + edit backups | Instant permanent overwrite |
+
+A common mistake is assuming every gallery app treats metadata, hidden folders, and Trash the same way. Some apps hide files only inside their own database, while others use standard Android `.nomedia` markers or MediaStore flags. Checking how your chosen tool handles these details prevents surprises when you switch phones or connect via USB.
+
+For the next step in your setup, see [compass overlay in 360 viewer](/blog/compass-overlay-in-360-viewer) and [galaxy vs fossify gallery features](/blog/galaxy-vs-fossify-gallery-features). When you are ready to run it on your own phone, grab the latest signed build from [Galaxy Releases](/releases).

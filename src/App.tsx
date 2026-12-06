@@ -16,11 +16,14 @@ import { BlogIndexPage } from './pages/BlogIndexPage'
 import { BlogPostPage } from './pages/BlogPostPage'
 
 function normalizePath(pathname: string): RoutePath {
-  if (pathname === '/privacy') return '/privacy'
-  if (pathname === '/terms') return '/terms'
-  if (pathname === '/releases') return '/releases'
-  if (pathname === '/blog') return '/blog'
-  if (pathname.startsWith('/blog/')) return pathname as RoutePath
+  const clean = pathname.replace(/\/+$/, '') || '/'
+  if (clean === '/privacy') return '/privacy'
+  if (clean === '/terms') return '/terms'
+  if (clean === '/releases') return '/releases'
+  if (clean === '/blog') return '/blog'
+  if (clean.startsWith('/blog/') && clean.length > 6) {
+    return clean as RoutePath
+  }
   return '/'
 }
 
@@ -148,7 +151,7 @@ function GalaxyAppShell() {
           {currentPath.startsWith('/blog/') && (
             <BlogPostPage
               key={currentPath}
-              slug={currentPath.replace('/blog/', '')}
+              slug={currentPath.slice('/blog/'.length)}
               latest={latest}
               onNavigate={navigate}
             />

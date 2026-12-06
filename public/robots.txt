@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://galaxy-gallery.vercel.app/sitemap.xml
+Sitemap: https://galaxy-website-and-apk.vercel.app/sitemap.xml

@@ -1,0 +1,48 @@
+---
+title: "Sorting Useful Downloads Before Clearing the Downloads Folder"
+description: "Move keepers into dedicated collections so bulk purges stay safe."
+slug: "organizing-downloads-before-monthly-purge"
+category: "Storage & Formats"
+tags: ["downloads", "albums", "cleanup"]
+publishedAt: "2026-09-28"
+updatedAt: "2026-09-28"
+author: "Alok • Galaxy"
+readingTime: 3
+featured: true
+faq:
+  - question: "Does Sorting Useful Downloads Before Clearing the Downloads Folder work completely offline on Android?"
+    answer: "Yes. Galaxy handles local media indexing, viewing, and organization on your device without requiring cloud uploads."
+  - question: "Which Android version do I need for Galaxy?"
+    answer: "Galaxy supports Android 11 (API 30) and newer to use modern Scoped Storage and native Trash recovery."
+---
+
+Move keepers into dedicated collections so bulk purges stay safe. Most Android users only think about downloads after a photo goes missing or internal storage hits 95%. Knowing how HEIC, AVIF, WebP, PNG, DNG RAW containers, and Android 11+ MediaStore Trash lifecycle behave under the hood saves hours of manual cleanup.
+
+## How Storage & Formats Handles DOWNLOADS Under the Hood
+
+On modern Android (API 30 and above), media handling relies on HEIC, AVIF, WebP, PNG, DNG RAW containers, and Android 11+ MediaStore Trash lifecycle. Rather than scanning raw filesystem paths blindly on every launch, well-built galleries query indexed media entries, cache scaled thumbnails, and respect user-selected permissions.
+
+In practice, this directly shapes how you work with downloads, albums, cleanup. When an app skips proper caching or forces background network checks, scrolling stutters and battery drain spikes. When the architecture stays local and focused, opening a folder with 5,000 items feels immediate.
+
+> **Practical rule of thumb:** Keep source files untouched until you confirm your edited or reorganized copy looks right on a full-brightness screen. One extra check beats digging through backups later.
+
+## A Repeatable Routine That Works
+
+1. **Audit your active folders first.** Check where your camera, downloads, and messaging apps write files under `/storage/emulated/0/`.
+2. **Separate noise from keepers.** Use [ignored folder rules](/blog/handling-camera-temp-files-and-sidecars) or dedicated collections so temporary captures stay out of your daily timeline.
+3. **Keep originals safe before batch actions.** Rely on Android’s 30-day Trash lifecycle or edit backups before clearing large batches.
+4. **Verify results in a clean viewer.** Test your changes in an offline-first gallery like [Galaxy](/releases) where HEIC, AVIF, WebP, PNG, DNG RAW containers, and Android 11+ MediaStore Trash lifecycle run locally.
+
+Taking two minutes to structure this once pays off every week afterward. You spend less time deleting duplicates and more time actually finding the photos you care about.
+
+## Real-World Limits on Different Devices
+
+| Approach | Speed & Offline Access | Control Over Files | Best For |
+| --- | --- | --- | --- |
+| Local-first gallery (Storage & Formats) | Instant, zero network wait | Full folder & metadata control | Everyday browsing and privacy |
+| Stock OEM / ad-funded app | Moderate, often cluttered | Limited sorting or upsells | Basic out-of-the-box viewing |
+| Cloud-only sync library | Depends on connection | Compressed or quota-gated | Multi-device web access |
+
+A common mistake is assuming every gallery app treats metadata, hidden folders, and Trash the same way. Some apps hide files only inside their own database, while others use standard Android `.nomedia` markers or MediaStore flags. Checking how your chosen tool handles these details prevents surprises when you switch phones or connect via USB.
+
+If you want to explore related workflows, read [handling edited photo copies](/blog/handling-edited-photo-copies) or check [matching screen brightness while editing](/blog/matching-screen-brightness-while-editing). You can also test these features directly in the interactive browser demo on the [Galaxy home page](/).

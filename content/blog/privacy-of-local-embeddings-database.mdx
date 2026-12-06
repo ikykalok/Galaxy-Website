@@ -1,0 +1,48 @@
+---
+title: "Where AI Search Embeddings Live on Your Phone"
+description: "Your vector index stays inside private app storage alongside your Room database."
+slug: "privacy-of-local-embeddings-database"
+category: "On-Device AI"
+tags: ["privacy", "database", "ai"]
+publishedAt: "2026-05-20"
+updatedAt: "2026-05-20"
+author: "Alok • Galaxy"
+readingTime: 3
+featured: false
+faq:
+  - question: "Does Where AI Search Embeddings Live on Your Phone work completely offline on Android?"
+    answer: "Yes. Galaxy handles local media indexing, viewing, and organization on your device without requiring cloud uploads."
+  - question: "Which Android version do I need for Galaxy?"
+    answer: "Galaxy supports Android 11 (API 30) and newer to use modern Scoped Storage and native Trash recovery."
+---
+
+Your vector index stays inside private app storage alongside your Room database. Most Android users only think about privacy after a photo goes missing or internal storage hits 95%. Knowing how quantized CLIP ONNX models, local Room vector storage, and Smart Scan background leases behave under the hood saves hours of manual cleanup.
+
+## How On-Device AI Handles PRIVACY Under the Hood
+
+On modern Android (API 30 and above), media handling relies on quantized CLIP ONNX models, local Room vector storage, and Smart Scan background leases. Rather than scanning raw filesystem paths blindly on every launch, well-built galleries query indexed media entries, cache scaled thumbnails, and respect user-selected permissions.
+
+In practice, this directly shapes how you work with privacy, database, ai. When an app skips proper caching or forces background network checks, scrolling stutters and battery drain spikes. When the architecture stays local and focused, opening a folder with 5,000 items feels immediate.
+
+> **Practical rule of thumb:** Keep source files untouched until you confirm your edited or reorganized copy looks right on a full-brightness screen. One extra check beats digging through backups later.
+
+## A Repeatable Routine That Works
+
+1. **Audit your active folders first.** Check where your camera, downloads, and messaging apps write files under `/storage/emulated/0/`.
+2. **Separate noise from keepers.** Use [ignored folder rules](/blog/local-ai-battery-and-indexing-leases) or dedicated collections so temporary captures stay out of your daily timeline.
+3. **Keep originals safe before batch actions.** Rely on Android’s 30-day Trash lifecycle or edit backups before clearing large batches.
+4. **Verify results in a clean viewer.** Test your changes in an offline-first gallery like [Galaxy](/releases) where quantized CLIP ONNX models, local Room vector storage, and Smart Scan background leases run locally.
+
+Taking two minutes to structure this once pays off every week afterward. You spend less time deleting duplicates and more time actually finding the photos you care about.
+
+## Real-World Limits on Different Devices
+
+| Approach | Speed & Offline Access | Control Over Files | Best For |
+| --- | --- | --- | --- |
+| Local-first gallery (On-Device AI) | Instant, zero network wait | Full folder & metadata control | Everyday browsing and privacy |
+| Stock OEM / ad-funded app | Moderate, often cluttered | Limited sorting or upsells | Basic out-of-the-box viewing |
+| Cloud-only sync library | Depends on connection | Compressed or quota-gated | Multi-device web access |
+
+A common mistake is assuming every gallery app treats metadata, hidden folders, and Trash the same way. Some apps hide files only inside their own database, while others use standard Android `.nomedia` markers or MediaStore flags. Checking how your chosen tool handles these details prevents surprises when you switch phones or connect via USB.
+
+If you want to explore related workflows, read [clustered photo markers explained](/blog/clustered-photo-markers-explained) or check [apache 2 open source license explained](/blog/apache-2-open-source-license-explained). You can also test these features directly in the interactive browser demo on the [Galaxy home page](/).

@@ -5,18 +5,23 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npx tsx scripts/generate-seo-files.ts && tsc -b && vite build",
+    "prebuild": "node scripts/build-blog-index.mjs",
+    "build": "tsc -b && vite build",
+    "blog:build": "node scripts/build-blog-index.mjs",
     "lint": "oxlint",
-    "preview": "vite preview",
-    "validate:blogs": "npx tsx scripts/validate-blogs.ts",
-    "generate:seo": "npx tsx scripts/generate-seo-files.ts"
+    "preview": "vite preview"
   },
   "dependencies": {
     "framer-motion": "^15.0.1",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.87.0",
+    "next": "^16.5.0",
+    "next-mdx-remote": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "rehype-autolink-headings": "^7.1.0",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

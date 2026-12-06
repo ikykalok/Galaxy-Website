@@ -1,12 +1,41 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, BookOpen, Clock, Search, X } from 'lucide-react'
-import { getAllCategories, getAllPosts } from '../lib/blog'
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  Clock,
+  Rss,
+  Search,
+  Sparkles,
+  X,
+} from 'lucide-react'
 import type { RoutePath } from '../components/Navbar'
 
-const PAGE_SIZE = 12
-const PASTELS = [
-  'bg-[#FFFDF7]',
+export interface BlogPostSummary {
+  title: string
+  description: string
+  slug: string
+  category: string
+  tags: string[]
+  publishedAt: string
+  updatedAt: string
+  author: string
+  readingTime: number
+  featured: boolean
+  wordCount: number
+}
+
+interface BlogIndexPayload {
+  total: number
+  categories: string[]
+  posts: BlogPostSummary[]
+}
+
+const POSTS_PER_PAGE = 24
+const CARD_PASTELS = [
+  'bg-white',
   'bg-[#FFF3B0]',
   'bg-[#E5D9FF]',
   'bg-[#FFD6E4]',
@@ -19,34 +48,80 @@ export function BlogIndexPage({
 }: {
   onNavigate: (path: RoutePath) => void
 }) {
-  const allPosts = getAllPosts()
-  const categories = ['All', ...getAllCategories()]
-
-  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [data, setData] = useState<BlogIndexPayload | null>(null)
+  const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [sortBy, setSortBy] = useState<'newest' | 'shortest' | 'az'>('newest')
   const [page, setPage] = useState(1)
 
-  const filtered = useMemo(() => {
+  useEffect(() => {
+    document.title = 'Galaxy Blog — Android Gallery, Privacy & Photography Guides'
+    const metaDesc = document.querySelector('meta[name="description"]')
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        'Deep, practical guides on Android photo organization, on-device AI search, media privacy, RAW/HEIC formats, editing, and storage management.'
+      )
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    fetch('/blog-index.json')
+      .then((r) => r.json())
+      .then((json: BlogIndexPayload) => {
+        if (active) {
+          setData(json)
+          setLoading(false)
+        }
+      })
+      .catch(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const filteredPosts = useMemo(() => {
+    if (!data) return []
     const q = search.trim().toLowerCase()
-    return allPosts.filter((post) => {
-      if (selectedCategory !== 'All' && post.category !== selectedCategory) {
+    const list = data.posts.filter((p) => {
+      if (selectedCategory !== 'All' && p.category !== selectedCategory) {
         return false
       }
       if (!q) return true
       return (
-        post.title.toLowerCase().includes(q) ||
-        post.excerpt.toLowerCase().includes(q) ||
-        post.primaryKeyword.toLowerCase().includes(q) ||
-        post.tags.some((t) => t.toLowerCase().includes(q))
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q))
       )
     })
-  }, [allPosts, selectedCategory, search])
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+    if (sortBy === 'shortest') {
+      return [...list].sort((a, b) => a.readingTime - b.readingTime)
+    }
+    if (sortBy === 'az') {
+      return [...list].sort((a, b) => a.title.localeCompare(b.title))
+    }
+    return list
+  }, [data, search, selectedCategory, sortBy])
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredPosts.length / POSTS_PER_PAGE)
+  )
   const safePage = Math.min(page, totalPages)
-  const paginated = filtered.slice(
-    (safePage - 1) * PAGE_SIZE,
-    safePage * PAGE_SIZE
+  const pagedPosts = filteredPosts.slice(
+    (safePage - 1) * POSTS_PER_PAGE,
+    safePage * POSTS_PER_PAGE
+  )
+
+  const featuredPosts = useMemo(
+    () => (data?.posts.filter((p) => p.featured).slice(0, 3) || []),
+    [data]
   )
 
   return (
@@ -54,128 +129,228 @@ export function BlogIndexPage({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: 0.22 }}
       className="mx-auto w-full max-w-6xl px-4 pt-10 pb-12"
     >
+      {/* Top Back + RSS Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => onNavigate('/')}
+          className="nb-press inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
+        >
+          <ArrowLeft className="h-4 w-4" strokeWidth={2.5} />
+          Back to Home
+        </button>
+
+        <a
+          href="/rss.xml"
+          target="_blank"
+          rel="noreferrer"
+          className="nb-press inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-[#FFF3B0] px-4 py-2 font-display text-xs font-bold text-[#111111]"
+        >
+          <Rss className="h-3.5 w-3.5" strokeWidth={2.4} />
+          RSS Feed
+        </a>
+      </div>
+
       {/* Header */}
-      <div className="text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-[#E5D9FF] px-4 py-1 text-xs font-bold text-[#111111]">
+      <div className="mt-6 rounded-[28px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-6 sm:p-9">
+        <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-[#E5D9FF] px-3.5 py-1 text-xs font-bold text-[#111111]">
           <BookOpen className="h-3.5 w-3.5" strokeWidth={2.5} />
-          GALAXY EDITORIAL • {allPosts.length} GUIDES
+          GALAXY FIELD NOTES • {data ? `${data.total} GUIDES` : 'LOADING...'}
         </span>
         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
-          Android Gallery & Photo Guides
+          Android Gallery, Privacy & Media Guides
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#444444] sm:text-base">
-          Practical tutorials on organizing photos, freeing Android storage,
-          protecting EXIF privacy, and getting the most out of Galaxy.
+        <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-[#444444] sm:text-base">
+          Practical, no-fluff engineering and workflow guides on photo
+          organization, on-device AI search, encryption vaults, EXIF metadata,
+          and modern Android media formats.
         </p>
-      </div>
 
-      {/* Search & Category Filter */}
-      <div className="mt-8 space-y-4">
-        <div className="mx-auto flex max-w-xl items-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-white px-4 py-2.5">
-          <Search className="h-4 w-4 shrink-0 text-[#555555]" strokeWidth={2.3} />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value)
-              setPage(1)
-            }}
-            placeholder="Search guides, formats, or fixes..."
-            className="w-full bg-transparent text-sm font-medium text-[#111111] outline-none placeholder:text-[#777777]"
-          />
-          {search && (
-            <button
-              type="button"
-              onClick={() => {
-                setSearch('')
+        {/* Search & Sort Controls */}
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-1 items-center gap-2.5 rounded-full border-[1.5px] border-[#111111] bg-white px-4 py-2.5">
+            <Search className="h-4 w-4 shrink-0 text-[#555555]" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value)
                 setPage(1)
               }}
-              aria-label="Clear search"
-            >
-              <X className="h-4 w-4 text-[#555555]" />
-            </button>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {categories.map((cat) => {
-            const active = selectedCategory === cat
-            return (
+              placeholder="Search 300+ guides by topic, format, or keyword..."
+              className="w-full bg-transparent text-sm font-medium text-[#111111] outline-none placeholder:text-[#777777]"
+            />
+            {search && (
               <button
-                key={cat}
                 type="button"
                 onClick={() => {
-                  setSelectedCategory(cat)
+                  setSearch('')
                   setPage(1)
                 }}
-                className={`nb-press rounded-full border-[1.5px] border-[#111111] px-4 py-1.5 text-xs font-bold ${
-                  active
-                    ? 'bg-[#FFE566] text-[#111111]'
-                    : 'bg-white text-[#111111]/80 hover:bg-[#FFF3B0]'
-                }`}
+                aria-label="Clear search"
               >
-                {cat}
+                <X className="h-4 w-4 text-[#555555]" />
               </button>
-            )
-          })}
+            )}
+          </div>
+
+          <select
+            value={sortBy}
+            onChange={(e) =>
+              setSortBy(e.target.value as 'newest' | 'shortest' | 'az')
+            }
+            aria-label="Sort articles"
+            className="rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-4 py-2.5 font-display text-xs font-bold text-[#111111] outline-none sm:text-sm"
+          >
+            <option value="newest">Sort: Newest</option>
+            <option value="shortest">Sort: Quickest Read</option>
+            <option value="az">Sort: Title A–Z</option>
+          </select>
         </div>
+
+        {/* Category Filter Pills */}
+        {data && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {['All', ...data.categories].map((cat) => {
+              const active = selectedCategory === cat
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(cat)
+                    setPage(1)
+                  }}
+                  className={`nb-press rounded-full border-[1.5px] border-[#111111] px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                    active
+                      ? 'bg-[#FFE566] text-[#111111]'
+                      : 'bg-white text-[#111111]/80 hover:bg-[#FFF3B0]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              )
+            })}
+          </div>
+        )}
       </div>
 
-      {/* Posts Grid */}
-      {paginated.length === 0 ? (
-        <div className="mt-12 rounded-[26px] border-[1.5px] border-[#111111] bg-white p-10 text-center">
+      {/* Featured Strip (only on page 1 when unfiltered) */}
+      {!search && selectedCategory === 'All' && safePage === 1 && featuredPosts.length > 0 && (
+        <div className="mt-8">
+          <div className="mb-3 flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-[#111111]" />
+            <h2 className="font-display text-lg font-bold text-[#111111]">
+              Featured Deep Dives
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {featuredPosts.map((post) => (
+              <button
+                key={post.slug}
+                type="button"
+                onClick={() => onNavigate(`/blog/${post.slug}`)}
+                className="nb-card-lift flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#111111] bg-[#FFE566] p-5 text-left"
+              >
+                <div>
+                  <span className="inline-block rounded-full border-[1.5px] border-[#111111] bg-white px-2.5 py-0.5 text-[11px] font-bold">
+                    {post.category}
+                  </span>
+                  <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#111111]">
+                    {post.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-xs font-medium leading-relaxed text-[#222222]/85">
+                    {post.description}
+                  </p>
+                </div>
+                <div className="mt-4 flex items-center justify-between text-xs font-bold text-[#111111]">
+                  <span>{post.readingTime} min read</span>
+                  <ArrowRight className="h-4 w-4" />
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Results Count */}
+      <div className="mt-8 flex items-center justify-between text-xs font-bold text-[#555555]">
+        <span>
+          Showing {pagedPosts.length} of {filteredPosts.length} articles
+        </span>
+        <span>
+          Page {safePage} of {totalPages}
+        </span>
+      </div>
+
+      {/* Articles Grid */}
+      {loading ? (
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, idx) => (
+            <div
+              key={idx}
+              className="h-52 animate-pulse rounded-[22px] border-[1.5px] border-[#111111]/20 bg-white/70"
+            />
+          ))}
+        </div>
+      ) : pagedPosts.length === 0 ? (
+        <div className="mt-6 rounded-[24px] border-[1.5px] border-[#111111] bg-white p-10 text-center">
           <p className="font-display text-lg font-bold text-[#111111]">
-            No matching guides found
+            No articles match &ldquo;{search}&rdquo;
           </p>
-          <p className="mt-1 text-sm font-medium text-[#555555]">
-            Try clearing your search or switching categories.
+          <p className="mt-1 text-sm text-[#555555]">
+            Try clearing your search or selecting another category.
           </p>
         </div>
       ) : (
-        <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {paginated.map((post, idx) => (
-            <article
-              key={post.slug}
-              onClick={() => onNavigate(`/blog/${post.slug}` as RoutePath)}
-              className={`nb-card-lift flex cursor-pointer flex-col justify-between rounded-[22px] border-[1.5px] border-[#111111] p-5 ${
-                PASTELS[idx % PASTELS.length]
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full border border-[#111111] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#111111]">
-                    {post.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#444444]">
-                    <Clock className="h-3 w-3" /> {post.readingTime} min
-                  </span>
+        <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {pagedPosts.map((post, idx) => {
+            const bg = CARD_PASTELS[idx % CARD_PASTELS.length]
+            return (
+              <button
+                key={post.slug}
+                type="button"
+                onClick={() => onNavigate(`/blog/${post.slug}`)}
+                className={`nb-card-lift flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#111111] p-5 text-left ${bg}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full border-[1.5px] border-[#111111] bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#111111]">
+                      {post.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#444444]">
+                      <Clock className="h-3 w-3" /> {post.readingTime} min
+                    </span>
+                  </div>
+
+                  <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#111111]">
+                    {post.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 text-xs font-medium leading-relaxed text-[#333333]">
+                    {post.description}
+                  </p>
                 </div>
 
-                <h2 className="mt-3.5 font-display text-lg font-bold leading-snug text-[#111111]">
-                  {post.title}
-                </h2>
-                <p className="mt-2 text-sm font-medium leading-relaxed text-[#333333]">
-                  {post.excerpt}
-                </p>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between border-t border-[#111111]/15 pt-3 text-xs font-bold text-[#111111]">
-                <span>{post.publishedAt}</span>
-                <span className="inline-flex items-center gap-1">
-                  Read guide <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </article>
-          ))}
+                <div className="mt-4 flex items-center justify-between border-t border-[#111111]/15 pt-3 text-[11px] font-bold text-[#111111]">
+                  <span className="inline-flex items-center gap-1 text-[#444444]">
+                    <Calendar className="h-3 w-3" /> {post.publishedAt}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    Read <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </button>
+            )
+          })}
         </div>
       )}
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="mt-10 flex items-center justify-center gap-2">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
             disabled={safePage <= 1}
@@ -183,13 +358,42 @@ export function BlogIndexPage({
               setPage((p) => Math.max(1, p - 1))
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            className="nb-press rounded-full border-[1.5px] border-[#111111] bg-white px-4 py-2 text-xs font-bold disabled:opacity-40"
+            className="nb-press rounded-full border-[1.5px] border-[#111111] bg-white px-4 py-2 text-xs font-bold text-[#111111] disabled:opacity-40"
           >
             Previous
           </button>
-          <span className="px-3 text-xs font-bold text-[#111111]">
-            Page {safePage} of {totalPages}
-          </span>
+
+          {Array.from({ length: totalPages }, (_, i) => i + 1)
+            .filter(
+              (p) =>
+                p === 1 ||
+                p === totalPages ||
+                Math.abs(p - safePage) <= 2
+            )
+            .map((p, idx, arr) => {
+              const prev = arr[idx - 1]
+              const showGap = prev && p - prev > 1
+              return (
+                <span key={p} className="inline-flex items-center gap-2">
+                  {showGap && <span className="px-1 text-xs font-bold">…</span>}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPage(p)
+                      window.scrollTo({ top: 0, behavior: 'smooth' })
+                    }}
+                    className={`nb-press h-9 min-w-[36px] rounded-full border-[1.5px] border-[#111111] px-3 text-xs font-bold ${
+                      p === safePage
+                        ? 'bg-[#FFE566] text-[#111111]'
+                        : 'bg-white text-[#111111]'
+                    }`}
+                  >
+                    {p}
+                  </button>
+                </span>
+              )
+            })}
+
           <button
             type="button"
             disabled={safePage >= totalPages}
@@ -197,7 +401,7 @@ export function BlogIndexPage({
               setPage((p) => Math.min(totalPages, p + 1))
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            className="nb-press rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-4 py-2 text-xs font-bold disabled:opacity-40"
+            className="nb-press rounded-full border-[1.5px] border-[#111111] bg-white px-4 py-2 text-xs font-bold text-[#111111] disabled:opacity-40"
           >
             Next
           </button>

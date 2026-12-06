@@ -1,0 +1,48 @@
+---
+title: "What Extra Metadata Lives Inside DNG RAW Photos"
+description: "Color matrices, white balance multipliers, and sensor bit-depth tags."
+slug: "inspecting-raw-dng-metadata-headers"
+category: "Maps & EXIF"
+tags: ["dng", "raw", "exif"]
+publishedAt: "2026-08-11"
+updatedAt: "2026-08-11"
+author: "Alok • Galaxy"
+readingTime: 3
+featured: false
+faq:
+  - question: "Does What Extra Metadata Lives Inside DNG RAW Photos work completely offline on Android?"
+    answer: "Yes. Galaxy handles local media indexing, viewing, and organization on your device without requiring cloud uploads."
+  - question: "Which Android version do I need for Galaxy?"
+    answer: "Galaxy supports Android 11 (API 30) and newer to use modern Scoped Storage and native Trash recovery."
+---
+
+Most default phone galleries hide how dng actually works. Underneath the thumbnails, OpenGL ES spherical projections, MapLibre vector clustering, and EXIF/XMP metadata headers determine whether your library feels instant or sluggish.
+
+## Breaking Down the Workflow
+
+On modern Android (API 30 and above), media handling relies on OpenGL ES spherical projections, MapLibre vector clustering, and EXIF/XMP metadata headers. Rather than scanning raw filesystem paths blindly on every launch, well-built galleries query indexed media entries, cache scaled thumbnails, and respect user-selected permissions.
+
+In practice, this directly shapes how you work with dng, raw, exif. When an app skips proper caching or forces background network checks, scrolling stutters and battery drain spikes. When the architecture stays local and focused, opening a folder with 5,000 items feels immediate.
+
+> **Device note:** Behavior across Pixel, Samsung, OnePlus, and Xiaomi devices can vary slightly because OEM camera apps write custom sidecar tags, even though Android’s underlying MediaStore API follows the same rules.
+
+## Clean Execution Without Extra Apps
+
+1. **Audit your active folders first.** Check where your camera, downloads, and messaging apps write files under `/storage/emulated/0/`.
+2. **Separate noise from keepers.** Use [ignored folder rules](/blog/timezone-shifts-in-travel-exif-timestamps) or dedicated collections so temporary captures stay out of your daily timeline.
+3. **Keep originals safe before batch actions.** Rely on Android’s 30-day Trash lifecycle or edit backups before clearing large batches.
+4. **Verify results in a clean viewer.** Test your changes in an offline-first gallery like [Galaxy](/releases) where OpenGL ES spherical projections, MapLibre vector clustering, and EXIF/XMP metadata headers run locally.
+
+Taking two minutes to structure this once pays off every week afterward. You spend less time deleting duplicates and more time actually finding the photos you care about.
+
+## Comparison: Local Control vs. Automated Defaults
+
+| Factor | What Helps Most | What Causes Friction |
+| --- | --- | --- |
+| Storage & indexing | Clean DCIM / Pictures folders | Hidden app caches in MediaStore |
+| Performance | Downsampled disk thumbnails | Decoding full 48MP frames on scroll |
+| Safety | Trash bin + edit backups | Instant permanent overwrite |
+
+A common mistake is assuming every gallery app treats metadata, hidden folders, and Trash the same way. Some apps hide files only inside their own database, while others use standard Android `.nomedia` markers or MediaStore flags. Checking how your chosen tool handles these details prevents surprises when you switch phones or connect via USB.
+
+For the next step in your setup, see [using galaxy on foldables and tablets](/blog/using-galaxy-on-foldables-and-tablets) and [why open source galleries matter](/blog/why-open-source-galleries-matter). When you are ready to run it on your own phone, grab the latest signed build from [Galaxy Releases](/releases).
