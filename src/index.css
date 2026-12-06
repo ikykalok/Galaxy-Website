@@ -205,39 +205,3 @@
 .blog-prose tr:last-child td {
   border-bottom: none;
 }
-
-/* Magazine-grade MDX container boxes (flat thin outline) */
-.blog-prose .mdx-box {
-  margin: 1.5rem 0;
-  border: 1.5px solid #111111;
-  border-radius: 20px;
-  padding: 1.15rem 1.35rem;
-  background-color: #ffffff;
-}
-
-.blog-prose .mdx-takeaways {
-  background-color: #fff3b0;
-}
-
-.blog-prose .mdx-callout-tip {
-  background-color: #d7f9e9;
-}
-
-.blog-prose .mdx-callout-warning {
-  background-color: #ffd6e4;
-}
-
-.blog-prose .mdx-callout-deep-dive,
-.blog-prose .mdx-timeline {
-  background-color: #e5d9ff;
-}
-
-.blog-prose .mdx-callout-history,
-.blog-prose .mdx-callout-fact,
-.blog-prose .mdx-steps {
-  background-color: #d6eeff;
-}
-
-.blog-prose .mdx-box > *:last-child {
-  margin-bottom: 0;
-}

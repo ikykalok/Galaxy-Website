@@ -18,22 +18,22 @@ export interface BlogPostSummary {
   description: string
   slug: string
   category: string
-  tags: string[]
-  publishedAt: string
-  updatedAt: string
-  author: string
   readingTime: number
-  featured: boolean
-  wordCount: number
+  publishedAt: string
+  featured?: boolean
 }
 
-interface BlogIndexPayload {
+interface BlogMetaPayload {
   total: number
+  perPage: number
+  totalPages: number
   categories: string[]
-  posts: BlogPostSummary[]
+  categoryCounts: Record<string, number>
+  featured: BlogPostSummary[]
 }
 
-const POSTS_PER_PAGE = 24
+type CompactSearchRow = [string, string, string, number, string, string]
+
 const CARD_PASTELS = [
   'bg-white',
   'bg-[#FFF3B0]',
@@ -48,12 +48,19 @@ export function BlogIndexPage({
 }: {
   onNavigate: (path: RoutePath) => void
 }) {
-  const [data, setData] = useState<BlogIndexPayload | null>(null)
+  const [meta, setMeta] = useState<BlogMetaPayload | null>(null)
+  const [pagePosts, setPagePosts] = useState<BlogPostSummary[]>([])
+  const [searchRows, setSearchRows] = useState<CompactSearchRow[] | null>(null)
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [sortBy, setSortBy] = useState<'newest' | 'shortest' | 'az'>('newest')
   const [page, setPage] = useState(1)
+
+  const isFiltering =
+    search.trim().length > 0 ||
+    selectedCategory !== 'All' ||
+    sortBy !== 'newest'
 
   useEffect(() => {
     document.title = 'Galaxy Blog — Android Gallery, Privacy & Photography Guides'
@@ -68,11 +75,26 @@ export function BlogIndexPage({
 
   useEffect(() => {
     let active = true
-    fetch('/blog-index.json')
+    fetch('/blog-meta.json')
       .then((r) => r.json())
-      .then((json: BlogIndexPayload) => {
+      .then((json: BlogMetaPayload) => {
+        if (active) setMeta(json)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
+
+  // Load paginated slice when browsing unfiltered newest
+  useEffect(() => {
+    if (isFiltering) return
+    let active = true
+    fetch(`/blog-pages/page-${page}.json`)
+      .then((r) => r.json())
+      .then((rows: BlogPostSummary[]) => {
         if (active) {
-          setData(json)
+          setPagePosts(rows)
           setLoading(false)
         }
       })
@@ -82,47 +104,75 @@ export function BlogIndexPage({
     return () => {
       active = false
     }
-  }, [])
+  }, [page, isFiltering])
 
-  const filteredPosts = useMemo(() => {
-    if (!data) return []
+  // Lazy-load compact search index only when filtering/searching/sorting
+  useEffect(() => {
+    if (!isFiltering || searchRows !== null) return
+    let active = true
+    fetch('/blog-search.json')
+      .then((r) => r.json())
+      .then((rows: CompactSearchRow[]) => {
+        if (active) {
+          setSearchRows(rows)
+          setLoading(false)
+        }
+      })
+      .catch(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [isFiltering, searchRows])
+
+  const filteredAll = useMemo(() => {
+    if (!isFiltering || !searchRows) return []
     const q = search.trim().toLowerCase()
-    const list = data.posts.filter((p) => {
-      if (selectedCategory !== 'All' && p.category !== selectedCategory) {
-        return false
+    const matched: BlogPostSummary[] = []
+
+    for (const [slug, title, category, readingTime, publishedAt, description] of searchRows) {
+      if (selectedCategory !== 'All' && category !== selectedCategory) continue
+      if (
+        q &&
+        !title.toLowerCase().includes(q) &&
+        !description.toLowerCase().includes(q) &&
+        !category.toLowerCase().includes(q) &&
+        !slug.includes(q)
+      ) {
+        continue
       }
-      if (!q) return true
-      return (
-        p.title.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.toLowerCase().includes(q))
-      )
-    })
+      matched.push({
+        slug,
+        title,
+        category,
+        readingTime,
+        publishedAt,
+        description,
+      })
+    }
 
     if (sortBy === 'shortest') {
-      return [...list].sort((a, b) => a.readingTime - b.readingTime)
+      matched.sort((a, b) => a.readingTime - b.readingTime)
+    } else if (sortBy === 'az') {
+      matched.sort((a, b) => a.title.localeCompare(b.title))
     }
-    if (sortBy === 'az') {
-      return [...list].sort((a, b) => a.title.localeCompare(b.title))
-    }
-    return list
-  }, [data, search, selectedCategory, sortBy])
+    return matched
+  }, [isFiltering, searchRows, search, selectedCategory, sortBy])
 
+  const perPage = meta?.perPage || 36
+  const totalCount = isFiltering ? filteredAll.length : meta?.total || 0
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredPosts.length / POSTS_PER_PAGE)
+    isFiltering ? Math.ceil(filteredAll.length / perPage) : meta?.totalPages || 1
   )
   const safePage = Math.min(page, totalPages)
-  const pagedPosts = filteredPosts.slice(
-    (safePage - 1) * POSTS_PER_PAGE,
-    safePage * POSTS_PER_PAGE
-  )
 
-  const featuredPosts = useMemo(
-    () => (data?.posts.filter((p) => p.featured).slice(0, 3) || []),
-    [data]
-  )
+  const visiblePosts = isFiltering
+    ? filteredAll.slice((safePage - 1) * perPage, safePage * perPage)
+    : pagePosts
+
+  const featuredPosts = meta?.featured?.slice(0, 3) || []
 
   return (
     <motion.main
@@ -132,7 +182,6 @@ export function BlogIndexPage({
       transition={{ duration: 0.22 }}
       className="mx-auto w-full max-w-6xl px-4 pt-10 pb-12"
     >
-      {/* Top Back + RSS Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
@@ -154,22 +203,21 @@ export function BlogIndexPage({
         </a>
       </div>
 
-      {/* Header */}
       <div className="mt-6 rounded-[28px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-6 sm:p-9">
         <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-[#E5D9FF] px-3.5 py-1 text-xs font-bold text-[#111111]">
           <BookOpen className="h-3.5 w-3.5" strokeWidth={2.5} />
-          GALAXY FIELD NOTES • {data ? `${data.total} GUIDES` : 'LOADING...'}
+          GALAXY FIELD NOTES •{' '}
+          {meta ? `${meta.total.toLocaleString()} GUIDES` : 'LOADING...'}
         </span>
         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
-          Android Gallery, Privacy & Media Guides
+          Android Gallery, Privacy &amp; Media Guides
         </h1>
         <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-[#444444] sm:text-base">
-          Practical, no-fluff engineering and workflow guides on photo
+          Deep, practical engineering and workflow guides on photo
           organization, on-device AI search, encryption vaults, EXIF metadata,
           and modern Android media formats.
         </p>
 
-        {/* Search & Sort Controls */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="flex flex-1 items-center gap-2.5 rounded-full border-[1.5px] border-[#111111] bg-white px-4 py-2.5">
             <Search className="h-4 w-4 shrink-0 text-[#555555]" />
@@ -180,7 +228,7 @@ export function BlogIndexPage({
                 setSearch(e.target.value)
                 setPage(1)
               }}
-              placeholder="Search 300+ guides by topic, format, or keyword..."
+              placeholder="Search 15,000+ guides by topic, format, or keyword..."
               className="w-full bg-transparent text-sm font-medium text-[#111111] outline-none placeholder:text-[#777777]"
             />
             {search && (
@@ -199,9 +247,10 @@ export function BlogIndexPage({
 
           <select
             value={sortBy}
-            onChange={(e) =>
+            onChange={(e) => {
               setSortBy(e.target.value as 'newest' | 'shortest' | 'az')
-            }
+              setPage(1)
+            }}
             aria-label="Sort articles"
             className="rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-4 py-2.5 font-display text-xs font-bold text-[#111111] outline-none sm:text-sm"
           >
@@ -211,11 +260,14 @@ export function BlogIndexPage({
           </select>
         </div>
 
-        {/* Category Filter Pills */}
-        {data && (
+        {meta && (
           <div className="mt-4 flex flex-wrap gap-2">
-            {['All', ...data.categories].map((cat) => {
+            {['All', ...meta.categories].map((cat) => {
               const active = selectedCategory === cat
+              const count =
+                cat === 'All'
+                  ? meta.total
+                  : meta.categoryCounts?.[cat] || 0
               return (
                 <button
                   key={cat}
@@ -230,7 +282,7 @@ export function BlogIndexPage({
                       : 'bg-white text-[#111111]/80 hover:bg-[#FFF3B0]'
                   }`}
                 >
-                  {cat}
+                  {cat} ({count.toLocaleString()})
                 </button>
               )
             })}
@@ -238,8 +290,7 @@ export function BlogIndexPage({
         )}
       </div>
 
-      {/* Featured Strip (only on page 1 when unfiltered) */}
-      {!search && selectedCategory === 'All' && safePage === 1 && featuredPosts.length > 0 && (
+      {!isFiltering && safePage === 1 && featuredPosts.length > 0 && (
         <div className="mt-8">
           <div className="mb-3 flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-[#111111]" />
@@ -276,17 +327,15 @@ export function BlogIndexPage({
         </div>
       )}
 
-      {/* Results Count */}
       <div className="mt-8 flex items-center justify-between text-xs font-bold text-[#555555]">
         <span>
-          Showing {pagedPosts.length} of {filteredPosts.length} articles
+          Showing {visiblePosts.length} of {totalCount.toLocaleString()} articles
         </span>
         <span>
-          Page {safePage} of {totalPages}
+          Page {safePage.toLocaleString()} of {totalPages.toLocaleString()}
         </span>
       </div>
 
-      {/* Articles Grid */}
       {loading ? (
         <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, idx) => (
@@ -296,7 +345,7 @@ export function BlogIndexPage({
             />
           ))}
         </div>
-      ) : pagedPosts.length === 0 ? (
+      ) : visiblePosts.length === 0 ? (
         <div className="mt-6 rounded-[24px] border-[1.5px] border-[#111111] bg-white p-10 text-center">
           <p className="font-display text-lg font-bold text-[#111111]">
             No articles match &ldquo;{search}&rdquo;
@@ -307,7 +356,7 @@ export function BlogIndexPage({
         </div>
       ) : (
         <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {pagedPosts.map((post, idx) => {
+          {visiblePosts.map((post, idx) => {
             const bg = CARD_PASTELS[idx % CARD_PASTELS.length]
             return (
               <button
@@ -348,7 +397,6 @@ export function BlogIndexPage({
         </div>
       )}
 
-      {/* Pagination */}
       {totalPages > 1 && (
         <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
           <button
