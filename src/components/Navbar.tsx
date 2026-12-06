@@ -4,6 +4,7 @@ import { Download, Menu, X } from 'lucide-react'
 import { GITHUB_REPO_URL, type ReleaseInfo } from '../hooks/useLatestRelease'
 import { useAppToast } from '../context/DownloadToastContext'
 import { GitHubIcon } from './BrandIcons'
+import { fetchBlogIndex } from '../lib/blogCache'
 
 export type RoutePath =
   | '/'
@@ -94,6 +95,11 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
                 <button
                   key={item.label}
                   type="button"
+                  onMouseEnter={
+                    item.path === '/blog'
+                      ? () => void fetchBlogIndex().catch(() => {})
+                      : undefined
+                  }
                   onClick={() => handleLink(item.path, item.hash)}
                   className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
                     isActive

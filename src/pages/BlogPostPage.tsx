@@ -13,16 +13,11 @@ import {
 import type { RoutePath } from '../components/Navbar'
 import type { ReleaseInfo } from '../hooks/useLatestRelease'
 import { useAppToast } from '../context/DownloadToastContext'
-import { parseMdxDocument, type ParsedMdxPost } from '../utils/mdxClient'
-
-type CompactSearchRow = [string, string, string, number, string, string]
-
-interface RelatedPost {
-  title: string
-  slug: string
-  category: string
-  readingTime: number
-}
+import {
+  type CompiledBlogPost,
+  fetchBlogPost,
+  prefetchBlogPost,
+} from '../lib/blogCache'
 
 function upsertMeta(name: string, content: string, isProp = false) {
   const attr = isProp ? 'property' : 'name'
@@ -44,8 +39,7 @@ export function BlogPostPage({
   latest: ReleaseInfo
   onNavigate: (path: RoutePath) => void
 }) {
-  const [post, setPost] = useState<ParsedMdxPost | null>(null)
-  const [related, setRelated] = useState<RelatedPost[]>([])
+  const [post, setPost] = useState<CompiledBlogPost | null>(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
   const { notifyDownload } = useAppToast()
@@ -53,34 +47,12 @@ export function BlogPostPage({
   useEffect(() => {
     let active = true
 
-    fetch(`/content/blog/${slug}.mdx`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Not found')
-        return res.text()
-      })
-      .then((raw) => {
-        if (!active) return
-        const parsed = parseMdxDocument(raw, slug)
-        setPost(parsed)
-        setLoading(false)
-
-        // Load related posts from compact search index
-        fetch('/blog-search.json')
-          .then((r) => (r.ok ? r.json() : []))
-          .then((rows: CompactSearchRow[]) => {
-            if (!active) return
-            const matches = rows
-              .filter(([s, , cat]) => s !== slug && cat === parsed.category)
-              .slice(0, 4)
-              .map(([s, t, c, rt]) => ({
-                slug: s,
-                title: t,
-                category: c,
-                readingTime: rt,
-              }))
-            setRelated(matches)
-          })
-          .catch(() => {})
+    fetchBlogPost(slug)
+      .then((json) => {
+        if (active) {
+          setPost(json)
+          setLoading(false)
+        }
       })
       .catch(() => {
         if (active) {
@@ -94,6 +66,7 @@ export function BlogPostPage({
     }
   }, [slug])
 
+  // Update SEO Head tags & JSON-LD structured data
   useEffect(() => {
     if (!post) return
     document.title = `${post.title} | Galaxy Blog`
@@ -117,9 +90,6 @@ export function BlogPostPage({
     if (!anchor) return
     const href = anchor.getAttribute('href')
     if (href && href.startsWith('/blog/')) {
-      e.preventDefault()
-      onNavigate(href as RoutePath)
-    } else if (href === '/' || href === '/releases' || href === '/privacy' || href === '/terms') {
       e.preventDefault()
       onNavigate(href as RoutePath)
     }
@@ -219,6 +189,7 @@ export function BlogPostPage({
         }}
       />
 
+      {/* Breadcrumbs */}
       <nav
         aria-label="Breadcrumb"
         className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#555555]"
@@ -243,6 +214,7 @@ export function BlogPostPage({
       </nav>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_270px]">
+        {/* Main Article Card */}
         <article className="min-w-0 rounded-[28px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-6 sm:p-9">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full border-[1.5px] border-[#111111] bg-[#E5D9FF] px-3 py-1 text-xs font-bold text-[#111111]">
@@ -269,12 +241,14 @@ export function BlogPostPage({
 
           <hr className="my-6 border-t-[1.5px] border-[#111111]/15" />
 
+          {/* Compiled MDX Content */}
           <div
             onClick={handleContentClick}
             className="blog-prose"
             dangerouslySetInnerHTML={{ __html: post.html }}
           />
 
+          {/* Tags */}
           {post.tags.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-2 border-t-[1.5px] border-[#111111]/15 pt-5">
               {post.tags.map((tag) => (
@@ -288,6 +262,7 @@ export function BlogPostPage({
             </div>
           )}
 
+          {/* Download Galaxy CTA */}
           <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[22px] border-[1.5px] border-[#111111] bg-[#FFE566] p-5 sm:flex-row sm:items-center">
             <div>
               <p className="font-display text-lg font-bold text-[#111111]">
@@ -308,6 +283,7 @@ export function BlogPostPage({
           </div>
         </article>
 
+        {/* Sidebar: TOC & Quick Back */}
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
           <button
             type="button"
@@ -324,7 +300,10 @@ export function BlogPostPage({
               </div>
               <ul className="mt-3 space-y-2 text-xs font-medium text-[#444444]">
                 {post.toc.map((item) => (
-                  <li key={item.id} className={item.level === 3 ? 'pl-3' : ''}>
+                  <li
+                    key={item.id}
+                    className={item.level === 3 ? 'pl-3' : ''}
+                  >
                     <a
                       href={`#${item.id}`}
                       className="block rounded-lg px-2 py-1 hover:bg-[#FFF3B0] hover:text-[#111111]"
@@ -339,16 +318,18 @@ export function BlogPostPage({
         </aside>
       </div>
 
-      {related.length > 0 && (
+      {/* Related Guides */}
+      {post.related.length > 0 && (
         <section className="mt-12">
           <h2 className="font-display text-2xl font-bold text-[#111111]">
             Related Guides
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((rel) => (
+            {post.related.map((rel) => (
               <button
                 key={rel.slug}
                 type="button"
+                onMouseEnter={() => prefetchBlogPost(rel.slug)}
                 onClick={() => onNavigate(`/blog/${rel.slug}`)}
                 className="nb-card-lift flex flex-col justify-between rounded-[20px] border-[1.5px] border-[#111111] bg-white p-4 text-left"
               >
