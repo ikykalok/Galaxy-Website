@@ -1,0 +1,111 @@
+---
+title: "How On-Device CLIP AI Search and Categorization Work in Galaxy Without Cloud Uploads"
+description: "Discover how Galaxy uses optional CLIP ONNX Runtime models locally on Android to power natural language photo search and automatic categories with zero cloud uploads."
+slug: "on-device-clip-ai-search-and-categorization-with-onnx-runtime"
+category: "Privacy & AI"
+tags: ["ai-search", "clip", "onnx", "privacy", "offline"]
+publishedAt: "2026-12-08"
+updatedAt: "2026-12-08"
+author: "Alok • Galaxy"
+readingTime: 21
+featured: true
+faq:
+  - question: "Do my photos ever leave my phone when I use Galaxy's AI search?"
+    answer: "Never. Galaxy runs optional CLIP ONNX models 100% locally on your Android device. No images, embeddings, or search queries are ever uploaded to a server."
+  - question: "Can I use AI search in airplane mode?"
+    answer: "Yes. Because both the CLIP model and the vector index live on your device, natural language search and automatic categories work completely offline, including in airplane mode."
+  - question: "What kinds of queries work with Natural Language Search?"
+    answer: "You can search by scene descriptions, objects, camera models, night shots, panoramas, or visual similarity."
+  - question: "Is the AI feature mandatory?"
+    answer: "No. On-device AI categorization and search are completely optional in Galaxy."
+---
+
+For years, smart photo search came with an unspoken trade-off: if you wanted to type "sunset at the beach" or "receipt" and instantly find matching photos, you had to upload your entire private library to a cloud provider's servers. Your family photos, documents, and personal moments were indexed remotely, often tied to storage quotas and privacy policies you had little control over.
+
+[Galaxy](/) eliminates that trade-off. Using optional **CLIP (Contrastive Language-Image Pretraining)** models running locally via **ONNX Runtime**, Galaxy brings natural language search and automatic AI categorization directly to your Android phone—with **zero cloud uploads, zero internet requirement, and 100% privacy**.
+
+In this deep dive, we explain how on-device CLIP embeddings work, what you can search for in Galaxy, how automatic categories organize your library without touching your folders, and why local AI is the future of private mobile photography.
+
+## What Is CLIP and Why Does It Matter for Photo Galleries?
+
+Traditional image classifiers were rigid. They could only recognize a fixed list of labels—say, 1,000 predefined objects like "dog," "car," or "pizza." If you searched for something slightly outside that list, like "rainy street at night" or "whiteboard notes," the classifier failed.
+
+CLIP changed that by learning a shared semantic space for **both images and text**:
+
+- An **image encoder** converts a photo into a compact numerical vector (an embedding) that captures its visual meaning.
+- A **text encoder** converts your search query into a vector in the exact same semantic space.
+- Finding matching photos becomes a fast mathematical similarity check (cosine similarity) between your query vector and your local image vectors.
+
+Because the model understands concepts rather than rigid labels, you can search naturally using everyday words.
+
+## How Galaxy Runs CLIP Locally via ONNX Runtime
+
+Running neural networks on a smartphone requires careful engineering so it does not drain your battery or bog down your UI. Galaxy uses **ONNX Runtime** to execute quantized, mobile-friendly CLIP models directly on your device.
+
+### Step 1: Optional Opt-In
+
+Galaxy never forces AI indexing on you. If you prefer a pure, minimal gallery with zero background indexing, you can leave AI features off. When you choose to enable them, everything stays inside your app's local storage.
+
+### Step 2: Local Embedding Generation
+
+When indexing runs, Galaxy processes scaled thumbnails of your photos locally and stores the resulting embeddings in an on-device index. Your original full-resolution photos are never modified, moved, or transmitted.
+
+### Step 3: Instant Offline Querying
+
+When you type a query into Galaxy's search bar, the text encoder runs locally in milliseconds, compares your query against the stored embeddings, and returns ranked results—even if your phone is in **airplane mode**.
+
+| Aspect | Cloud Photo Search | Galaxy On-Device CLIP + ONNX |
+| :--- | :--- | :--- |
+| **Data Leaves Device?** | Yes, photos uploaded to remote servers | Never—100% local processing |
+| **Works in Airplane Mode?** | No, requires active internet | Yes, works completely offline |
+| **Storage Quotas** | Tied to cloud subscription tiers | Limited only by your phone's storage |
+| **Ads & Tracking** | Often paired with account telemetry | Zero ads, zero trackers |
+
+## What You Can Search For in Galaxy
+
+Galaxy's **Natural Language Search** goes beyond simple object names. You can combine visual concepts with metadata-aware filters:
+
+- **Scene descriptions:** Search for things like "mountain sunset," "birthday cake," "coffee shop," or "snowy street."
+- **Camera models:** Find shots captured with a specific phone or camera body recorded in your [EXIF metadata](/blog/interactive-maplibre-location-map-and-exif-metadata-inspector).
+- **Special formats:** Quickly surface **night shots** or **360° panoramas** without digging through months of your [Date-Grouped Timeline](/blog/complete-guide-to-galaxy-date-grouped-timeline-and-mosaic-layouts).
+- **Visual similarity:** Find photos that share a similar look, lighting, or subject.
+
+## On-Device AI Categories: Automatic Organization Without Moving Files
+
+Beyond search, Galaxy can use its local CLIP ONNX models to group your library into **On-Device AI Categories**. This gives you high-level thematic views of your photos without altering your actual folder structure on disk.
+
+Why does that matter? Because moving files between folders on Android can break other apps or mess up your backup scripts. With local AI categories, your `DCIM/Camera` folder stays intact while you still get effortless thematic browsing.
+
+## Privacy Architecture: Zero Telemetry, Open Source
+
+Privacy claims are easy to make and hard to verify—unless the software is open source. Galaxy is licensed under **Apache-2.0**, and its privacy architecture is straightforward:
+
+- **No analytics SDKs:** There are no third-party tracking libraries phone-homing your search terms or photo counts.
+- **No account required:** You never need to sign in or link an email address to use AI search.
+- **Local-only storage:** Embeddings and category caches live strictly in your app's private storage on your device.
+
+If you want to learn more about how Galaxy handles permissions and data, read our [Privacy Policy](/privacy).
+
+## Tips for Getting the Best Results from Natural Language Search
+
+1. **Be descriptive but concise:** Phrases like "golden hour beach" or "handwritten notes" give the CLIP text encoder clear visual anchors.
+2. **Pair search with Favorites:** When you find great shots through search, tap the heart icon to add them to your [Instant Favorites Hub](/blog/organizing-albums-groups-raw-jpg-pairs-and-burst-sequences) for one-tap access later.
+3. **Inspect EXIF details:** Once you locate a photo, open the info sheet to check its lens, ISO, aperture, shutter speed, and exact storage path.
+
+## Frequently Asked Questions
+
+### Do my photos ever leave my phone when I use Galaxy's AI search?
+Never. Galaxy runs optional CLIP ONNX models 100% locally on your Android device. No images, embeddings, or search queries are ever uploaded to a server.
+
+### Can I use AI search in airplane mode?
+Yes. Because both the CLIP model and the vector index live on your device, natural language search and automatic categories work completely offline, including in airplane mode.
+
+### What kinds of queries work with Natural Language Search?
+You can search by scene descriptions, objects, camera models, night shots, panoramas, or visual similarity.
+
+### Is the AI feature mandatory?
+No. On-device AI categorization and search are completely optional in Galaxy.
+
+## Experience Private AI Search Today
+
+Try out the interactive Galaxy preview on the [home page](/), or download the latest verified APK from our [Releases page](/releases) to test on-device CLIP search on your own library.

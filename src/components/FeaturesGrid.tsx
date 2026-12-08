@@ -166,9 +166,9 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
       >
         <div className="flex items-center gap-4">
           <img
-            src="/galaxy-logo.jpg"
+            src="/galaxy-logo.png"
             alt="Galaxy logo"
-            className="hidden h-14 w-14 shrink-0 rounded-2xl border-[1.5px] border-[#111111] object-cover sm:block"
+            className="hidden h-14 w-14 shrink-0 rounded-2xl border-[1.5px] border-[#111111] object-contain sm:block"
           />
           <div>
             <p className="font-display text-xl font-bold text-[#111111] sm:text-2xl">

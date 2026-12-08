@@ -75,9 +75,9 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
             className="flex items-center gap-2.5 text-left focus:outline-none"
           >
             <img
-              src="/galaxy-logo.jpg"
+              src="/galaxy-logo.png"
               alt="Galaxy App Logo"
-              className="h-9 w-9 rounded-xl border-[1.5px] border-[#111111] object-cover"
+              className="h-9 w-9 rounded-xl border-[1.5px] border-[#111111] object-contain"
             />
             <span className="font-display text-lg font-bold tracking-tight text-[#111111]">
               Galaxy

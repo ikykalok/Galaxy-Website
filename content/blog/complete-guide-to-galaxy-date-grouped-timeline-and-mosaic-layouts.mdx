@@ -1,0 +1,131 @@
+---
+title: "The Complete Guide to Galaxy's Date-Grouped Timeline and Mosaic Layouts"
+description: "Learn how Galaxy's date-grouped timeline, grid and mosaic layouts, Jetpack Compose rendering, and thumbnail caching deliver smooth scrolling across thousands of Android photos and videos."
+slug: "complete-guide-to-galaxy-date-grouped-timeline-and-mosaic-layouts"
+category: "Viewing & Speed"
+tags: ["timeline", "mosaic", "jetpack-compose", "android-gallery"]
+publishedAt: "2026-12-08"
+updatedAt: "2026-12-08"
+author: "Alok • Galaxy"
+readingTime: 20
+featured: true
+faq:
+  - question: "How does Galaxy's date-grouped timeline handle libraries with tens of thousands of photos?"
+    answer: "Galaxy queries Android's MediaStore index, caches scaled thumbnails locally, and renders items in Jetpack Compose lazy grids so scrolling stays fluid even with large libraries."
+  - question: "What is the difference between the grid layout and the mosaic layout in Galaxy?"
+    answer: "The grid layout displays uniform square thumbnails for fast scanning, while the mosaic layout preserves natural aspect ratios so landscape and portrait shots sit together without awkward cropping."
+  - question: "Does Galaxy require internet access to load or sort my timeline?"
+    answer: "No. Everything in Galaxy runs 100% offline on your device using Android 11+ Scoped Storage."
+  - question: "Can I hide cluttered app folders from my main timeline?"
+    answer: "Yes. You can mark any folder as an ignored folder so screenshots, messaging downloads, or sticker packs stay out of your main photo stream."
+---
+
+Opening your phone's gallery should feel instantaneous. When you want to find a photo from last weekend, compare two shots from a trip, or pull up a video you recorded ten minutes ago, waiting for blank grey boxes to pop in breaks your flow. Many modern gallery apps struggle with large libraries because they mix local files with cloud sync queues, background ad requests, and heavy uncached decoding.
+
+[Galaxy](/) takes a different approach. Built with Jetpack Compose for Android 11 (API 30) and newer, its **Date-Grouped Timeline** is engineered around local-first speed, clean typography, and flexible viewing modes. Whether you prefer a uniform square grid for rapid scanning or an aspect-ratio-preserving mosaic layout that lets wide landscapes and tall portraits breathe, Galaxy keeps your entire media library responsive and strictly on your device.
+
+In this guide, we will walk through how the Date-Grouped Timeline works under the hood, how to choose between grid and mosaic layouts, how thumbnail caching and Scoped Storage keep scrolling smooth, and how to pair the timeline with [Instant Favorites](/blog/organizing-albums-groups-raw-jpg-pairs-and-burst-sequences), [Ignored Folders](/privacy), and [Smart Multi-Select Actions](/blog/built-in-photo-editor-crop-filters-markup-and-edit-backups).
+
+## Why Date-Grouped Timelines Beat Flat Folder Lists
+
+Before smartphones held tens of thousands of files, browsing by folder name made sense. You had a `DCIM/Camera` folder and maybe a `Downloads` folder. Today, a single Android device accumulates media from the main camera, messaging apps, screen recorders, document scanners, and photo editors. Dumping all of those into one ungrouped list forces you to remember *where* a file was saved rather than *when* it happened.
+
+A date-grouped timeline solves this by anchoring your memory to time:
+
+- **Chronological headers:** Photos and videos are automatically grouped by capture date, giving you clear visual milestones as you scroll.
+- **Mixed-media continuity:** Videos, [Motion Photos](/blog/motion-photo-playback-google-samsung-live-photos-filmstrip), [360° panoramas](/blog/mastering-360-panorama-and-photosphere-viewing-with-opengl), and standard JPEGs appear side by side in the exact order you captured them.
+- **Zero manual sorting required:** You do not have to move files into folders just to make sense of your week.
+
+Because Galaxy reads directly from Android's `MediaStore` database, it respects the `DATE_TAKEN` and EXIF timestamps embedded in your files rather than relying solely on file modification times, which can get scrambled when copying files over USB or restoring backups.
+
+## Grid vs. Mosaic Layouts: Choosing the Right View
+
+Not every browsing session has the same goal. Sometimes you are hunting for a specific receipt or screenshot among hundreds of items; other times you are reliving a vacation and want to appreciate the framing of each shot. Galaxy gives you both **Grid** and **Mosaic** layouts so you can switch depending on what you are doing.
+
+### The Uniform Grid Layout
+
+The classic square grid is built for speed and predictability:
+
+- **Consistent rhythm:** Every thumbnail occupies an identical square cell, which makes your eyes scan rows effortlessly.
+- **High information density:** You can see more items per screen, making it ideal for culling duplicates or selecting batches of photos with [Smart Multi-Select](/blog/built-in-photo-editor-crop-filters-markup-and-edit-backups).
+- **Clean visual alignment:** Date headers sit flush above uniform rows without ragged edges.
+
+### The Mosaic Layout
+
+The mosaic layout is built for visual storytelling:
+
+- **Natural aspect ratios:** Wide 16:9 landscapes, 3:2 DSLR imports, and 9:16 vertical shots keep their true proportions instead of being cropped to squares.
+- **Better composition preview:** You can tell immediately whether a photo is a vertical portrait or a wide panoramic frame before tapping into it.
+- **Editorial feel:** Scrolling through a travel day in mosaic mode feels closer to flipping through a curated contact sheet than a file manager.
+
+| Feature | Grid Layout | Mosaic Layout |
+| :--- | :--- | :--- |
+| **Thumbnail Shape** | Uniform 1:1 squares | Preserves original aspect ratio |
+| **Best Use Case** | Fast culling, batch selection, finding screenshots | Browsing travel, photography, and mixed-aspect albums |
+| **Visual Density** | Maximum items per viewport | Balanced visual breathing room |
+| **Cropping** | Center-cropped preview | Uncropped full-frame preview |
+
+## How Galaxy Keeps Scrolling Ultra-Smooth
+
+Smooth scrolling in an Android gallery is not magic—it is the result of disciplined memory management and avoiding unnecessary work on the UI thread.
+
+### 1. Jetpack Compose Lazy Layouts
+
+Galaxy's UI is written in Jetpack Compose. Instead of inflating thousands of legacy XML view holders, Compose's lazy grid and staggered layout primitives only compose and measure the thumbnails currently visible on screen (plus a small prefetch buffer). As you flick rapidly down a multi-year timeline, off-screen items are recycled cleanly without triggering garbage-collection stutters.
+
+### 2. Scaled Thumbnail Caching
+
+Decoding a 12-megapixel or 50-megapixel JPEG just to draw a 200-pixel thumbnail would burn through RAM and CPU cycles. Galaxy requests and caches appropriately scaled thumbnails so that the GPU only uploads the exact pixel dimensions needed for your screen density.
+
+### 3. Zero Network Overhead
+
+Cloud-first galleries often stall while checking remote sync states, fetching ad banners, or logging telemetry events. Galaxy has **zero ads, zero trackers, and zero cloud dependencies**. Every millisecond of CPU time goes toward rendering your local photos and videos.
+
+### 4. Scoped Storage Compliance (Android 11+)
+
+By targeting Android 11 (API 30) and higher, Galaxy uses modern Scoped Storage APIs. Instead of recursively walking every directory on your internal storage on every launch, it queries the indexed `MediaStore` efficiently, keeping startup times fast even when your storage is nearly full.
+
+## Keeping Your Timeline Clean with Ignored Folders
+
+Even the fastest timeline becomes frustrating if it is flooded with WhatsApp stickers, cached game assets, or temporary downloads. Galaxy includes **Ignored Folders** specifically to solve this problem without deleting your files.
+
+When you add a folder to your ignored list:
+
+1. Its contents are excluded from your main Date-Grouped Timeline.
+2. The original files remain untouched on your device storage, so the apps that depend on them continue working normally.
+3. You can review or un-ignore folders anytime if you ever need to access those files again.
+
+Combining Ignored Folders with [RAW+JPG and Burst Grouping](/blog/organizing-albums-groups-raw-jpg-pairs-and-burst-sequences) transforms a noisy camera roll into a clean, intentional photography timeline.
+
+## Navigating Faster with Favorites and Search
+
+The Date-Grouped Timeline works hand in hand with Galaxy's other navigation tools:
+
+- **Instant Favorites Hub:** Tap the heart icon on any photo or video while browsing, and jump straight to your curated favorites from the top bar whenever you want to show someone your best shots.
+- **Natural Language Search:** If you cannot remember the exact date a photo was taken, switch to [On-Device AI Search](/blog/on-device-clip-ai-search-and-categorization-with-onnx-runtime) and search by scene description, camera model, night shots, or panoramas—completely offline.
+- **Interactive Location Map:** When you remember *where* you took a photo better than *when*, open the [MapLibre World Map](/blog/interactive-maplibre-location-map-and-exif-metadata-inspector) to browse geotagged memories by place.
+
+## Practical Tips for Everyday Timeline Mastery
+
+1. **Use Grid mode for weekly cleanup:** Once a week, switch to Grid mode, multi-select blurry duplicates or old screenshots, and send them to [Safe Trash](/blog/media3-exoplayer-video-playback-safe-trash-and-material-3-theming). Because Trash is reversible on Android 11+, you can clean up confidently.
+2. **Use Mosaic mode for trip reviews:** After a weekend trip, switch to Mosaic mode to appreciate your wide landscapes and vertical portraits in their true aspect ratios.
+3. **Enable Right-Aligned One-Handed Mode:** If you use a large-screen phone, enable Galaxy's right-aligned one-handed action sheet for multi-select so you can batch-favorite, move, or delete items with your thumb.
+4. **Customize Material 3 Palettes:** Match your timeline's accent colors to your wallpaper or switch to true dark mode for comfortable late-night browsing.
+
+## Frequently Asked Questions
+
+### How does Galaxy's date-grouped timeline handle libraries with tens of thousands of photos?
+Galaxy queries Android's `MediaStore` index, caches scaled thumbnails locally, and renders items in Jetpack Compose lazy grids so scrolling stays fluid even with large libraries.
+
+### What is the difference between the grid layout and the mosaic layout in Galaxy?
+The grid layout displays uniform square thumbnails for fast scanning, while the mosaic layout preserves natural aspect ratios so landscape and portrait shots sit together without awkward cropping.
+
+### Does Galaxy require internet access to load or sort my timeline?
+No. Everything in Galaxy runs 100% offline on your device using Android 11+ Scoped Storage.
+
+### Can I hide cluttered app folders from my main timeline?
+Yes. You can mark any folder as an ignored folder so screenshots, messaging downloads, or sticker packs stay out of your main photo stream.
+
+## Try Galaxy on Your Android Device
+
+Ready to experience a fast, ad-free, local-first timeline? Explore the interactive browser demo on the [Galaxy home page](/), or download the latest verified APK from our [Releases page](/releases).

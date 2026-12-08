@@ -277,9 +277,9 @@ export function VirtualGalaxyPhone({
             <div className="flex items-center gap-1.5">
               <span>18:20</span>
               <img
-                src="/galaxy-logo.jpg"
+                src="/galaxy-logo.png"
                 alt="Galaxy status icon"
-                className="h-3.5 w-3.5 rounded-sm border border-[#111111]/40 object-cover"
+                className="h-3.5 w-3.5 rounded-sm border border-[#111111]/40 object-contain"
               />
             </div>
             {/* Punch-hole camera */}
@@ -388,9 +388,9 @@ export function VirtualGalaxyPhone({
                     >
                       <div className="flex items-center gap-3">
                         <img
-                          src="/galaxy-logo.jpg"
+                          src="/galaxy-logo.png"
                           alt="Galaxy logo"
-                          className="h-10 w-10 rounded-xl border-[1.5px] border-[#111111] object-cover"
+                          className="h-10 w-10 rounded-xl border-[1.5px] border-[#111111] object-contain"
                         />
                         <div>
                           <span className="inline-block rounded-full bg-[#3B4261] px-2 py-0.5 text-[10px] font-bold text-white">

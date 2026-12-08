@@ -28,7 +28,7 @@
       ]
     },
     {
-      "source": "/galaxy-logo.jpg",
+      "source": "/galaxy-logo.png",
       "headers": [
         {
           "key": "Cache-Control",

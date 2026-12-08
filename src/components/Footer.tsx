@@ -11,9 +11,9 @@ export function Footer({
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="flex items-center gap-2.5">
             <img
-              src="/galaxy-logo.jpg"
+              src="/galaxy-logo.png"
               alt="Galaxy logo"
-              className="h-7 w-7 rounded-lg border-[1.5px] border-[#111111] object-cover"
+              className="h-7 w-7 rounded-lg border-[1.5px] border-[#111111] object-contain"
             />
             <p className="text-sm font-bold text-[#111111]">
               © 2026 Galaxy. All rights reserved.
