@@ -63,8 +63,9 @@ export function Hero({
           transition={{ type: 'spring', stiffness: 240, damping: 22, delay: 0.12 }}
           className="mx-auto mt-5 max-w-2xl text-base font-medium leading-relaxed text-[#444444] sm:text-lg"
         >
-          Meet Galaxy — the fast, ad-free Android gallery with on-device AI search,
-          built-in photo editor, 360° panorama viewer, and an encrypted media vault.
+          Galaxy is a fast, open-source Android gallery app with on-device AI
+          search, a built-in photo editor, 360° panorama viewer, and an
+          encrypted media vault.
         </motion.p>
 
         {/* Action Row */}
@@ -94,24 +95,28 @@ export function Hero({
             <ArrowDown className="h-4 w-4" strokeWidth={2.5} />
           </a>
 
-          <button
-            type="button"
-            onClick={onOpenReleases}
+          <a
+            href="/releases"
+            onClick={(e) => {
+              e.preventDefault()
+              onOpenReleases()
+            }}
             className="nb-press inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-[#D7F9E9] px-5 py-3.5 font-display text-sm font-bold text-[#111111]"
           >
             Changelog
             <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.5} />
-          </button>
+          </a>
         </motion.div>
 
-        <div className="mt-3 text-xs font-semibold text-[#555555]">
+        <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-semibold text-[#555555]">
+          <span>Free &amp; open-source (Apache-2.0) • Android 11+ • Zero ads or trackers</span>
           <a
             href={GITHUB_RELEASES_URL}
             target="_blank"
             rel="noreferrer"
             className="underline decoration-2 underline-offset-2 hover:text-[#111111]"
           >
-            View all releases on GitHub
+            Verify on GitHub Releases
           </a>
         </div>
       </div>

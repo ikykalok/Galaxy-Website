@@ -3,18 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Galaxy — Fast, Private, Ad-Free Android Gallery App</title>
+    <meta name="theme-color" content="#FAF8F3" />
+    <title>Galaxy — Free, Ad-Free Android Gallery App (APK)</title>
     <meta
       name="description"
-      content="Download Galaxy, the modern open-source Android Gallery app with on-device AI search, built-in photo editor, encrypted vault, 360° panorama viewer, and zero ads."
+      content="Download Galaxy, the fast open-source Android gallery app with on-device AI search, built-in photo editor, encrypted vault, 360° panorama viewer, and zero ads."
     />
-    <meta property="og:title" content="Galaxy — Modern Android Gallery App" />
+    <link rel="canonical" href="https://galaxy-website-and-apk.vercel.app/" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Galaxy Blog RSS Feed"
+      href="https://galaxy-website-and-apk.vercel.app/rss.xml"
+    />
+    <meta property="og:site_name" content="Galaxy Android Gallery" />
+    <meta property="og:url" content="https://galaxy-website-and-apk.vercel.app/" />
+    <meta property="og:title" content="Galaxy — Free, Ad-Free Android Gallery App" />
     <meta
       property="og:description"
-      content="Fast, ad-free, open-source Android Gallery app with AI search, photo editor, encrypted vault, and Material 3 design."
+      content="Fast, open-source Android gallery app with on-device CLIP AI search, photo editor, encrypted media vault, and Material 3 design. Zero ads or trackers."
     />
-    <meta property="og:image" content="/galaxy-logo.png" />
+    <meta property="og:image" content="https://galaxy-website-and-apk.vercel.app/galaxy-logo.png" />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Galaxy — Free, Ad-Free Android Gallery App" />
+    <meta
+      name="twitter:description"
+      content="Fast, open-source Android gallery app with on-device AI search, photo editor, encrypted vault, and 360° panorama viewer."
+    />
+    <meta name="twitter:image" content="https://galaxy-website-and-apk.vercel.app/galaxy-logo.png" />
     <link rel="icon" type="image/png" href="/galaxy-logo.png" />
     <link rel="apple-touch-icon" href="/galaxy-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,6 +40,63 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
+    <script id="galaxy-static-schema" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://galaxy-website-and-apk.vercel.app/#organization",
+            "name": "Galaxy",
+            "url": "https://galaxy-website-and-apk.vercel.app/",
+            "logo": "https://galaxy-website-and-apk.vercel.app/galaxy-logo.png",
+            "sameAs": [
+              "https://github.com/ikykalok/Galaxy-Website-And-APK",
+              "https://www.instagram.com/ikyk.alok",
+              "https://buymeacoffee.com/ikyk"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://galaxy-website-and-apk.vercel.app/#author",
+            "name": "Alok",
+            "url": "https://github.com/ikykalok",
+            "sameAs": [
+              "https://github.com/ikykalok/Galaxy-Website-And-APK",
+              "https://www.instagram.com/ikyk.alok",
+              "https://buymeacoffee.com/ikyk"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://galaxy-website-and-apk.vercel.app/#website",
+            "name": "Galaxy Android Gallery",
+            "url": "https://galaxy-website-and-apk.vercel.app/",
+            "publisher": { "@id": "https://galaxy-website-and-apk.vercel.app/#organization" }
+          },
+          {
+            "@type": "MobileApplication",
+            "@id": "https://galaxy-website-and-apk.vercel.app/#app",
+            "name": "Galaxy",
+            "operatingSystem": "Android 11+",
+            "applicationCategory": "PhotographyApplication",
+            "softwareVersion": "v.1.0.1",
+            "license": "https://www.apache.org/licenses/LICENSE-2.0",
+            "downloadUrl": "https://github.com/ikykalok/Galaxy-Website-And-APK/releases/download/v.1.0.1/Galaxy.v.1.0.1.apk",
+            "installUrl": "https://github.com/ikykalok/Galaxy-Website-And-APK/releases",
+            "image": "https://galaxy-website-and-apk.vercel.app/galaxy-logo.png",
+            "description": "Free, ad-free, open-source Android gallery app with on-device CLIP AI search, built-in photo editor, 360-degree panorama viewer, and encrypted media vault.",
+            "author": { "@id": "https://galaxy-website-and-apk.vercel.app/#author" },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-[#FAF8F3] text-[#111111] antialiased selection:bg-[#FFE566] selection:text-[#111111]">
     <div id="root"></div>

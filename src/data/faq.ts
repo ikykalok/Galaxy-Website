@@ -45,7 +45,7 @@ export const GALAXY_FAQS: FaqItem[] = [
     id: 'formats-editor',
     question: 'What media formats and editing tools are included?',
     answer:
-      'Galaxy supports JPEG, PNG, WebP, HEIC, RAW+JPG pairs, 360° panoramas, Motion Photos, and MP4/MKV/WebM videos—plus a built-in editor for crop, rotate, filters, markup, and backups.',
+      'Galaxy supports JPEG, PNG, WebP, HEIC, RAW+JPG pairs, 360° panoramas, Motion Photos, and MP4/MKV/WebM videos, plus a built-in editor for crop, rotate, filters, markup, and backups.',
     accent: 'bg-[#FFF3B0]',
   },
   {

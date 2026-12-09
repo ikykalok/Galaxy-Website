@@ -5,76 +5,6 @@
     <link>https://galaxy-website-and-apk.vercel.app/blog</link>
     <description>Practical guides on Android photo organization, on-device AI, media privacy, editing, and storage.</description>
     <item>
-      <title>Editing Photos Offline: Using Galaxy&apos;s Built-In Photo Editor, Filters, and Markup</title>
-      <link>https://galaxy-website-and-apk.vercel.app/blog/built-in-photo-editor-crop-filters-markup-and-edit-backups</link>
-      <guid>https://galaxy-website-and-apk.vercel.app/blog/built-in-photo-editor-crop-filters-markup-and-edit-backups</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>A complete walkthrough of Galaxy&apos;s Built-In Photo Editor: crop, rotate, filters, brightness and contrast tuning, markup drawing, and edit backups.</description>
-    </item>
-    <item>
-      <title>The Complete Guide to Galaxy&apos;s Date-Grouped Timeline and Mosaic Layouts</title>
-      <link>https://galaxy-website-and-apk.vercel.app/blog/complete-guide-to-galaxy-date-grouped-timeline-and-mosaic-layouts</link>
-      <guid>https://galaxy-website-and-apk.vercel.app/blog/complete-guide-to-galaxy-date-grouped-timeline-and-mosaic-layouts</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Learn how Galaxy&apos;s date-grouped timeline, grid and mosaic layouts, Jetpack Compose rendering, and thumbnail caching deliver smooth scrolling across thousands of Android photos and videos.</description>
-    </item>
-    <item>
-      <title>Securing Private Photos in Galaxy&apos;s Encrypted Media Vault with Biometric Lock</title>
-      <link>https://galaxy-website-and-apk.vercel.app/blog/encrypted-media-vault-biometric-lock-and-private-albums-guide</link>
-      <guid>https://galaxy-website-and-apk.vercel.app/blog/encrypted-media-vault-biometric-lock-and-private-albums-guide</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Learn how Galaxy&apos;s Encrypted Media Vault protects sensitive albums and files behind biometric authentication or a custom vault password, completely offline.</description>
-    </item>
-    <item>
-      <title>Casting Photos and Videos to Your TV Over Local Wi-Fi with FCast and mDNS</title>
-      <link>https://galaxy-website-and-apk.vercel.app/blog/fcast-local-wifi-casting-to-tvs-using-mdns-discovery</link>
-      <guid>https://galaxy-website-and-apk.vercel.app/blog/fcast-local-wifi-casting-to-tvs-using-mdns-discovery</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Learn how Galaxy&apos;s FCast Local Casting discovers nearby TVs and devices over local Wi-Fi using mDNS so you can stream photos and videos without cloud relays.</description>
-    </item>
-    <item>
-      <title>Exploring Geotagged Memories on Galaxy&apos;s Interactive MapLibre World Map</title>
-      <link>https://galaxy-website-and-apk.vercel.app/blog/interactive-maplibre-location-map-and-exif-metadata-inspector</link>
-      <guid>https://galaxy-website-and-apk.vercel.app/blog/interactive-maplibre-location-map-and-exif-metadata-inspector</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Discover how Galaxy&apos;s Interactive Location Map clusters geotagged photos on a MapLibre world map and pairs with the Full EXIF &amp; Metadata inspector.</description>
-    </item>
-    <item>
-      <title>Mastering 360° Panorama and Photosphere Viewing on Android with OpenGL</title>
-      <link>https://galaxy-website-and-apk.vercel.app/blog/mastering-360-panorama-and-photosphere-viewing-with-opengl</link>
-      <guid>https://galaxy-website-and-apk.vercel.app/blog/mastering-360-panorama-and-photosphere-viewing-with-opengl</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Explore how Galaxy&apos;s 360° Panorama Viewer uses OpenGL spherical and cylindrical projections with touch, gyroscope, and compass overlay on Android.</description>
-    </item>
-    <item>
-      <title>Frame-Accurate Video Playback with Media3 ExoPlayer, Safe Trash, and Material 3 Themes</title>
-      <link>https://galaxy-website-and-apk.vercel.app/blog/media3-exoplayer-video-playback-safe-trash-and-material-3-theming</link>
-      <guid>https://galaxy-website-and-apk.vercel.app/blog/media3-exoplayer-video-playback-safe-trash-and-material-3-theming</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Explore Galaxy&apos;s Media3 Video Player with frame-accurate seeking, gesture controls, Safe Trash &amp; Restore on Android 11+, and Custom Material 3 Palettes.</description>
-    </item>
-    <item>
-      <title>Playing Google Motion Photos, Samsung Live Photos, and Micro Videos in Galaxy</title>
-      <link>https://galaxy-website-and-apk.vercel.app/blog/motion-photo-playback-google-samsung-live-photos-filmstrip</link>
-      <guid>https://galaxy-website-and-apk.vercel.app/blog/motion-photo-playback-google-samsung-live-photos-filmstrip</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>See how Galaxy&apos;s Motion Photo Playback supports Google Motion Photos, Samsung Live Photos, and Micro Videos with a smooth filmstrip scrubber.</description>
-    </item>
-    <item>
-      <title>How On-Device CLIP AI Search and Categorization Work in Galaxy Without Cloud Uploads</title>
-      <link>https://galaxy-website-and-apk.vercel.app/blog/on-device-clip-ai-search-and-categorization-with-onnx-runtime</link>
-      <guid>https://galaxy-website-and-apk.vercel.app/blog/on-device-clip-ai-search-and-categorization-with-onnx-runtime</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Discover how Galaxy uses optional CLIP ONNX Runtime models locally on Android to power natural language photo search and automatic categories with zero cloud uploads.</description>
-    </item>
-    <item>
-      <title>Organizing Android Media: Albums, Groups, RAW+JPG Pairs, and Burst Sequences</title>
-      <link>https://galaxy-website-and-apk.vercel.app/blog/organizing-albums-groups-raw-jpg-pairs-and-burst-sequences</link>
-      <guid>https://galaxy-website-and-apk.vercel.app/blog/organizing-albums-groups-raw-jpg-pairs-and-burst-sequences</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Learn how Galaxy organizes your Android media with Albums, Groups &amp; Merge, RAW+JPG &amp; Burst Grouping, Instant Favorites Hub, and Smart Multi-Select Actions.</description>
-    </item>
-    <item>
       <title>What Makes a Great Android Gallery App in 2026 and Beyond</title>
       <link>https://galaxy-website-and-apk.vercel.app/blog/roadmap-and-future-of-galaxy-gallery</link>
       <guid>https://galaxy-website-and-apk.vercel.app/blog/roadmap-and-future-of-galaxy-gallery</guid>
@@ -353,6 +283,76 @@
       <guid>https://galaxy-website-and-apk.vercel.app/blog/how-to-install-galaxy-apk-from-github</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
       <description>Get the latest verified release directly from GitHub Releases without Play Store delays.</description>
+    </item>
+    <item>
+      <title>A Simple 3-2-1 Backup Habit for Phone Photographers</title>
+      <link>https://galaxy-website-and-apk.vercel.app/blog/building-a-3-2-1-photo-backup-habit</link>
+      <guid>https://galaxy-website-and-apk.vercel.app/blog/building-a-3-2-1-photo-backup-habit</guid>
+      <pubDate>Wed, 07 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Phone + external SSD + encrypted archive means never losing memories.</description>
+    </item>
+    <item>
+      <title>Finding Where Messaging and Browser Apps Hide Cached Images</title>
+      <link>https://galaxy-website-and-apk.vercel.app/blog/auditing-hidden-app-media-directories</link>
+      <guid>https://galaxy-website-and-apk.vercel.app/blog/auditing-hidden-app-media-directories</guid>
+      <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Clean up forgotten Android/media directories safely.</description>
+    </item>
+    <item>
+      <title>Smoothly Viewing Android HEIC Photos on Windows and Mac</title>
+      <link>https://galaxy-website-and-apk.vercel.app/blog/exporting-albums-for-windows-and-mac</link>
+      <guid>https://galaxy-website-and-apk.vercel.app/blog/exporting-albums-for-windows-and-mac</guid>
+      <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Handle compatibility cleanly when sharing albums with desktop users.</description>
+    </item>
+    <item>
+      <title>Be Careful: How Cloud Sync Deletions Affect Local Files</title>
+      <link>https://galaxy-website-and-apk.vercel.app/blog/why-deleting-from-cloud-can-delete-local</link>
+      <guid>https://galaxy-website-and-apk.vercel.app/blog/why-deleting-from-cloud-can-delete-local</guid>
+      <pubDate>Sun, 04 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Understand two-way sync traps before freeing up space in cloud apps.</description>
+    </item>
+    <item>
+      <title>Isolating Sticker Packs and Memes from Personal Albums</title>
+      <link>https://galaxy-website-and-apk.vercel.app/blog/managing-downloaded-meme-and-sticker-packs</link>
+      <guid>https://galaxy-website-and-apk.vercel.app/blog/managing-downloaded-meme-and-sticker-packs</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Use Ignored Folders and .nomedia cleanly.</description>
+    </item>
+    <item>
+      <title>Signs a microSD Card Is Failing Before You Lose Photos</title>
+      <link>https://galaxy-website-and-apk.vercel.app/blog/verifying-sd-card-health-for-photos</link>
+      <guid>https://galaxy-website-and-apk.vercel.app/blog/verifying-sd-card-health-for-photos</guid>
+      <pubDate>Fri, 02 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Watch for slow thumbnail loads, read-only mounts, or corrupted frames.</description>
+    </item>
+    <item>
+      <title>4:2:0 vs. 4:4:4 Chroma Subsampling in Mobile JPEGs</title>
+      <link>https://galaxy-website-and-apk.vercel.app/blog/understanding-color-subsampling-420-vs-444</link>
+      <guid>https://galaxy-website-and-apk.vercel.app/blog/understanding-color-subsampling-420-vs-444</guid>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Why text in JPEGs looks slightly fuzzy compared to PNGs.</description>
+    </item>
+    <item>
+      <title>Best Gallery Habits for 64GB and 128GB Android Phones</title>
+      <link>https://galaxy-website-and-apk.vercel.app/blog/keeping-128gb-android-phones-fast</link>
+      <guid>https://galaxy-website-and-apk.vercel.app/blog/keeping-128gb-android-phones-fast</guid>
+      <pubDate>Wed, 30 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Prevent storage-full slowdowns by pruning large videos and Trash monthly.</description>
+    </item>
+    <item>
+      <title>Balancing Crisp Grid Thumbnails with Cache Disk Size</title>
+      <link>https://galaxy-website-and-apk.vercel.app/blog/how-thumbnail-resolution-affects-disk-cache</link>
+      <guid>https://galaxy-website-and-apk.vercel.app/blog/how-thumbnail-resolution-affects-disk-cache</guid>
+      <pubDate>Tue, 29 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Why smart disk caching avoids re-decoding 48MP JPEGs on every scroll.</description>
+    </item>
+    <item>
+      <title>Sorting Useful Downloads Before Clearing the Downloads Folder</title>
+      <link>https://galaxy-website-and-apk.vercel.app/blog/organizing-downloads-before-monthly-purge</link>
+      <guid>https://galaxy-website-and-apk.vercel.app/blog/organizing-downloads-before-monthly-purge</guid>
+      <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Move keepers into dedicated collections so bulk purges stay safe.</description>
     </item>
   </channel>
 </rss>

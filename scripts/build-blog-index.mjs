@@ -364,13 +364,13 @@ function main() {
       category: String(data.category),
       tags: Array.isArray(data.tags) ? data.tags : [],
       publishedAt: String(data.publishedAt),
+      updatedAt: String(data.updatedAt || data.publishedAt),
       readingTime,
       featured: Boolean(data.featured),
     }
 
     const fullMeta = {
       ...meta,
-      updatedAt: String(data.updatedAt || data.publishedAt),
       author: String(data.author),
       wordCount: words,
     }
@@ -445,11 +445,11 @@ function main() {
 
   // Write sitemap.xml
   const staticUrls = [
-    { loc: `${SITE_URL}/`, priority: '1.0', lastmod: '2026-12-06' },
-    { loc: `${SITE_URL}/blog`, priority: '0.9', lastmod: '2026-12-06' },
-    { loc: `${SITE_URL}/releases`, priority: '0.8', lastmod: '2026-12-06' },
-    { loc: `${SITE_URL}/privacy`, priority: '0.5', lastmod: '2026-12-06' },
-    { loc: `${SITE_URL}/terms`, priority: '0.5', lastmod: '2026-12-06' },
+    { loc: `${SITE_URL}/`, priority: '1.0', lastmod: '2026-12-10' },
+    { loc: `${SITE_URL}/blog`, priority: '0.9', lastmod: '2026-12-10' },
+    { loc: `${SITE_URL}/releases`, priority: '0.8', lastmod: '2026-12-10' },
+    { loc: `${SITE_URL}/privacy`, priority: '0.5', lastmod: '2026-12-10' },
+    { loc: `${SITE_URL}/terms`, priority: '0.5', lastmod: '2026-12-10' },
   ]
 
   const sitemapEntries = [
@@ -459,7 +459,7 @@ function main() {
     ),
     ...allPosts.map(
       (p) =>
-        `  <url>\n    <loc>${escapeXml(`${SITE_URL}/blog/${p.slug}`)}</loc>\n    <lastmod>${p.publishedAt}</lastmod>\n    <priority>0.7</priority>\n  </url>`
+        `  <url>\n    <loc>${escapeXml(`${SITE_URL}/blog/${p.slug}`)}</loc>\n    <lastmod>${p.updatedAt || p.publishedAt}</lastmod>\n    <priority>0.7</priority>\n  </url>`
     ),
   ]
 
@@ -468,11 +468,130 @@ function main() {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</urlset>\n`
   )
 
-  // Write robots.txt
-  fs.writeFileSync(
-    path.join(PUBLIC_DIR, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
-  )
+  // Write GEO-optimized robots.txt (3-category AI crawler taxonomy)
+  const robotsTxt = `# Galaxy Android Gallery - robots.txt
+# Classical Search Engines (Allow)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI RAG / Search Crawlers (Allow for cited answers)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+# AI User-Request Fetchers (Allow)
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Gemini-User
+Allow: /
+
+User-agent: Google-Agent
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+# AI Model-Training-Only Crawlers (Disallow)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: DeepSeekBot
+Disallow: /
+
+# Default rule
+User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), robotsTxt)
+
+  // Write llms.txt for AI Search / GEO discovery
+  const featuredList = allPosts
+    .filter((p) => p.featured)
+    .slice(0, 6)
+    .map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`)
+    .join('\n')
+
+  const recentList = allPosts
+    .slice(0, 15)
+    .map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`)
+    .join('\n')
+
+  const llmsTxt = `# Galaxy Android Gallery App
+
+> Galaxy is a free, ad-free, open-source (Apache-2.0) Android gallery application built by independent developer Alok. It runs 100% offline with on-device CLIP AI search (ONNX Runtime), a built-in photo editor, a 360-degree OpenGL panorama viewer, an encrypted biometric media vault, Motion Photo playback, FCast local Wi-Fi TV casting, and a MapLibre geotagged photo map.
+
+## Key Facts & Specifications
+- **Platform**: Android 11 (API 30) or higher
+- **License**: Open-source (Apache-2.0)
+- **Price**: Free ($0), zero ads, zero analytics trackers
+- **Privacy**: 100% local storage; optional CLIP AI search runs on-device via ONNX Runtime with no cloud uploads
+- **Official APK Source**: https://github.com/ikykalok/Galaxy-Website-And-APK/releases
+- **Source Code**: https://github.com/ikykalok/Galaxy-Website-And-APK
+- **Developer**: Alok (https://github.com/ikykalok)
+
+## Core Pages
+- [Home & Live Virtual App Demo](${SITE_URL}/): Overview, interactive browser phone demo, 18 core features, FAQ, and direct APK download.
+- [Releases & Changelog](${SITE_URL}/releases): Live-synced APK versions, release notes, file sizes, and direct download links from GitHub Releases.
+- [Galaxy Blog (${allPosts.length} Guides)](${SITE_URL}/blog): Practical guides on Android photo management, on-device AI search, RAW/HEIC formats, privacy, and editing.
+- [Privacy Policy](${SITE_URL}/privacy): 100% local media policy, Android permissions explained, and zero-tracking guarantee.
+- [Terms & Conditions](${SITE_URL}/terms): Apache-2.0 open-source license and official APK distribution terms.
+- [XML Sitemap](${SITE_URL}/sitemap.xml)
+- [RSS Feed](${SITE_URL}/rss.xml)
+
+## Featured Guides
+${featuredList}
+
+## Recent Guides
+${recentList}
+`
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt)
 
   // Write RSS 2.0 feed (latest 50 posts)
   const rssItems = allPosts
@@ -489,7 +608,7 @@ function main() {
   )
 
   console.log(
-    `Built blog index: ${allPosts.length} posts across ${categories.length} categories, sitemap.xml, robots.txt, and rss.xml.`
+    `Built blog index: ${allPosts.length} posts across ${categories.length} categories, sitemap.xml, robots.txt, llms.txt, and rss.xml.`
   )
 }
 

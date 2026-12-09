@@ -13,6 +13,7 @@ export type RoutePath =
   | '/releases'
   | '/blog'
   | `/blog/${string}`
+  | '/404'
 
 interface NavbarProps {
   currentPath: RoutePath
@@ -69,20 +70,25 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
           }`}
         >
           {/* Left: Logo + Wordmark */}
-          <button
-            type="button"
-            onClick={() => handleLink('/', '#top')}
+          <a
+            href="/#top"
+            onClick={(e) => {
+              e.preventDefault()
+              handleLink('/', '#top')
+            }}
             className="flex items-center gap-2.5 text-left focus:outline-none"
           >
             <img
               src="/galaxy-logo.png"
-              alt="Galaxy App Logo"
+              alt="Galaxy Android Gallery App Logo"
+              width={36}
+              height={36}
               className="h-9 w-9 rounded-xl border-[1.5px] border-[#111111] object-contain"
             />
             <span className="font-display text-lg font-bold tracking-tight text-[#111111]">
               Galaxy
             </span>
-          </button>
+          </a>
 
           {/* Center Links (Desktop) */}
           <div className="hidden items-center gap-1 lg:flex">
@@ -91,16 +97,20 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
                 (item.path === '/releases' && currentPath === '/releases') ||
                 (item.path === '/blog' &&
                   (currentPath === '/blog' || currentPath.startsWith('/blog/')))
+              const href = item.hash ? `${item.path}${item.hash}` : item.path
               return (
-                <button
+                <a
                   key={item.label}
-                  type="button"
+                  href={href}
                   onMouseEnter={
                     item.path === '/blog'
                       ? () => void fetchBlogIndex().catch(() => {})
                       : undefined
                   }
-                  onClick={() => handleLink(item.path, item.hash)}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handleLink(item.path, item.hash)
+                  }}
                   className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
                     isActive
                       ? 'bg-[#E5D9FF] text-[#111111]'
@@ -108,7 +118,7 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               )
             })}
           </div>
@@ -162,16 +172,22 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
               className="mt-2.5 rounded-3xl border-[1.5px] border-[#111111] bg-[#FFFDF7] p-4 lg:hidden"
             >
               <div className="grid grid-cols-2 gap-2">
-                {navItems.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => handleLink(item.path, item.hash)}
-                    className="rounded-2xl border-[1.5px] border-[#111111] bg-white px-3.5 py-2.5 text-left text-xs font-bold text-[#111111] hover:bg-[#FFF3B0]"
-                  >
-                    {item.label}
-                  </button>
-                ))}
+                {navItems.map((item) => {
+                  const href = item.hash ? `${item.path}${item.hash}` : item.path
+                  return (
+                    <a
+                      key={item.label}
+                      href={href}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        handleLink(item.path, item.hash)
+                      }}
+                      className="rounded-2xl border-[1.5px] border-[#111111] bg-white px-3.5 py-2.5 text-left text-xs font-bold text-[#111111] hover:bg-[#FFF3B0]"
+                    >
+                      {item.label}
+                    </a>
+                  )
+                })}
               </div>
               <div className="mt-3 flex gap-2">
                 <a

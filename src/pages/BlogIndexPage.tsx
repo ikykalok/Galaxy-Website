@@ -17,6 +17,8 @@ import {
   fetchBlogIndex,
   prefetchBlogPost,
 } from '../lib/blogCache'
+import { applyPageSeo } from '../lib/seo'
+import { getBlogIndexSchemaGraph } from '../lib/schemas'
 
 export interface BlogPostSummary {
   title: string
@@ -53,14 +55,13 @@ export function BlogIndexPage({
   const [page, setPage] = useState(1)
 
   useEffect(() => {
-    document.title = 'Galaxy Blog — Android Gallery, Privacy & Photography Guides'
-    const metaDesc = document.querySelector('meta[name="description"]')
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'Deep, practical guides on Android photo organization, on-device AI search, media privacy, RAW/HEIC formats, editing, and storage management.'
-      )
-    }
+    applyPageSeo({
+      title: 'Galaxy Blog — Android Gallery, Privacy & Photography Guides',
+      description:
+        'Practical guides on Android photo organization, on-device CLIP AI search, media privacy, RAW and HEIC formats, editing, and storage management.',
+      path: '/blog',
+      jsonLd: getBlogIndexSchemaGraph(),
+    })
   }, [])
 
   useEffect(() => {
@@ -245,11 +246,14 @@ export function BlogIndexPage({
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {featuredPosts.map((post) => (
-              <button
+              <a
                 key={post.slug}
-                type="button"
+                href={`/blog/${post.slug}`}
                 onMouseEnter={() => prefetchBlogPost(post.slug)}
-                onClick={() => onNavigate(`/blog/${post.slug}`)}
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNavigate(`/blog/${post.slug}`)
+                }}
                 className="nb-card-lift flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#111111] bg-[#FFE566] p-5 text-left"
               >
                 <div>
@@ -267,7 +271,7 @@ export function BlogIndexPage({
                   <span>{post.readingTime} min read</span>
                   <ArrowRight className="h-4 w-4" />
                 </div>
-              </button>
+              </a>
             ))}
           </div>
         </div>
@@ -307,11 +311,14 @@ export function BlogIndexPage({
           {pagedPosts.map((post, idx) => {
             const bg = CARD_PASTELS[idx % CARD_PASTELS.length]
             return (
-              <button
+              <a
                 key={post.slug}
-                type="button"
+                href={`/blog/${post.slug}`}
                 onMouseEnter={() => prefetchBlogPost(post.slug)}
-                onClick={() => onNavigate(`/blog/${post.slug}`)}
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNavigate(`/blog/${post.slug}`)
+                }}
                 className={`nb-card-lift flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#111111] p-5 text-left ${bg}`}
               >
                 <div>
@@ -340,7 +347,7 @@ export function BlogIndexPage({
                     Read <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
-              </button>
+              </a>
             )
           })}
         </div>

@@ -81,7 +81,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     id: 'ai-categories',
     title: 'On-Device AI Categories',
     summary:
-      'Optional CLIP ONNX models classify your library locally—zero cloud uploads, 100% private.',
+      'Optional CLIP ONNX models classify your library locally with zero cloud uploads and 100% privacy.',
     category: 'Privacy & AI',
     pastel: 'bg-[#D7F9E9]',
     iconName: 'Sparkles',

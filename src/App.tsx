@@ -5,6 +5,8 @@ import { useLatestRelease } from './hooks/useLatestRelease'
 import { Navbar, type RoutePath } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { Footer } from './components/Footer'
+import { applyPageSeo } from './lib/seo'
+import { getHomeSchemaGraph, getSimplePageSchemaGraph } from './lib/schemas'
 
 const VirtualGalaxyPhone = lazy(() =>
   import('./components/VirtualGalaxyPhone').then((m) => ({
@@ -50,6 +52,7 @@ function SectionSkeleton({ height = 'h-64' }: { height?: string }) {
 
 function normalizePath(pathname: string): RoutePath {
   const clean = pathname.replace(/\/+$/, '') || '/'
+  if (clean === '/') return '/'
   if (clean === '/privacy') return '/privacy'
   if (clean === '/terms') return '/terms'
   if (clean === '/releases') return '/releases'
@@ -57,7 +60,7 @@ function normalizePath(pathname: string): RoutePath {
   if (clean.startsWith('/blog/') && clean.length > 6) {
     return clean as RoutePath
   }
-  return '/'
+  return '/404'
 }
 
 function GalaxyAppShell() {
@@ -73,6 +76,61 @@ function GalaxyAppShell() {
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
+
+  useEffect(() => {
+    if (currentPath === '/') {
+      applyPageSeo({
+        title: `Galaxy (${latest.version}) — Free, Ad-Free Android Gallery App`,
+        description:
+          'Download Galaxy, the fast open-source Android gallery app with on-device AI search, built-in photo editor, encrypted vault, 360° panorama viewer, and zero ads.',
+        path: '/',
+        jsonLd: getHomeSchemaGraph(latest),
+      })
+    } else if (currentPath === '/privacy') {
+      applyPageSeo({
+        title: 'Privacy Policy — Galaxy Android Gallery App',
+        description:
+          'Galaxy keeps 100% of your photos, videos, and CLIP AI searches strictly on your Android device. Zero ads, zero analytics, and zero cloud uploads.',
+        path: '/privacy',
+        jsonLd: getSimplePageSchemaGraph(
+          'Privacy Policy',
+          '/privacy',
+          '100% local media storage, Android permissions explained, and zero-tracking guarantee for Galaxy.'
+        ),
+      })
+    } else if (currentPath === '/terms') {
+      applyPageSeo({
+        title: 'Terms & Conditions — Galaxy Android Gallery App',
+        description:
+          'Open-source Apache-2.0 license terms and official GitHub Releases APK distribution guidelines for the Galaxy Android gallery app.',
+        path: '/terms',
+        jsonLd: getSimplePageSchemaGraph(
+          'Terms & Conditions',
+          '/terms',
+          'Apache-2.0 open-source license and official APK distribution terms for Galaxy.'
+        ),
+      })
+    } else if (currentPath === '/releases') {
+      applyPageSeo({
+        title: `Releases & Changelog (${latest.version}) — Galaxy Android Gallery`,
+        description:
+          'Download verified Galaxy Android APK releases and read full changelogs synced directly from GitHub Releases.',
+        path: '/releases',
+        jsonLd: getSimplePageSchemaGraph(
+          'Releases & Changelog',
+          '/releases',
+          'Official Galaxy Android APK releases and changelogs synced from GitHub Releases.'
+        ),
+      })
+    } else if (currentPath === '/404') {
+      applyPageSeo({
+        title: 'Page Not Found — Galaxy Android Gallery',
+        description: 'The requested page could not be found on the Galaxy website.',
+        path: '/404',
+        noindex: true,
+      })
+    }
+  }, [currentPath, latest])
 
   const navigate = useCallback(
     (path: RoutePath, hash?: string) => {
@@ -163,6 +221,44 @@ function GalaxyAppShell() {
                 latest={latest}
                 onNavigate={navigate}
               />
+            )}
+
+            {currentPath === '/404' && (
+              <main
+                key="not-found"
+                className="mx-auto w-full max-w-3xl px-4 pt-14 pb-16 text-center"
+              >
+                <div className="rounded-[28px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-8 sm:p-10">
+                  <h1 className="font-display text-3xl font-bold text-[#111111] sm:text-4xl">
+                    Page Not Found
+                  </h1>
+                  <p className="mt-2 text-sm font-medium text-[#444444] sm:text-base">
+                    That page does not exist or may have moved.
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <a
+                      href="/"
+                      onClick={(e) => {
+                        e.preventDefault()
+                        navigate('/')
+                      }}
+                      className="nb-press rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-6 py-3 font-display text-sm font-bold text-[#111111]"
+                    >
+                      Go to Home
+                    </a>
+                    <a
+                      href="/blog"
+                      onClick={(e) => {
+                        e.preventDefault()
+                        navigate('/blog')
+                      }}
+                      className="nb-press rounded-full border-[1.5px] border-[#111111] bg-white px-6 py-3 font-display text-sm font-bold text-[#111111]"
+                    >
+                      Browse Blog
+                    </a>
+                  </div>
+                </div>
+              </main>
             )}
           </AnimatePresence>
         </Suspense>

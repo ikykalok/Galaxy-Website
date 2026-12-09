@@ -18,17 +18,8 @@ import {
   fetchBlogPost,
   prefetchBlogPost,
 } from '../lib/blogCache'
-
-function upsertMeta(name: string, content: string, isProp = false) {
-  const attr = isProp ? 'property' : 'name'
-  let el = document.querySelector(`meta[${attr}="${name}"]`)
-  if (!el) {
-    el = document.createElement('meta')
-    el.setAttribute(attr, name)
-    document.head.appendChild(el)
-  }
-  el.setAttribute('content', content)
-}
+import { applyPageSeo } from '../lib/seo'
+import { getBlogPostSchemaGraph } from '../lib/schemas'
 
 export function BlogPostPage({
   slug,
@@ -68,22 +59,24 @@ export function BlogPostPage({
 
   // Update SEO Head tags & JSON-LD structured data
   useEffect(() => {
-    if (!post) return
-    document.title = `${post.title} | Galaxy Blog`
-    upsertMeta('description', post.description)
-    upsertMeta('og:title', post.title, true)
-    upsertMeta('og:description', post.description, true)
-    upsertMeta('og:type', 'article', true)
-
-    const canonicalUrl = `${window.location.origin}/blog/${post.slug}`
-    let link = document.querySelector('link[rel="canonical"]')
-    if (!link) {
-      link = document.createElement('link')
-      link.setAttribute('rel', 'canonical')
-      document.head.appendChild(link)
+    if (notFound) {
+      applyPageSeo({
+        title: 'Article Not Found | Galaxy Blog',
+        description: 'That guide does not exist or may have moved.',
+        path: `/blog/${slug}`,
+        noindex: true,
+      })
+      return
     }
-    link.setAttribute('href', canonicalUrl)
-  }, [post])
+    if (!post) return
+    applyPageSeo({
+      title: `${post.title} | Galaxy Blog`,
+      description: post.description,
+      path: `/blog/${post.slug}`,
+      ogType: 'article',
+      jsonLd: getBlogPostSchemaGraph(post),
+    })
+  }, [post, notFound, slug])
 
   const handleContentClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const anchor = (e.target as HTMLElement).closest('a')
@@ -125,52 +118,6 @@ export function BlogPostPage({
     )
   }
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : ''
-  const jsonLdGraph: Record<string, unknown>[] = [
-    {
-      '@type': 'BlogPosting',
-      headline: post.title,
-      description: post.description,
-      datePublished: post.publishedAt,
-      dateModified: post.updatedAt,
-      author: {
-        '@type': 'Person',
-        name: post.author,
-      },
-      mainEntityOfPage: {
-        '@type': 'WebPage',
-        '@id': `${origin}/blog/${post.slug}`,
-      },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: post.title,
-          item: `${origin}/blog/${post.slug}`,
-        },
-      ],
-    },
-  ]
-
-  if (post.faq?.length > 0) {
-    jsonLdGraph.push({
-      '@type': 'FAQPage',
-      mainEntity: post.faq.map((f) => ({
-        '@type': 'Question',
-        name: f.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: f.answer,
-        },
-      })),
-    })
-  }
-
   return (
     <motion.main
       initial={{ opacity: 0, y: 12 }}
@@ -179,36 +126,32 @@ export function BlogPostPage({
       transition={{ duration: 0.22 }}
       className="mx-auto w-full max-w-5xl px-4 pt-10 pb-12"
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@graph': jsonLdGraph,
-          }),
-        }}
-      />
-
       {/* Breadcrumbs */}
       <nav
         aria-label="Breadcrumb"
         className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#555555]"
       >
-        <button
-          type="button"
-          onClick={() => onNavigate('/')}
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault()
+            onNavigate('/')
+          }}
           className="hover:text-[#111111]"
         >
           Home
-        </button>
+        </a>
         <ChevronRight className="h-3.5 w-3.5" />
-        <button
-          type="button"
-          onClick={() => onNavigate('/blog')}
+        <a
+          href="/blog"
+          onClick={(e) => {
+            e.preventDefault()
+            onNavigate('/blog')
+          }}
           className="hover:text-[#111111]"
         >
           Blog
-        </button>
+        </a>
         <ChevronRight className="h-3.5 w-3.5" />
         <span className="truncate text-[#111111]">{post.title}</span>
       </nav>
@@ -285,13 +228,16 @@ export function BlogPostPage({
 
         {/* Sidebar: TOC & Quick Back */}
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-          <button
-            type="button"
-            onClick={() => onNavigate('/blog')}
+          <a
+            href="/blog"
+            onClick={(e) => {
+              e.preventDefault()
+              onNavigate('/blog')
+            }}
             className="nb-press flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-white px-4 py-2.5 font-display text-xs font-bold text-[#111111]"
           >
             <ArrowLeft className="h-4 w-4" /> All Blog Guides
-          </button>
+          </a>
 
           {post.toc.length > 0 && (
             <div className="rounded-[22px] border-[1.5px] border-[#111111] bg-white p-5">
@@ -326,11 +272,14 @@ export function BlogPostPage({
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {post.related.map((rel) => (
-              <button
+              <a
                 key={rel.slug}
-                type="button"
+                href={`/blog/${rel.slug}`}
                 onMouseEnter={() => prefetchBlogPost(rel.slug)}
-                onClick={() => onNavigate(`/blog/${rel.slug}`)}
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNavigate(`/blog/${rel.slug}`)
+                }}
                 className="nb-card-lift flex flex-col justify-between rounded-[20px] border-[1.5px] border-[#111111] bg-white p-4 text-left"
               >
                 <div>
@@ -345,7 +294,7 @@ export function BlogPostPage({
                   <span>{rel.readingTime} min</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#111111]" />
                 </div>
-              </button>
+              </a>
             ))}
           </div>
         </section>

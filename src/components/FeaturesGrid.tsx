@@ -83,7 +83,7 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
           Packed with Tools. Zero Bloat.
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#444444] sm:text-base">
-          Every feature below is built directly into Galaxy for Android — from
+          Every feature below is built directly into Galaxy for Android, from
           on-device AI search to 360° panoramas and an encrypted vault.
         </p>
       </motion.div>

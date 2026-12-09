@@ -62,10 +62,10 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
             </h2>
 
             <p className="mt-3 text-sm font-medium leading-relaxed text-[#444444] sm:text-base">
-              I&apos;m a student and independent developer who built Galaxy out of
-              a passion for a clean, ad-free, distraction-free photo and video
-              gallery on Android — combining thoughtful design, fast
-              performance, and open development without corporate clutter.
+              I&apos;m a student and independent developer who built Galaxy for a
+              clean, ad-free photo and video gallery on Android. It combines
+              thoughtful Material 3 design, fast performance, and open
+              development without corporate clutter.
             </p>
           </div>
 
