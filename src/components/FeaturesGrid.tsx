@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  ArrowRight,
   Cast,
   CheckSquare,
   Compass,
-  Download,
   ExternalLink,
   EyeOff,
   Film,
@@ -65,31 +65,34 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
   return (
     <section
       id="features"
-      className="mx-auto mt-20 w-full max-w-6xl scroll-mt-28 px-4 sm:mt-24"
+      className="mx-auto mt-24 w-full max-w-7xl scroll-mt-24 px-5 sm:mt-28 sm:px-8 lg:px-12"
     >
-      {/* Section Header */}
+      {/* Editorial Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-        className="text-center"
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-2xl text-center"
       >
-        <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-[#FFD6E4] px-4 py-1 text-xs font-bold text-[#111111]">
-          <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
-          18 REAL FEATURES FROM SOURCE
-        </span>
-        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
+        <div className="mx-auto flex max-w-xs items-center justify-center gap-3">
+          <span className="h-px flex-1 bg-[#2B3325]/20" />
+          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#5F6D56]">
+            18 Built-In Tools
+          </span>
+          <span className="h-px flex-1 bg-[#2B3325]/20" />
+        </div>
+        <h2 className="mt-4 font-display text-3xl font-light tracking-[-0.03em] text-[#2B3325] sm:text-5xl">
           Packed with Tools. Zero Bloat.
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#444444] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[#5F6D56] sm:text-base">
           Every feature below is built directly into Galaxy for Android, from
           on-device AI search to 360° panoramas and an encrypted vault.
         </p>
       </motion.div>
 
       {/* Filter Pills */}
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+      <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
         {FEATURE_CATEGORIES.map((cat) => {
           const active = selectedCategory === cat
           return (
@@ -97,10 +100,10 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`nb-press rounded-full border-[1.5px] border-[#111111] px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+              className={`sage-press rounded-full border px-4 py-2 text-xs font-normal transition-colors sm:text-sm ${
                 active
-                  ? 'bg-[#FFE566] text-[#111111]'
-                  : 'bg-white text-[#111111]/80 hover:bg-[#FFF3B0]'
+                  ? 'border-[#3F5036] bg-[#3F5036] text-[#F1F3E2]'
+                  : 'border-[#2B3325]/25 bg-transparent text-[#2B3325] hover:border-[#2B3325] hover:bg-[#ECEFD9]'
               }`}
             >
               {cat === 'All' ? 'All Features (18)' : cat}
@@ -109,10 +112,10 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
         })}
       </div>
 
-      {/* 18 Feature Boxes Grid */}
+      {/* 18 Feature Cards Grid */}
       <motion.div
         layout
-        className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
       >
         <AnimatePresence mode="popLayout">
           {visibleFeatures.map((feature, idx) => {
@@ -121,32 +124,34 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
               <motion.article
                 layout
                 key={feature.id}
-                initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{
-                  type: 'spring',
-                  stiffness: 250,
-                  damping: 22,
-                  delay: Math.min(idx * 0.03, 0.25),
+                  duration: 0.35,
+                  delay: Math.min(idx * 0.025, 0.2),
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`nb-card-lift flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#111111] p-5 ${feature.pastel}`}
+                className="sage-card-lift flex flex-col justify-between rounded-2xl border border-[#2B3325]/14 bg-[#ECEFD9] p-6"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-[1.5px] border-[#111111] bg-white">
-                      <Icon className="h-5 w-5 text-[#111111]" strokeWidth={2.4} />
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2B3325]/45 bg-[#E5E8CE]/60">
+                      <Icon
+                        className="h-4 w-4 text-[#2B3325]"
+                        strokeWidth={1.5}
+                      />
                     </div>
-                    <span className="rounded-full border border-[#111111] bg-white/80 px-2.5 py-0.5 text-[10px] font-bold text-[#111111]">
+                    <span className="rounded-full border border-[#2B3325]/16 bg-[#E5E8CE]/70 px-3 py-0.5 text-[11px] font-normal text-[#5F6D56]">
                       {feature.category}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-[#111111]">
+                  <h3 className="mt-5 font-display text-lg font-medium tracking-[-0.015em] text-[#2B3325]">
                     {feature.title}
                   </h3>
-                  <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#222222]/85">
+                  <p className="mt-2 text-sm leading-relaxed text-[#5F6D56]">
                     {feature.summary}
                   </p>
                 </div>
@@ -158,25 +163,29 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
 
       {/* Mid-Page Download CTA Banner */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-        className="mt-12 flex flex-col items-center justify-between gap-5 rounded-[26px] border-[1.5px] border-[#111111] bg-[#E5D9FF] p-6 text-center sm:flex-row sm:p-8 sm:text-left"
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-14 flex flex-col items-center justify-between gap-6 rounded-3xl border border-[#2B3325]/16 bg-[#ECEFD9] p-7 text-center sm:flex-row sm:p-9 sm:text-left"
       >
         <div className="flex items-center gap-4">
           <img
             src="/galaxy-logo.png"
-            alt="Galaxy logo"
-            className="hidden h-14 w-14 shrink-0 rounded-2xl border-[1.5px] border-[#111111] object-contain sm:block"
+            alt="Galaxy Android Gallery logo"
+            width={52}
+            height={52}
+            loading="lazy"
+            className="hidden h-13 w-13 shrink-0 rounded-2xl border border-[#2B3325]/20 object-contain sm:block"
           />
           <div>
-            <p className="font-display text-xl font-bold text-[#111111] sm:text-2xl">
-              Ready for a cleaner Android gallery?
+            <p className="font-display text-xl font-normal tracking-[-0.02em] text-[#2B3325] sm:text-2xl">
+              Ready for a calmer Android gallery?
             </p>
-            <p className="mt-1 text-sm font-medium text-[#222222]/85">
-              Grab {latest.version} ({latest.fileSizeMB}) directly from GitHub
-              Releases.
+            <p className="mt-1 text-sm text-[#5F6D56]">
+              {latest.hasApk
+                ? `Download ${latest.version} (${latest.fileSizeMB}) directly from GitHub Releases.`
+                : 'Follow ikykalok/Galaxy-App on GitHub for the first official APK release.'}
             </p>
           </div>
         </div>
@@ -184,20 +193,25 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href={latest.downloadUrl}
+            target={latest.hasApk ? undefined : '_blank'}
+            rel={latest.hasApk ? undefined : 'noreferrer'}
             onClick={() => notifyDownload(latest)}
-            className="nb-press inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-6 py-3 font-display text-sm font-bold text-[#111111]"
+            className="sage-press group inline-flex items-center gap-3 rounded-full bg-[#3F5036] px-6 py-3 text-sm font-medium text-[#F1F3E2] hover:bg-[#314029]"
           >
-            <Download className="h-4 w-4" strokeWidth={2.5} />
-            Download APK
+            <span>{latest.hasApk ? 'Download APK' : 'APK Coming Soon'}</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              strokeWidth={1.6}
+            />
           </a>
           <a
             href={GITHUB_RELEASES_URL}
             target="_blank"
             rel="noreferrer"
-            className="nb-press inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-white px-5 py-3 font-display text-sm font-bold text-[#111111]"
+            className="sage-press inline-flex items-center gap-1.5 rounded-full border border-[#2B3325] px-5 py-3 text-sm font-normal text-[#2B3325] hover:bg-[#3F5036] hover:border-[#3F5036] hover:text-[#F1F3E2]"
           >
-            Releases
-            <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.5} />
+            <span>Releases</span>
+            <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
           </a>
         </div>
       </motion.div>

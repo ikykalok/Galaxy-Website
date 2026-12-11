@@ -44,7 +44,7 @@ function SectionSkeleton({ height = 'h-64' }: { height?: string }) {
   return (
     <div className="mx-auto mt-10 w-full max-w-5xl px-4">
       <div
-        className={`${height} w-full animate-pulse rounded-[28px] border-[1.5px] border-[#111111]/15 bg-white/60`}
+        className={`${height} w-full animate-pulse rounded-3xl border border-[#2B3325]/10 bg-[#ECEFD9]/60`}
       />
     </div>
   )
@@ -156,7 +156,7 @@ function GalaxyAppShell() {
   )
 
   return (
-    <div className="nb-dot-bg min-h-screen flex flex-col justify-between">
+    <div className="sage-canvas min-h-screen flex flex-col justify-between">
       <div>
         <Navbar
           currentPath={currentPath}
@@ -226,25 +226,28 @@ function GalaxyAppShell() {
             {currentPath === '/404' && (
               <main
                 key="not-found"
-                className="mx-auto w-full max-w-3xl px-4 pt-14 pb-16 text-center"
+                className="mx-auto w-full max-w-3xl px-4 pt-16 pb-20 text-center"
               >
-                <div className="rounded-[28px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-8 sm:p-10">
-                  <h1 className="font-display text-3xl font-bold text-[#111111] sm:text-4xl">
+                <div className="rounded-3xl border border-[#2B3325]/15 bg-[#ECEFD9] p-10 sm:p-12">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#5F6D56]">
+                    404 • Not Found
+                  </p>
+                  <h1 className="mt-3 font-display text-3xl font-light tracking-[-0.03em] text-[#2B3325] sm:text-4xl">
                     Page Not Found
                   </h1>
-                  <p className="mt-2 text-sm font-medium text-[#444444] sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-[#5F6D56] sm:text-base">
                     That page does not exist or may have moved.
                   </p>
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                     <a
                       href="/"
                       onClick={(e) => {
                         e.preventDefault()
                         navigate('/')
                       }}
-                      className="nb-press rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-6 py-3 font-display text-sm font-bold text-[#111111]"
+                      className="sage-press inline-flex items-center gap-2 rounded-full bg-[#3F5036] px-6 py-3 text-sm font-medium text-[#F1F3E2] hover:bg-[#314029]"
                     >
-                      Go to Home
+                      Go to Home →
                     </a>
                     <a
                       href="/blog"
@@ -252,7 +255,7 @@ function GalaxyAppShell() {
                         e.preventDefault()
                         navigate('/blog')
                       }}
-                      className="nb-press rounded-full border-[1.5px] border-[#111111] bg-white px-6 py-3 font-display text-sm font-bold text-[#111111]"
+                      className="sage-press inline-flex items-center gap-2 rounded-full border border-[#2B3325] px-6 py-3 text-sm font-medium text-[#2B3325] hover:bg-[#3F5036] hover:text-[#F1F3E2]"
                     >
                       Browse Blog
                     </a>

@@ -17,8 +17,8 @@ export const GALAXY_FAQS: FaqItem[] = [
     id: 'auto-updates',
     question: 'How does the automatic APK download on this website work?',
     answer:
-      'Every time you visit, this site checks the official GitHub Releases API for ikykalok/Galaxy-Website-And-APK and binds all download buttons to the newest verified .apk release automatically.',
-    accent: 'bg-[#E5D9FF]',
+      'Every time you visit, this site checks the official GitHub Releases API for ikykalok/Galaxy-App and binds all download buttons to the newest verified .apk release automatically.',
+    accent: 'bg-[#ECEFD9]',
   },
   {
     id: 'apk-safety',
@@ -52,7 +52,7 @@ export const GALAXY_FAQS: FaqItem[] = [
     id: 'report-bugs',
     question: 'How can I report a bug or suggest a new feature?',
     answer:
-      'Open an issue on our GitHub repository (ikykalok/Galaxy-Website-And-APK) or reach out on Instagram. Community feedback directly shapes upcoming releases.',
-    accent: 'bg-[#E5D9FF]',
+      'Open an issue on our GitHub repository (ikykalok/Galaxy-App) or reach out on Instagram. Community feedback directly shapes upcoming releases.',
+    accent: 'bg-[#ECEFD9]',
   },
 ]

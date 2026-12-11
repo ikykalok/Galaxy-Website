@@ -7,8 +7,9 @@
 - **License**: Open-source (Apache-2.0)
 - **Price**: Free ($0), zero ads, zero analytics trackers
 - **Privacy**: 100% local storage; optional CLIP AI search runs on-device via ONNX Runtime with no cloud uploads
-- **Official APK Source**: https://github.com/ikykalok/Galaxy-Website-And-APK/releases
-- **Source Code**: https://github.com/ikykalok/Galaxy-Website-And-APK
+- **Official APK Source**: https://github.com/ikykalok/Galaxy-App/releases
+- **App Source Code**: https://github.com/ikykalok/Galaxy-App
+- **Website Source Code**: https://github.com/ikykalok/Galaxy-Website
 - **Developer**: Alok (https://github.com/ikykalok)
 
 ## Core Pages

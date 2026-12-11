@@ -16,7 +16,8 @@ export function getBaseEntities() {
       url: `${SITE_URL}/`,
       logo: DEFAULT_OG_IMAGE,
       sameAs: [
-        'https://github.com/ikykalok/Galaxy-Website-And-APK',
+        'https://github.com/ikykalok/Galaxy-App',
+        'https://github.com/ikykalok/Galaxy-Website',
         'https://www.instagram.com/ikyk.alok',
         'https://buymeacoffee.com/ikyk',
       ],
@@ -27,7 +28,8 @@ export function getBaseEntities() {
       name: 'Alok',
       url: 'https://github.com/ikykalok',
       sameAs: [
-        'https://github.com/ikykalok/Galaxy-Website-And-APK',
+        'https://github.com/ikykalok/Galaxy-App',
+        'https://github.com/ikykalok/Galaxy-Website',
         'https://www.instagram.com/ikyk.alok',
         'https://buymeacoffee.com/ikyk',
       ],
@@ -51,11 +53,15 @@ export function getHomeSchemaGraph(latest: ReleaseInfo): Record<string, unknown>
       name: 'Galaxy',
       operatingSystem: 'Android 11+',
       applicationCategory: 'PhotographyApplication',
-      softwareVersion: latest.version,
-      fileSize: latest.fileSizeMB,
+      ...(latest.hasApk
+        ? {
+            softwareVersion: latest.version,
+            fileSize: latest.fileSizeMB,
+            downloadUrl: latest.downloadUrl,
+          }
+        : {}),
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
-      downloadUrl: latest.downloadUrl,
-      installUrl: 'https://github.com/ikykalok/Galaxy-Website-And-APK/releases',
+      installUrl: 'https://github.com/ikykalok/Galaxy-App/releases',
       image: DEFAULT_OG_IMAGE,
       description:
         'Free, ad-free, open-source Android gallery app with on-device CLIP AI search, built-in photo editor, 360-degree panorama viewer, and encrypted media vault.',
