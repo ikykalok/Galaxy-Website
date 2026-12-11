@@ -232,68 +232,45 @@ export function VirtualGalaxyPhone({
   const mutedText = darkMode ? 'text-[#A1A1AA]' : 'text-[#555555]'
 
   return (
-    <section
-      id="live-demo"
-      className="relative mx-auto mt-16 w-full max-w-5xl scroll-mt-24 px-5 sm:mt-24 sm:px-8"
-    >
-      {/* Editorial Section Header */}
-      <div className="mx-auto mb-12 max-w-2xl text-center">
-        <div className="mx-auto flex max-w-xs items-center justify-center gap-3">
-          <span className="h-px flex-1 bg-[#2B3325]/20" />
-          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#5F6D56]">
-            Interactive Preview
-          </span>
-          <span className="h-px flex-1 bg-[#2B3325]/20" />
-        </div>
-        <h2 className="mt-4 font-display text-3xl font-light tracking-[-0.03em] text-[#2B3325] sm:text-5xl">
-          Try Galaxy in Your Browser
-        </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#5F6D56] sm:text-base">
-          Tap any photo to zoom, rotate, apply filters, switch to dark mode, or
-          unlock the encrypted vault (PIN: 1234).
-        </p>
-      </div>
-
-      <div className="relative">
-      {/* Subtle Editorial Hint Pills around the phone */}
+    <div id="live-demo" className="relative mx-auto mt-10 w-full max-w-5xl scroll-mt-28 px-4">
+      {/* Floating callout pills around the phone */}
       <motion.div
-        animate={{ y: [0, -5, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -left-2 top-24 z-20 hidden rounded-full border border-[#2B3325]/25 bg-[#ECEFD9]/95 px-4 py-2 text-xs font-normal text-[#2B3325] shadow-sm backdrop-blur-sm lg:flex lg:items-center lg:gap-2"
+        animate={{ y: [0, -6, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -left-2 top-24 z-20 hidden rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-4 py-2 text-xs font-bold text-[#111111] lg:flex lg:items-center lg:gap-1.5"
       >
-        <Sparkles className="h-3.5 w-3.5 text-[#3F5036]" strokeWidth={1.6} />
-        Tap any photo to zoom &amp; edit
+        <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
+        Tap any photo to zoom & edit
       </motion.div>
 
       <motion.div
-        animate={{ y: [0, 5, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-        className="pointer-events-none absolute -right-2 top-52 z-20 hidden rounded-full border border-[#2B3325]/25 bg-[#ECEFD9]/95 px-4 py-2 text-xs font-normal text-[#2B3325] shadow-sm backdrop-blur-sm lg:flex lg:items-center lg:gap-2"
+        animate={{ y: [0, 6, 0] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+        className="pointer-events-none absolute -right-2 top-52 z-20 hidden rounded-full border-[1.5px] border-[#111111] bg-[#E5D9FF] px-4 py-2 text-xs font-bold text-[#111111] lg:flex lg:items-center lg:gap-1.5"
       >
-        <Moon className="h-3.5 w-3.5 text-[#3F5036]" strokeWidth={1.6} />
+        <Moon className="h-3.5 w-3.5" strokeWidth={2.5} />
         Try Dark Mode inside
       </motion.div>
 
       <motion.div
         animate={{ y: [0, -5, 0] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        className="pointer-events-none absolute -left-4 bottom-32 z-20 hidden rounded-full border border-[#2B3325]/25 bg-[#ECEFD9]/95 px-4 py-2 text-xs font-normal text-[#2B3325] shadow-sm backdrop-blur-sm lg:flex lg:items-center lg:gap-2"
+        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        className="pointer-events-none absolute -left-4 bottom-32 z-20 hidden rounded-full border-[1.5px] border-[#111111] bg-[#D7F9E9] px-4 py-2 text-xs font-bold text-[#111111] lg:flex lg:items-center lg:gap-1.5"
       >
-        <Lock className="h-3.5 w-3.5 text-[#3F5036]" strokeWidth={1.6} />
+        <Lock className="h-3.5 w-3.5" strokeWidth={2.5} />
         Vault PIN: 1234
       </motion.div>
 
       {/* Smartphone Frame */}
       <motion.div
-        initial={{ opacity: 0, y: 24, scale: 0.98 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mx-auto w-full max-w-[370px] rounded-[44px] border border-[#2B3325]/40 bg-[#2B3325] p-2.5 shadow-[0_28px_60px_rgba(43,51,37,0.2)] sm:max-w-[390px]"
+        initial={{ opacity: 0, y: 28, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 220, damping: 24, delay: 0.15 }}
+        className="relative mx-auto w-full max-w-[370px] rounded-[44px] border-[1.5px] border-[#111111] bg-[#18181B] p-2.5 sm:max-w-[390px]"
       >
         {/* Inner Phone Screen */}
         <div
-          className={`relative flex h-[690px] w-full flex-col overflow-hidden rounded-[34px] border border-[#2B3325]/20 transition-colors duration-300 ${bgMain}`}
+          className={`relative flex h-[690px] w-full flex-col overflow-hidden rounded-[34px] border-[1.5px] border-[#111111] transition-colors duration-300 ${bgMain}`}
         >
           {/* Android Status Bar */}
           <div className="flex shrink-0 items-center justify-between px-5 pt-3 pb-2 text-[11px] font-bold">
@@ -1355,30 +1332,20 @@ export function VirtualGalaxyPhone({
         </div>
       </motion.div>
 
-      </div>
-
       {/* Download CTA right below the Virtual Phone */}
-      <div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
+      <div className="mt-8 flex flex-col items-center justify-center gap-3 text-center">
         <a
           href={latest.downloadUrl}
-          target={latest.hasApk ? undefined : '_blank'}
-          rel={latest.hasApk ? undefined : 'noreferrer'}
           onClick={() => notifyDownload(latest)}
-          className="sage-press inline-flex items-center gap-2.5 rounded-full bg-[#3F5036] px-7 py-3.5 text-sm font-medium text-[#F1F3E2] hover:bg-[#314029] sm:text-base"
+          className="nb-press inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-7 py-3.5 font-display text-sm font-bold text-[#111111] sm:text-base"
         >
-          <Download className="h-4 w-4" strokeWidth={1.6} />
-          <span>
-            {latest.hasApk
-              ? `Download Full Android App (${latest.version})`
-              : 'APK Coming Soon on GitHub'}
-          </span>
+          <Download className="h-4 w-4" strokeWidth={2.5} />
+          Download Full Android App ({latest.version})
         </a>
-        <p className="text-xs text-[#5F6D56]">
-          {latest.hasApk
-            ? `Android 11+ • Direct APK (${latest.fileSizeMB}) • Zero Ads`
-            : 'Android 11+ • Open-Source Apache-2.0 • Zero Ads'}
+        <p className="text-xs font-semibold text-[#444444]">
+          Android 11+ • Direct APK ({latest.fileSizeMB}) • Zero Ads
         </p>
       </div>
-    </section>
+    </div>
   )
 }

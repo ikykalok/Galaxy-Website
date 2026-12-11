@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowLeft, Database, EyeOff, Lock, ShieldCheck } from 'lucide-react'
 import type { RoutePath } from '../components/Navbar'
-import { GITHUB_APP_REPO_URL } from '../hooks/useLatestRelease'
+import { GITHUB_REPO_URL } from '../hooks/useLatestRelease'
 
 export function PrivacyPolicy({
   onNavigate,
@@ -12,57 +12,54 @@ export function PrivacyPolicy({
     {
       title: '1. 100% Local Media Storage',
       icon: Database,
+      pastel: 'bg-[#FFF3B0]',
       body: 'Galaxy is an offline-first Android Gallery application. Your photos, videos, albums, edits, and EXIF metadata remain strictly on your device. We never upload, mirror, or scan your personal media on external servers.',
     },
     {
       title: '2. Android Permissions Explained',
       icon: Lock,
+      pastel: 'bg-[#E5D9FF]',
       body: 'Galaxy requests Read Media Images/Videos to display your library, Access Media Location (optional) to show geotagged photo map previews, and Biometric/Keystore access solely to protect your Encrypted Vault locally.',
     },
     {
       title: '3. On-Device AI & Zero Tracking',
       icon: EyeOff,
+      pastel: 'bg-[#D7F9E9]',
       body: 'Optional AI search and categorization models (CLIP ONNX) run completely on your phone without internet access. Galaxy contains zero ads, zero telemetry SDKs, and zero behavioral analytics.',
     },
     {
       title: '4. GitHub Releases & External Links',
       icon: ShieldCheck,
-      body: 'This official website queries the public GitHub Releases API for ikykalok/Galaxy-App to detect the latest verified Galaxy APK. External links such as GitHub, Instagram, and Buy Me a Coffee are governed by their respective privacy policies.',
+      pastel: 'bg-[#FFD6E4]',
+      body: 'This official website queries the public GitHub Releases API to detect the latest verified Galaxy APK. External links such as GitHub, Instagram, and Buy Me a Coffee are governed by their respective privacy policies.',
     },
   ]
 
   return (
     <motion.main
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
+      exit={{ opacity: 0, y: -14 }}
       transition={{ duration: 0.24 }}
-      className="mx-auto w-full max-w-4xl px-5 pt-10 pb-16 sm:px-8"
+      className="mx-auto w-full max-w-4xl px-4 pt-10 pb-8"
     >
-      <a
-        href="/"
-        onClick={(e) => {
-          e.preventDefault()
-          onNavigate('/')
-        }}
-        className="sage-press inline-flex items-center gap-2 rounded-full border border-[#2B3325]/30 bg-[#ECEFD9] px-5 py-2.5 text-xs font-normal text-[#2B3325] hover:border-[#2B3325] sm:text-sm"
+      <button
+        type="button"
+        onClick={() => onNavigate('/')}
+        className="nb-press inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
       >
-        <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
-        <span>Back to Home</span>
-      </a>
+        <ArrowLeft className="h-4 w-4" strokeWidth={2.5} />
+        Back to Home
+      </button>
 
-      <div className="mt-7 rounded-3xl border border-[#2B3325]/16 bg-[#ECEFD9] p-7 sm:p-10">
-        <div className="flex items-center gap-3">
-          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#5F6D56]">
-            Effective: December 2026
-          </span>
-          <span className="h-px flex-1 bg-[#2B3325]/16" />
-        </div>
-
-        <h1 className="mt-4 font-display text-3xl font-light tracking-[-0.03em] text-[#2B3325] sm:text-5xl">
+      <div className="mt-6 rounded-[28px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-6 sm:p-8">
+        <span className="inline-block rounded-full border-[1.5px] border-[#111111] bg-[#D7F9E9] px-3.5 py-1 text-xs font-bold text-[#111111]">
+          EFFECTIVE: DECEMBER 2026
+        </span>
+        <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
           Privacy Policy
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#5F6D56] sm:text-base">
+        <p className="mt-2 text-sm font-medium text-[#444444] sm:text-base">
           Your memories belong to you. Here is our straightforward commitment to
           your privacy in Galaxy.
         </p>
@@ -73,15 +70,15 @@ export function PrivacyPolicy({
             return (
               <div
                 key={sec.title}
-                className="rounded-2xl border border-[#2B3325]/14 bg-[#E5E8CE]/70 p-6"
+                className={`rounded-[22px] border-[1.5px] border-[#111111] p-5 ${sec.pastel}`}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2B3325]/40 bg-[#ECEFD9]">
-                  <Icon className="h-4 w-4 text-[#2B3325]" strokeWidth={1.5} />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border-[1.5px] border-[#111111] bg-white">
+                  <Icon className="h-5 w-5 text-[#111111]" strokeWidth={2.4} />
                 </div>
-                <h2 className="mt-4 font-display text-lg font-medium text-[#2B3325]">
+                <h2 className="mt-4 font-display text-lg font-bold text-[#111111]">
                   {sec.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#5F6D56]">
+                <p className="mt-2 text-sm font-medium leading-relaxed text-[#222222]/90">
                   {sec.body}
                 </p>
               </div>
@@ -89,18 +86,18 @@ export function PrivacyPolicy({
           })}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-[#2B3325]/14 bg-[#E5E8CE]/60 p-6">
-          <p className="font-display text-sm font-medium text-[#2B3325]">
+        <div className="mt-6 rounded-2xl border-[1.5px] border-[#111111] bg-white p-5">
+          <p className="font-display text-sm font-bold text-[#111111]">
             Questions or Privacy Concerns?
           </p>
-          <p className="mt-1 text-sm text-[#5F6D56]">
-            You can inspect the full open-source codebase or open an issue
-            anytime on{' '}
+          <p className="mt-1 text-sm font-medium text-[#444444]">
+            You can inspect the full open-source codebase or open an issue anytime
+            on{' '}
             <a
-              href={GITHUB_APP_REPO_URL}
+              href={GITHUB_REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="font-medium text-[#2B3325] underline decoration-[#2B3325]/35 underline-offset-4"
+              className="font-bold text-[#111111] underline decoration-2 underline-offset-2"
             >
               GitHub
             </a>

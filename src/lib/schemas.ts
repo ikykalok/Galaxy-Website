@@ -53,14 +53,10 @@ export function getHomeSchemaGraph(latest: ReleaseInfo): Record<string, unknown>
       name: 'Galaxy',
       operatingSystem: 'Android 11+',
       applicationCategory: 'PhotographyApplication',
-      ...(latest.hasApk
-        ? {
-            softwareVersion: latest.version,
-            fileSize: latest.fileSizeMB,
-            downloadUrl: latest.downloadUrl,
-          }
-        : {}),
+      softwareVersion: latest.version,
+      fileSize: latest.fileSizeMB,
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
+      downloadUrl: latest.downloadUrl,
       installUrl: 'https://github.com/ikykalok/Galaxy-App/releases',
       image: DEFAULT_OG_IMAGE,
       description:

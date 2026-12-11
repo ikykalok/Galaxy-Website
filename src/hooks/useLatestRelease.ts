@@ -1,29 +1,28 @@
 import { useEffect, useState } from 'react'
 
-export const GITHUB_APP_REPO_URL = 'https://github.com/ikykalok/Galaxy-App'
-export const GITHUB_WEBSITE_REPO_URL = 'https://github.com/ikykalok/Galaxy-Website'
-export const GITHUB_REPO_URL = GITHUB_APP_REPO_URL
-export const GITHUB_RELEASES_URL = 'https://github.com/ikykalok/Galaxy-App/releases'
+export const GITHUB_REPO_URL = 'https://github.com/ikykalok/Galaxy-App'
+export const GITHUB_RELEASES_URL =
+  'https://github.com/ikykalok/Galaxy-App/releases'
+export const FALLBACK_APK_URL =
+  'https://github.com/ikykalok/Galaxy-App/releases'
 
 const LATEST_API =
   'https://api.github.com/repos/ikykalok/Galaxy-App/releases/latest'
 const RELEASES_API =
-  'https://api.github.com/repos/ikykalok/Galaxy-App/releases?per_page=10'
-const CACHE_KEY = 'galaxy_app_releases_v2'
+  'https://api.github.com/repos/ikykalok/Galaxy-App/releases'
+const CACHE_KEY = 'galaxy_github_releases_v2'
 const CACHE_TTL_MS = 5 * 60 * 1000
 
 export interface ReleaseInfo {
-  status: 'live' | 'upcoming'
-  hasApk: boolean
   version: string
   name: string
   downloadUrl: string
-  releasesPageUrl: string
   apkName: string
   fileSizeMB: string
   publishedAt: string
   releaseNotes: string
   htmlUrl: string
+  isFallback: boolean
 }
 
 interface GitHubAsset {
@@ -43,23 +42,21 @@ interface GitHubRelease {
   assets?: GitHubAsset[]
 }
 
-const UPCOMING_RELEASE: ReleaseInfo = {
-  status: 'upcoming',
-  hasApk: false,
-  version: 'Upcoming',
-  name: 'First Release Coming Soon',
-  downloadUrl: GITHUB_RELEASES_URL,
-  releasesPageUrl: GITHUB_RELEASES_URL,
-  apkName: 'Galaxy.apk',
-  fileSizeMB: 'TBA',
+const DEFAULT_RELEASE: ReleaseInfo = {
+  version: 'Latest',
+  name: 'Galaxy Android APK',
+  downloadUrl: FALLBACK_APK_URL,
+  apkName: 'Galaxy-Android.apk',
+  fileSizeMB: 'GitHub Releases',
   publishedAt: 'Coming Soon',
   releaseNotes:
-    'The first official Galaxy Android APK release will appear here automatically as soon as it is published to ikykalok/Galaxy-App.',
+    'Official Galaxy Android APK releases are hosted on GitHub Releases (ikykalok/Galaxy-App).',
   htmlUrl: GITHUB_RELEASES_URL,
+  isFallback: true,
 }
 
 function formatBytesToMB(bytes?: number): string {
-  if (!bytes || bytes <= 0) return 'TBA'
+  if (!bytes || bytes <= 0) return '689 MB'
   const mb = bytes / (1024 * 1024)
   return `${mb >= 100 ? Math.round(mb) : mb.toFixed(1)} MB`
 }
@@ -83,14 +80,10 @@ function parseRelease(raw: GitHubRelease): ReleaseInfo | null {
   )
   if (!apkAsset) return null
 
-  const version = raw.tag_name?.trim() || 'v1.0.0'
   return {
-    status: 'live',
-    hasApk: true,
-    version,
-    name: raw.name?.trim() || `Galaxy ${version}`,
-    downloadUrl: apkAsset.browser_download_url,
-    releasesPageUrl: GITHUB_RELEASES_URL,
+    version: raw.tag_name || 'v.1.0.1',
+    name: raw.name || `Galaxy ${raw.tag_name}`,
+    downloadUrl: apkAsset.browser_download_url || FALLBACK_APK_URL,
     apkName: apkAsset.name,
     fileSizeMB: formatBytesToMB(apkAsset.size),
     publishedAt: formatDate(raw.published_at),
@@ -98,12 +91,13 @@ function parseRelease(raw: GitHubRelease): ReleaseInfo | null {
       raw.body?.trim() ||
       'Official Galaxy Android APK release from GitHub Releases.',
     htmlUrl: raw.html_url || GITHUB_RELEASES_URL,
+    isFallback: false,
   }
 }
 
 export function useLatestRelease() {
-  const [latest, setLatest] = useState<ReleaseInfo>(UPCOMING_RELEASE)
-  const [releases, setReleases] = useState<ReleaseInfo[]>([])
+  const [latest, setLatest] = useState<ReleaseInfo>(DEFAULT_RELEASE)
+  const [releases, setReleases] = useState<ReleaseInfo[]>([DEFAULT_RELEASE])
   const [loading, setLoading] = useState<boolean>(true)
 
   useEffect(() => {
@@ -118,10 +112,7 @@ export function useLatestRelease() {
             latest: ReleaseInfo
             releases: ReleaseInfo[]
           }
-          if (
-            Date.now() - cached.ts < CACHE_TTL_MS &&
-            cached.latest?.hasApk
-          ) {
+          if (Date.now() - cached.ts < CACHE_TTL_MS && cached.latest) {
             if (active) {
               setLatest(cached.latest)
               setReleases(
@@ -140,17 +131,6 @@ export function useLatestRelease() {
         let resolvedLatest: ReleaseInfo | null = null
         const resolvedList: ReleaseInfo[] = []
 
-        const latestRes = await fetch(LATEST_API, {
-          headers: { Accept: 'application/vnd.github+json' },
-        })
-
-        if (latestRes.ok) {
-          const latestJson = (await latestRes.json()) as GitHubRelease
-          if (!latestJson.draft) {
-            resolvedLatest = parseRelease(latestJson)
-          }
-        }
-
         const listRes = await fetch(RELEASES_API, {
           headers: { Accept: 'application/vnd.github+json' },
         })
@@ -162,6 +142,15 @@ export function useLatestRelease() {
             const parsed = parseRelease(rel)
             if (parsed) resolvedList.push(parsed)
           }
+        }
+
+        const latestRes = await fetch(LATEST_API, {
+          headers: { Accept: 'application/vnd.github+json' },
+        })
+
+        if (latestRes.ok) {
+          const latestJson = (await latestRes.json()) as GitHubRelease
+          resolvedLatest = parseRelease(latestJson)
         }
 
         if (!resolvedLatest && resolvedList.length > 0) {
@@ -186,15 +175,9 @@ export function useLatestRelease() {
           } catch {
             // Ignore storage quota errors
           }
-        } else if (active) {
-          setLatest(UPCOMING_RELEASE)
-          setReleases([])
         }
       } catch {
-        if (active) {
-          setLatest(UPCOMING_RELEASE)
-          setReleases([])
-        }
+        // Silent fallback to DEFAULT_RELEASE
       } finally {
         if (active) setLoading(false)
       }

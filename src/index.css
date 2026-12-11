@@ -2,32 +2,22 @@
 
 @layer base {
   :root {
-    --font-condensed: 'Anton', Impact, system-ui, sans-serif;
-    --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
-    --font-sans: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-
-    --sage-canvas: #E5E8CE;
-    --sage-muted: #789575;
-    --sage-olive: #3F5036;
-    --sage-olive-hover: #314029;
-    --sage-charcoal: #2B3325;
-    --sage-text-muted: #5F6D56;
-    --sage-card: #ECEFD9;
-    --sage-panel: #DCE0C3;
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
   html {
     font-family: var(--font-sans);
-    background-color: #E5E8CE;
-    color: #2B3325;
+    background-color: #faf8f3;
+    color: #111111;
     scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     overflow-x: hidden;
-    background-color: #E5E8CE;
-    color: #2B3325;
+    background-color: #faf8f3;
+    color: #111111;
   }
 
   h1,
@@ -39,43 +29,35 @@
   }
 }
 
-.font-condensed {
-  font-family: var(--font-condensed);
+/* Subtle dot-grid canvas */
+.nb-dot-bg {
+  background-color: #faf8f3;
+  background-image: radial-gradient(#11111118 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
 }
 
-/* Editorial Sage canvas */
-.sage-canvas {
-  background-color: #E5E8CE;
+/* Clean flat tactile button & card interactions (no offset shadows) */
+.nb-press {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    opacity 140ms ease;
 }
 
-/* Smooth organic pill & card transitions */
-.sage-press {
+.nb-press:hover {
+  transform: translateY(-1.5px);
+}
+
+.nb-press:active {
+  transform: scale(0.98);
+}
+
+.nb-card-lift {
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    box-shadow 180ms ease;
+    background-color 180ms ease;
 }
 
-.sage-press:hover {
-  transform: translateY(-1px);
-}
-
-.sage-press:active {
-  transform: scale(0.985);
-}
-
-.sage-card-lift {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 220ms ease,
-    border-color 220ms ease,
-    box-shadow 220ms ease;
-}
-
-.sage-card-lift:hover {
+.nb-card-lift:hover {
   transform: translateY(-2px);
-  border-color: rgba(43, 51, 37, 0.36);
-  box-shadow: 0 12px 30px rgba(43, 51, 37, 0.06);
 }
 
 /* Custom thin scrollbar for virtual phone */
@@ -86,49 +68,46 @@
   background: transparent;
 }
 .phone-scroll::-webkit-scrollbar-thumb {
-  background: rgba(43, 51, 37, 0.22);
+  background: rgba(17, 17, 17, 0.2);
   border-radius: 9999px;
 }
 
-/* Editorial Blog prose styling */
+/* Blog article prose styling */
 .blog-prose {
-  color: #2B3325;
-  font-size: 1.02rem;
-  line-height: 1.78;
+  color: #1f1f1f;
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
 .blog-prose h2 {
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  color: #2B3325;
-  margin-top: 2.4rem;
-  margin-bottom: 0.8rem;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111111;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
   scroll-margin-top: 6.5rem;
 }
 
 .blog-prose h3 {
   font-family: var(--font-display);
-  font-size: 1.22rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  color: #2B3325;
-  margin-top: 1.6rem;
-  margin-bottom: 0.55rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111111;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
   scroll-margin-top: 6.5rem;
 }
 
 .blog-prose p {
-  margin-bottom: 1.2rem;
-  color: #3D4735;
+  margin-bottom: 1.15rem;
 }
 
 .blog-prose ul,
 .blog-prose ol {
-  margin-bottom: 1.3rem;
+  margin-bottom: 1.25rem;
   padding-left: 1.4rem;
-  color: #3D4735;
 }
 
 .blog-prose ul {
@@ -144,29 +123,24 @@
 }
 
 .blog-prose a {
-  color: #3F5036;
-  font-weight: 500;
+  color: #111111;
+  font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: rgba(63, 80, 54, 0.45);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: color 150ms ease, text-decoration-color 150ms ease;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 
 .blog-prose a:hover {
-  color: #2B3325;
-  text-decoration-color: #2B3325;
+  background-color: #ffe566;
 }
 
 .blog-prose blockquote {
-  margin: 1.6rem 0;
-  border: 1px solid rgba(43, 51, 37, 0.16);
-  border-left: 3px solid #789575;
-  border-radius: 16px;
-  background-color: #DCE0C3;
+  margin: 1.5rem 0;
+  border: 1.5px solid #111111;
+  border-radius: 18px;
+  background-color: #fff3b0;
   padding: 1rem 1.25rem;
-  color: #2B3325;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .blog-prose blockquote p:last-child {
@@ -175,22 +149,21 @@
 
 .blog-prose code {
   border-radius: 6px;
-  border: 1px solid rgba(43, 51, 37, 0.14);
-  background-color: #DCE0C3;
-  padding: 0.12rem 0.42rem;
+  border: 1px solid #11111130;
+  background-color: #eceae2;
+  padding: 0.12rem 0.4rem;
   font-size: 0.875em;
-  font-weight: 500;
-  color: #2B3325;
+  font-weight: 600;
 }
 
 .blog-prose pre {
   margin: 1.5rem 0;
   overflow-x: auto;
-  border-radius: 16px;
-  border: 1px solid rgba(43, 51, 37, 0.2);
-  background-color: #2B3325;
-  padding: 1.1rem 1.25rem;
-  color: #F1F3E2;
+  border-radius: 18px;
+  border: 1.5px solid #111111;
+  background-color: #18181b;
+  padding: 1rem 1.25rem;
+  color: #faf8f3;
 }
 
 .blog-prose pre code {
@@ -204,9 +177,9 @@
 .blog-prose .table-wrap {
   margin: 1.5rem 0;
   overflow-x: auto;
-  border-radius: 16px;
-  border: 1px solid rgba(43, 51, 37, 0.16);
-  background-color: #ECEFD9;
+  border-radius: 18px;
+  border: 1.5px solid #111111;
+  background-color: #ffffff;
 }
 
 .blog-prose table {
@@ -217,18 +190,16 @@
 }
 
 .blog-prose th {
-  background-color: #DCE0C3;
+  background-color: #e5d9ff;
   font-family: var(--font-display);
-  font-weight: 600;
-  color: #2B3325;
+  font-weight: 700;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid rgba(43, 51, 37, 0.16);
+  border-bottom: 1.5px solid #111111;
 }
 
 .blog-prose td {
   padding: 0.7rem 1rem;
-  color: #3D4735;
-  border-bottom: 1px solid rgba(43, 51, 37, 0.1);
+  border-bottom: 1px solid #11111120;
 }
 
 .blog-prose tr:last-child td {
