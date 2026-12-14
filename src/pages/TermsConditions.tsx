@@ -12,25 +12,25 @@ export function TermsConditions({
     {
       title: '1. Open-Source License & Free Use',
       icon: CheckCircle2,
-      pastel: 'bg-[#FFF3B0]',
+      pastel: 'bg-[#FEF9C3]',
       body: 'Galaxy is provided free of charge for personal and non-commercial Android use under its open-source Apache-2.0 license. You may download, install, and inspect the source code freely.',
     },
     {
       title: '2. Official APK Distribution',
       icon: FileText,
-      pastel: 'bg-[#D6EEFF]',
+      pastel: 'bg-[#E0F2FE]',
       body: 'Official APK builds are distributed exclusively through our GitHub Releases repository (ikykalok/Galaxy-App) and linked automatically on this website. Avoid third-party re-uploads.',
     },
     {
       title: '3. User Responsibility & Backups',
       icon: Wrench,
-      pastel: 'bg-[#E5D9FF]',
+      pastel: 'bg-[#EDE9FE]',
       body: 'You are solely responsible for the media you manage, edit, lock in the Encrypted Vault, or permanently delete from Trash. Always keep backups of irreplaceable photos and videos.',
     },
     {
       title: '4. Disclaimer of Warranties',
       icon: Scale,
-      pastel: 'bg-[#FFD6E4]',
+      pastel: 'bg-[#FCE7F3]',
       body: 'Galaxy is provided "as is" without warranties of any kind. While we test every release carefully, the developer is not liable for device-specific incompatibilities or accidental data loss.',
     },
   ]
@@ -46,14 +46,14 @@ export function TermsConditions({
       <button
         type="button"
         onClick={() => onNavigate('/')}
-        className="nb-press inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
+        className="soft-pill inline-flex items-center gap-2 rounded-full border border-[#111111]/12 bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
       >
         <ArrowLeft className="h-4 w-4" strokeWidth={2.5} />
         Back to Home
       </button>
 
-      <div className="nb-shadow-lg mt-6 rounded-[28px] border-2 border-[#111111] bg-[#FFFDF7] p-6 sm:p-8">
-        <span className="inline-block rounded-full border-2 border-[#111111] bg-[#FFF3B0] px-3.5 py-1 text-xs font-bold text-[#111111]">
+      <div className="mt-6 rounded-[28px] border border-[#111111]/12 bg-[#FFFDF7] p-6 sm:p-8">
+        <span className="inline-block rounded-full border border-[#111111]/12 bg-[#FEF9C3] px-3.5 py-1 text-xs font-bold text-[#111111]">
           LAST UPDATED: DECEMBER 2026
         </span>
         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
@@ -70,9 +70,9 @@ export function TermsConditions({
             return (
               <div
                 key={item.title}
-                className={`rounded-[22px] border-2 border-[#111111] p-5 ${item.pastel}`}
+                className={`rounded-[22px] border border-[#111111]/12 p-5 ${item.pastel}`}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#111111] bg-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#111111]/12 bg-white">
                   <Icon className="h-5 w-5 text-[#111111]" strokeWidth={2.4} />
                 </div>
                 <h2 className="mt-4 font-display text-lg font-bold text-[#111111]">
@@ -86,7 +86,7 @@ export function TermsConditions({
           })}
         </div>
 
-        <div className="mt-6 rounded-2xl border-2 border-[#111111] bg-white p-5">
+        <div className="mt-6 rounded-2xl border border-[#111111]/12 bg-white p-5">
           <p className="font-display text-sm font-bold text-[#111111]">
             Support & Issue Reporting
           </p>

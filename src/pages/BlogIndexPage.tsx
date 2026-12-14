@@ -34,11 +34,11 @@ export interface BlogPostSummary {
 const POSTS_PER_PAGE = 15
 const CARD_PASTELS = [
   'bg-white',
-  'bg-[#FFF3B0]',
-  'bg-[#E5D9FF]',
-  'bg-[#FFD6E4]',
-  'bg-[#D7F9E9]',
-  'bg-[#D6EEFF]',
+  'bg-[#FEF9C3]',
+  'bg-[#EDE9FE]',
+  'bg-[#FCE7F3]',
+  'bg-[#DCFCE7]',
+  'bg-[#E0F2FE]',
 ]
 
 export function BlogIndexPage({
@@ -134,7 +134,7 @@ export function BlogIndexPage({
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="nb-press inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
+          className="soft-pill inline-flex items-center gap-2 rounded-full border border-[#111111]/12 bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.5} />
           Back to Home
@@ -144,7 +144,7 @@ export function BlogIndexPage({
           href="/rss.xml"
           target="_blank"
           rel="noreferrer"
-          className="nb-press inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFF3B0] px-4 py-2 font-display text-xs font-bold text-[#111111]"
+          className="soft-pill inline-flex items-center gap-1.5 rounded-full border border-[#111111]/12 bg-[#FEF9C3] px-4 py-2 font-display text-xs font-bold text-[#111111]"
         >
           <Rss className="h-3.5 w-3.5" strokeWidth={2.4} />
           RSS Feed
@@ -152,8 +152,8 @@ export function BlogIndexPage({
       </div>
 
       {/* Header */}
-      <div className="mt-6 rounded-[28px] border-2 border-[#111111] bg-[#FFFDF7] p-6 sm:p-9">
-        <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#E5D9FF] px-3.5 py-1 text-xs font-bold text-[#111111]">
+      <div className="mt-6 rounded-[28px] border border-[#111111]/12 bg-[#FFFDF7] p-6 sm:p-9">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/12 bg-[#EDE9FE] px-3.5 py-1 text-xs font-bold text-[#111111]">
           <BookOpen className="h-3.5 w-3.5" strokeWidth={2.5} />
           GALAXY FIELD NOTES • {data ? `${data.total} GUIDES` : 'LOADING...'}
         </span>
@@ -168,7 +168,7 @@ export function BlogIndexPage({
 
         {/* Search & Sort Controls */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex flex-1 items-center gap-2.5 rounded-full border-2 border-[#111111] bg-white px-4 py-2.5">
+          <div className="flex flex-1 items-center gap-2.5 rounded-full border border-[#111111]/12 bg-white px-4 py-2.5">
             <Search className="h-4 w-4 shrink-0 text-[#555555]" />
             <input
               type="text"
@@ -200,7 +200,7 @@ export function BlogIndexPage({
               setSortBy(e.target.value as 'newest' | 'shortest' | 'az')
             }
             aria-label="Sort articles"
-            className="rounded-full border-2 border-[#111111] bg-[#FFE566] px-4 py-2.5 font-display text-xs font-bold text-[#111111] outline-none sm:text-sm"
+            className="rounded-full border border-[#111111]/12 bg-[#FEF9C3] px-4 py-2.5 font-display text-xs font-bold text-[#111111] outline-none sm:text-sm"
           >
             <option value="newest">Sort: Newest</option>
             <option value="shortest">Sort: Quickest Read</option>
@@ -221,10 +221,10 @@ export function BlogIndexPage({
                     setSelectedCategory(cat)
                     setPage(1)
                   }}
-                  className={`nb-press rounded-full border-2 border-[#111111] px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                  className={`soft-pill rounded-full border border-[#111111]/12 px-3.5 py-1.5 text-xs font-bold transition-colors ${
                     active
-                      ? 'bg-[#FFE566] text-[#111111]'
-                      : 'bg-white text-[#111111]/80 hover:bg-[#FFF3B0]'
+                      ? 'bg-[#FEF9C3] text-[#111111]'
+                      : 'bg-white text-[#111111]/80 hover:bg-[#FEF9C3]'
                   }`}
                 >
                   {cat}
@@ -254,10 +254,10 @@ export function BlogIndexPage({
                   e.preventDefault()
                   onNavigate(`/blog/${post.slug}`)
                 }}
-                className="nb-card-lift flex flex-col justify-between rounded-[22px] border-2 border-[#111111] bg-[#FFE566] p-5 text-left"
+                className="soft-card flex flex-col justify-between rounded-[22px] border border-[#111111]/12 bg-[#FEF9C3] p-5 text-left"
               >
                 <div>
-                  <span className="inline-block rounded-full border-2 border-[#111111] bg-white px-2.5 py-0.5 text-[11px] font-bold">
+                  <span className="inline-block rounded-full border border-[#111111]/12 bg-white px-2.5 py-0.5 text-[11px] font-bold">
                     {post.category}
                   </span>
                   <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#111111]">
@@ -293,12 +293,12 @@ export function BlogIndexPage({
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-52 animate-pulse rounded-[22px] border-2 border-[#111111]/20 bg-white/70"
+              className="h-52 animate-pulse rounded-[22px] border border-[#111111]/12/20 bg-white/70"
             />
           ))}
         </div>
       ) : pagedPosts.length === 0 ? (
-        <div className="mt-6 rounded-[24px] border-2 border-[#111111] bg-white p-10 text-center">
+        <div className="mt-6 rounded-[24px] border border-[#111111]/12 bg-white p-10 text-center">
           <p className="font-display text-lg font-bold text-[#111111]">
             No articles match &ldquo;{search}&rdquo;
           </p>
@@ -319,11 +319,11 @@ export function BlogIndexPage({
                   e.preventDefault()
                   onNavigate(`/blog/${post.slug}`)
                 }}
-                className={`nb-card-lift flex flex-col justify-between rounded-[22px] border-2 border-[#111111] p-5 text-left ${bg}`}
+                className={`soft-card flex flex-col justify-between rounded-[22px] border border-[#111111]/12 p-5 text-left ${bg}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border-2 border-[#111111] bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#111111]">
+                    <span className="rounded-full border border-[#111111]/12 bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#111111]">
                       {post.category}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#444444]">
@@ -363,7 +363,7 @@ export function BlogIndexPage({
               setPage((p) => Math.max(1, p - 1))
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            className="nb-press rounded-full border-2 border-[#111111] bg-white px-4 py-2 text-xs font-bold text-[#111111] disabled:opacity-40"
+            className="soft-pill rounded-full border border-[#111111]/12 bg-white px-4 py-2 text-xs font-bold text-[#111111] disabled:opacity-40"
           >
             Previous
           </button>
@@ -387,9 +387,9 @@ export function BlogIndexPage({
                       setPage(p)
                       window.scrollTo({ top: 0, behavior: 'smooth' })
                     }}
-                    className={`nb-press h-9 min-w-[36px] rounded-full border-2 border-[#111111] px-3 text-xs font-bold ${
+                    className={`soft-pill h-9 min-w-[36px] rounded-full border border-[#111111]/12 px-3 text-xs font-bold ${
                       p === safePage
-                        ? 'bg-[#FFE566] text-[#111111]'
+                        ? 'bg-[#FEF9C3] text-[#111111]'
                         : 'bg-white text-[#111111]'
                     }`}
                   >
@@ -406,7 +406,7 @@ export function BlogIndexPage({
               setPage((p) => Math.min(totalPages, p + 1))
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            className="nb-press rounded-full border-2 border-[#111111] bg-white px-4 py-2 text-xs font-bold text-[#111111] disabled:opacity-40"
+            className="soft-pill rounded-full border border-[#111111]/12 bg-white px-4 py-2 text-xs font-bold text-[#111111] disabled:opacity-40"
           >
             Next
           </button>

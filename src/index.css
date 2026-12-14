@@ -8,7 +8,7 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: #fffdf5;
+    background-color: #faf8f2;
     color: #111111;
     scroll-behavior: smooth;
   }
@@ -16,7 +16,7 @@
   body {
     margin: 0;
     overflow-x: hidden;
-    background-color: #fffdf5;
+    background-color: #faf8f2;
     color: #111111;
   }
 
@@ -31,9 +31,50 @@
 
 /* Subtle dot-grid canvas */
 .nb-dot-bg {
-  background-color: #fffdf5;
-  background-image: radial-gradient(#11111120 1.2px, transparent 1.2px);
+  background-color: #faf8f2;
+  background-image: radial-gradient(#11111114 1.1px, transparent 1.1px);
   background-size: 24px 24px;
+}
+
+/* Clean airy soft-pastel cards & pills (zero hard offset shadows, uniform 4-side borders) */
+.soft-card {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.soft-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(17, 17, 17, 0.06);
+}
+
+.soft-pill {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.soft-pill:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.06);
+}
+
+.soft-pill:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soft-card,
+  .soft-pill {
+    transition: none;
+  }
+  .soft-card:hover,
+  .soft-pill:hover,
+  .soft-pill:active {
+    transform: none;
+  }
 }
 
 /* Hard offset Neo-Brutalist shadows */

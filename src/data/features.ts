@@ -47,7 +47,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Browse photos and videos in crisp grid or mosaic layouts with ultra-smooth thumbnail scrolling.',
     category: 'Viewing & Speed',
-    pastel: 'bg-[#FFF3B0]',
+    pastel: 'bg-[#EDE9FE]',
     iconName: 'Images',
   },
   {
@@ -56,7 +56,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'OpenGL spherical and cylindrical projections with touch, gyroscope, and compass overlay.',
     category: 'Viewing & Speed',
-    pastel: 'bg-[#E5D9FF]',
+    pastel: 'bg-[#FCE7F3]',
     iconName: 'Compass',
   },
   {
@@ -65,7 +65,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Plays Google Motion Photos, Samsung Live Photos, and Micro Videos with a filmstrip scrubber.',
     category: 'Viewing & Speed',
-    pastel: 'bg-[#FFD6E4]',
+    pastel: 'bg-[#E0F2FE]',
     iconName: 'PlayCircle',
   },
   {
@@ -74,7 +74,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Cast photos and videos to nearby TVs and devices over local Wi-Fi using mDNS discovery.',
     category: 'Viewing & Speed',
-    pastel: 'bg-[#D6EEFF]',
+    pastel: 'bg-[#FFEDD5]',
     iconName: 'Cast',
   },
   {
@@ -83,7 +83,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Optional CLIP ONNX models classify your library locally with zero cloud uploads and 100% privacy.',
     category: 'Privacy & AI',
-    pastel: 'bg-[#D7F9E9]',
+    pastel: 'bg-[#FEF9C3]',
     iconName: 'Sparkles',
   },
   {
@@ -92,7 +92,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Search by scene description, camera model, night shots, panoramas, or visual similarity.',
     category: 'Privacy & AI',
-    pastel: 'bg-[#FFF3B0]',
+    pastel: 'bg-[#DCFCE7]',
     iconName: 'Search',
   },
   {
@@ -101,7 +101,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Explore geotagged memories on a clustered MapLibre world map sorted by where they happened.',
     category: 'Organization',
-    pastel: 'bg-[#D6EEFF]',
+    pastel: 'bg-[#EDE9FE]',
     iconName: 'MapPin',
   },
   {
@@ -110,7 +110,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Lock sensitive albums and files behind biometric authentication or a custom vault password.',
     category: 'Privacy & AI',
-    pastel: 'bg-[#FFD6E4]',
+    pastel: 'bg-[#FCE7F3]',
     iconName: 'Lock',
   },
   {
@@ -119,7 +119,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Crop, rotate, apply filters, tune brightness and contrast, draw markup, and keep edit backups.',
     category: 'Pro Editor',
-    pastel: 'bg-[#E5D9FF]',
+    pastel: 'bg-[#E0F2FE]',
     iconName: 'SlidersHorizontal',
   },
   {
@@ -128,7 +128,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Custom ExoPlayer video engine with frame-accurate seeking, gesture controls, and smooth playback.',
     category: 'Viewing & Speed',
-    pastel: 'bg-[#D7F9E9]',
+    pastel: 'bg-[#FFEDD5]',
     iconName: 'Film',
   },
   {
@@ -137,7 +137,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Organize folders into custom collections, pin favorites to the top, and merge subfolders by name.',
     category: 'Organization',
-    pastel: 'bg-[#FFF3B0]',
+    pastel: 'bg-[#FEF9C3]',
     iconName: 'FolderKanban',
   },
   {
@@ -146,7 +146,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Switch between wallpaper-derived dynamic colors, preset palettes, and true light or dark mode.',
     category: 'Viewing & Speed',
-    pastel: 'bg-[#E5D9FF]',
+    pastel: 'bg-[#DCFCE7]',
     iconName: 'Palette',
   },
   {
@@ -155,7 +155,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Inspect camera lens, ISO, aperture, shutter speed, dimensions, storage path, and edit descriptions.',
     category: 'Pro Editor',
-    pastel: 'bg-[#D6EEFF]',
+    pastel: 'bg-[#EDE9FE]',
     iconName: 'Info',
   },
   {
@@ -164,7 +164,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Automatically pairs RAW+JPG captures, burst sequences, and edited copies to keep timelines tidy.',
     category: 'Organization',
-    pastel: 'bg-[#D7F9E9]',
+    pastel: 'bg-[#FCE7F3]',
     iconName: 'Zap',
   },
   {
@@ -173,7 +173,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Deleted items move to Trash first so you can restore accidental removals anytime with one tap.',
     category: 'Privacy & AI',
-    pastel: 'bg-[#FFD6E4]',
+    pastel: 'bg-[#E0F2FE]',
     iconName: 'Trash2',
   },
   {
@@ -182,7 +182,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Heart your best shots from anywhere and jump straight to your curated collection from the top bar.',
     category: 'Organization',
-    pastel: 'bg-[#FFD6E4]',
+    pastel: 'bg-[#FFEDD5]',
     iconName: 'Heart',
   },
   {
@@ -191,7 +191,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Batch-select items with a configurable action sheet and optional right-aligned one-handed mode.',
     category: 'Pro Editor',
-    pastel: 'bg-[#FFF3B0]',
+    pastel: 'bg-[#FEF9C3]',
     iconName: 'CheckSquare',
   },
   {
@@ -200,7 +200,7 @@ export const GALAXY_FEATURES: GalaxyFeature[] = [
     summary:
       'Hide cluttered app folders from your main timeline with zero ads, zero trackers, and pure speed.',
     category: 'Privacy & AI',
-    pastel: 'bg-[#E5D9FF]',
+    pastel: 'bg-[#DCFCE7]',
     iconName: 'EyeOff',
   },
 ]

@@ -27,7 +27,7 @@ export function ReleasesPage({
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="nb-press inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
+          className="soft-pill inline-flex items-center gap-2 rounded-full border border-[#111111]/12 bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.5} />
           Back to Home
@@ -37,14 +37,14 @@ export function ReleasesPage({
           href={GITHUB_RELEASES_URL}
           target="_blank"
           rel="noreferrer"
-          className="nb-press inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#E5D9FF] px-4 py-2.5 font-display text-xs font-bold text-[#111111]"
+          className="soft-pill inline-flex items-center gap-1.5 rounded-full border border-[#111111]/12 bg-[#EDE9FE] px-4 py-2.5 font-display text-xs font-bold text-[#111111]"
         >
           GitHub Releases
           <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.5} />
         </a>
       </div>
 
-      <div className="nb-shadow-lg mt-6 rounded-[28px] border-2 border-[#111111] bg-[#FFFDF7] p-6 sm:p-8">
+      <div className="mt-6 rounded-[28px] border border-[#111111]/12 bg-[#FFFDF7] p-6 sm:p-8">
         <h1 className="font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
           Releases & Changelog
         </h1>
@@ -63,18 +63,18 @@ export function ReleasesPage({
           {releases.map((rel, idx) => (
             <div
               key={`${rel.version}-${idx}`}
-              className={`rounded-[22px] border-2 border-[#111111] p-5 ${
-                idx === 0 ? 'bg-[#FFF3B0]' : 'bg-white'
+              className={`rounded-[22px] border border-[#111111]/12 p-5 ${
+                idx === 0 ? 'bg-[#FEF9C3]' : 'bg-white'
               }`}
             >
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border-2 border-[#111111] bg-white px-3 py-0.5 font-display text-xs font-bold text-[#111111]">
+                    <span className="rounded-full border border-[#111111]/12 bg-white px-3 py-0.5 font-display text-xs font-bold text-[#111111]">
                       {rel.version}
                     </span>
                     {idx === 0 && (
-                      <span className="rounded-full border border-[#111111] bg-[#D7F9E9] px-2.5 py-0.5 text-[11px] font-bold text-[#065F46]">
+                      <span className="rounded-full border border-[#111111] bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-bold text-[#065F46]">
                         Latest
                       </span>
                     )}
@@ -93,7 +93,7 @@ export function ReleasesPage({
                 <a
                   href={rel.downloadUrl}
                   onClick={() => notifyDownload(rel)}
-                  className="nb-press inline-flex shrink-0 items-center justify-center gap-2 rounded-full border-2 border-[#111111] bg-[#FFE566] px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
+                  className="soft-pill inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[#111111]/12 bg-[#FEF9C3] px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
                 >
                   <Download className="h-4 w-4" strokeWidth={2.5} />
                   Download APK

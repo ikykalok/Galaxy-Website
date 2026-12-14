@@ -91,7 +91,7 @@ export function BlogPostPage({
   if (loading) {
     return (
       <main className="mx-auto w-full max-w-4xl px-4 pt-12 pb-16">
-        <div className="h-80 animate-pulse rounded-[28px] border-2 border-[#111111]/20 bg-white/70" />
+        <div className="h-80 animate-pulse rounded-[28px] border border-[#111111]/12/20 bg-white/70" />
       </main>
     )
   }
@@ -99,7 +99,7 @@ export function BlogPostPage({
   if (notFound || !post) {
     return (
       <main className="mx-auto w-full max-w-3xl px-4 pt-12 pb-16 text-center">
-        <div className="rounded-[28px] border-2 border-[#111111] bg-white p-10">
+        <div className="rounded-[28px] border border-[#111111]/12 bg-white p-10">
           <h1 className="font-display text-3xl font-bold text-[#111111]">
             Article Not Found
           </h1>
@@ -109,7 +109,7 @@ export function BlogPostPage({
           <button
             type="button"
             onClick={() => onNavigate('/blog')}
-            className="nb-press mt-6 inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FFE566] px-6 py-3 font-display text-sm font-bold text-[#111111]"
+            className="soft-pill mt-6 inline-flex items-center gap-2 rounded-full border border-[#111111]/12 bg-[#FEF9C3] px-6 py-3 font-display text-sm font-bold text-[#111111]"
           >
             <ArrowLeft className="h-4 w-4" /> Browse All Guides
           </button>
@@ -158,9 +158,9 @@ export function BlogPostPage({
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_270px]">
         {/* Main Article Card */}
-        <article className="nb-shadow-lg min-w-0 rounded-[28px] border-2 border-[#111111] bg-[#FFFDF7] p-6 sm:p-9">
+        <article className="min-w-0 rounded-[28px] border border-[#111111]/12 bg-[#FFFDF7] p-6 sm:p-9">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border-2 border-[#111111] bg-[#E5D9FF] px-3 py-1 text-xs font-bold text-[#111111]">
+            <span className="rounded-full border border-[#111111]/12 bg-[#EDE9FE] px-3 py-1 text-xs font-bold text-[#111111]">
               {post.category}
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555]">
@@ -197,7 +197,7 @@ export function BlogPostPage({
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border-2 border-[#111111] bg-white px-3 py-1 text-xs font-bold text-[#111111]"
+                  className="rounded-full border border-[#111111]/12 bg-white px-3 py-1 text-xs font-bold text-[#111111]"
                 >
                   #{tag}
                 </span>
@@ -206,7 +206,7 @@ export function BlogPostPage({
           )}
 
           {/* Download Galaxy CTA */}
-          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[22px] border-2 border-[#111111] bg-[#FFE566] p-5 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[22px] border border-[#111111]/12 bg-[#FEF9C3] p-5 sm:flex-row sm:items-center">
             <div>
               <p className="font-display text-lg font-bold text-[#111111]">
                 Try Galaxy on Android ({latest.version})
@@ -218,7 +218,7 @@ export function BlogPostPage({
             <a
               href={latest.downloadUrl}
               onClick={() => notifyDownload(latest)}
-              className="nb-press inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111]"
+              className="soft-pill inline-flex shrink-0 items-center gap-2 rounded-full border border-[#111111]/12 bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111]"
             >
               <Download className="h-4 w-4" strokeWidth={2.5} />
               Download APK
@@ -234,13 +234,13 @@ export function BlogPostPage({
               e.preventDefault()
               onNavigate('/blog')
             }}
-            className="nb-press flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#111111] bg-white px-4 py-2.5 font-display text-xs font-bold text-[#111111]"
+            className="soft-pill flex w-full items-center justify-center gap-2 rounded-full border border-[#111111]/12 bg-white px-4 py-2.5 font-display text-xs font-bold text-[#111111]"
           >
             <ArrowLeft className="h-4 w-4" /> All Blog Guides
           </a>
 
           {post.toc.length > 0 && (
-            <div className="nb-shadow rounded-[22px] border-2 border-[#111111] bg-white p-5">
+            <div className="rounded-[22px] border border-[#111111]/12 bg-white p-5">
               <div className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wide text-[#111111]">
                 <List className="h-4 w-4" /> On This Page
               </div>
@@ -252,7 +252,7 @@ export function BlogPostPage({
                   >
                     <a
                       href={`#${item.id}`}
-                      className="block rounded-lg px-2 py-1 hover:bg-[#FFF3B0] hover:text-[#111111]"
+                      className="block rounded-lg px-2 py-1 hover:bg-[#FEF9C3] hover:text-[#111111]"
                     >
                       {item.text}
                     </a>
@@ -280,10 +280,10 @@ export function BlogPostPage({
                   e.preventDefault()
                   onNavigate(`/blog/${rel.slug}`)
                 }}
-                className="nb-card-lift flex flex-col justify-between rounded-[20px] border-2 border-[#111111] bg-white p-4 text-left"
+                className="soft-card flex flex-col justify-between rounded-[20px] border border-[#111111]/12 bg-white p-4 text-left"
               >
                 <div>
-                  <span className="rounded-full border-2 border-[#111111] bg-[#D6EEFF] px-2.5 py-0.5 text-[10px] font-bold">
+                  <span className="rounded-full border border-[#111111]/12 bg-[#E0F2FE] px-2.5 py-0.5 text-[10px] font-bold">
                     {rel.category}
                   </span>
                   <h3 className="mt-2.5 font-display text-sm font-bold leading-snug text-[#111111]">

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { HelpCircle, Plus } from 'lucide-react'
+import { Minus, Plus } from 'lucide-react'
 import { GALAXY_FAQS } from '../data/faq'
 
 export function FaqAccordion() {
@@ -13,7 +13,7 @@ export function FaqAccordion() {
   return (
     <section
       id="faq"
-      className="mx-auto mt-20 w-full max-w-4xl scroll-mt-28 px-4 sm:mt-24"
+      className="mx-auto mt-20 w-full max-w-3xl scroll-mt-28 px-4 sm:mt-24"
     >
       <motion.div
         initial={{ opacity: 0, y: 18 }}
@@ -22,20 +22,16 @@ export function FaqAccordion() {
         transition={{ type: 'spring', stiffness: 240, damping: 24 }}
         className="text-center"
       >
-        <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#D6EEFF] px-4 py-1 text-xs font-bold text-[#111111]">
-          <HelpCircle className="h-3.5 w-3.5" strokeWidth={2.5} />
-          QUESTIONS & STRAIGHT ANSWERS
-        </span>
-        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
-          Got Questions? Covered.
+        <h2 className="font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
+          Straight answers
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-[#444444] sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-[#4B5563] sm:text-base">
           Everything you need to know about Galaxy, APK safety, privacy, and
           automatic updates.
         </p>
       </motion.div>
 
-      <div className="mt-9 space-y-4">
+      <div className="mt-9 space-y-3.5">
         {GALAXY_FAQS.map((item, idx) => {
           const isOpen = openId === item.id
           return (
@@ -48,48 +44,47 @@ export function FaqAccordion() {
                 type: 'spring',
                 stiffness: 250,
                 damping: 22,
-                delay: idx * 0.04,
+                delay: idx * 0.03,
               }}
-              className={`nb-shadow overflow-hidden rounded-[22px] border-2 border-[#111111] transition-colors duration-200 ${
-                isOpen ? item.accent : 'bg-white'
+              className={`overflow-hidden rounded-2xl transition-colors duration-200 ${
+                isOpen
+                  ? 'border-[1.5px] border-[#111111] bg-[#FDFBF5]'
+                  : 'border border-[#111111]/[0.08] bg-white hover:border-[#111111]/20'
               }`}
             >
               <button
                 type="button"
                 onClick={() => toggle(item.id)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
+                className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
               >
                 <span className="font-display text-base font-bold text-[#111111] sm:text-lg">
                   {item.question}
                 </span>
 
-                <motion.span
-                  animate={{ rotate: isOpen ? 45 : 0 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#111111] transition-colors ${
-                    isOpen ? 'bg-[#FFE566]' : 'bg-[#FAF8F3]'
-                  }`}
-                >
-                  <Plus className="h-4 w-4 text-[#111111]" strokeWidth={2.75} />
-                </motion.span>
+                <span className="shrink-0 text-[#111111]">
+                  {isOpen ? (
+                    <Minus className="h-5 w-5" strokeWidth={1.8} />
+                  ) : (
+                    <Plus className="h-5 w-5" strokeWidth={1.8} />
+                  )}
+                </span>
               </button>
 
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div
-                    initial={{ height: 0, opacity: 0, scale: 0.97 }}
-                    animate={{ height: 'auto', opacity: 1, scale: 1 }}
-                    exit={{ height: 0, opacity: 0, scale: 0.97 }}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
                     transition={{
                       height: { type: 'spring', stiffness: 280, damping: 28 },
-                      opacity: { duration: 0.2 },
-                      scale: { duration: 0.2 },
+                      opacity: { duration: 0.18 },
                     }}
                     className="overflow-hidden"
                   >
-                    <div className="border-t-[1.5px] border-[#111111]/15 px-5 pb-5 pt-3.5 sm:px-6">
-                      <p className="text-sm font-medium leading-relaxed text-[#222222] sm:text-base">
+                    <div className="px-6 pb-5 pt-0.5">
+                      <p className="text-sm font-medium leading-relaxed text-[#374151] sm:text-base">
                         {item.answer}
                       </p>
                     </div>
