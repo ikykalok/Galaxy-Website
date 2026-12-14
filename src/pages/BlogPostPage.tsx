@@ -158,31 +158,31 @@ export function BlogPostPage({
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_270px]">
         {/* Main Article Card */}
-        <article className="min-w-0 rounded-[28px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-6 sm:p-9">
+        <article className="surface-card min-w-0 rounded-[28px] p-6 sm:p-9">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border-[1.5px] border-[#111111] bg-[#E5D9FF] px-3 py-1 text-xs font-bold text-[#111111]">
+            <span className="rounded-full border border-[#4F46E5]/20 bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#4F46E5]">
               {post.category}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555]">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#52555E]">
               <Clock className="h-3.5 w-3.5" /> {post.readingTime} min read
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555]">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#52555E]">
               <Calendar className="h-3.5 w-3.5" /> Updated {post.updatedAt}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555]">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#52555E]">
               <User className="h-3.5 w-3.5" /> {post.author}
             </span>
           </div>
 
-          <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-[#111111] sm:text-4xl">
+          <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-[#141518] sm:text-4xl">
             {post.title}
           </h1>
 
-          <p className="mt-3 text-base font-medium leading-relaxed text-[#444444]">
+          <p className="mt-3 text-base font-medium leading-relaxed text-[#52555E]">
             {post.description}
           </p>
 
-          <hr className="my-6 border-t-[1.5px] border-[#111111]/15" />
+          <hr className="my-6 border-t border-[#141518]/10" />
 
           {/* Compiled MDX Content */}
           <div

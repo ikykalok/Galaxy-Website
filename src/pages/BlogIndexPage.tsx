@@ -254,20 +254,20 @@ export function BlogIndexPage({
                   e.preventDefault()
                   onNavigate(`/blog/${post.slug}`)
                 }}
-                className="nb-card-lift flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#111111] bg-[#FFE566] p-5 text-left"
+                className="nb-card-lift flex flex-col justify-between rounded-[22px] border border-[#4F46E5]/20 bg-[#F8F9FF] p-5 text-left"
               >
                 <div>
-                  <span className="inline-block rounded-full border-[1.5px] border-[#111111] bg-white px-2.5 py-0.5 text-[11px] font-bold">
+                  <span className="inline-block rounded-full border border-[#4F46E5]/20 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#4F46E5]">
                     {post.category}
                   </span>
-                  <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#111111]">
+                  <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#141518]">
                     {post.title}
                   </h3>
-                  <p className="mt-2 line-clamp-2 text-xs font-medium leading-relaxed text-[#222222]/85">
+                  <p className="mt-2 line-clamp-2 text-xs font-medium leading-relaxed text-[#52555E]">
                     {post.description}
                   </p>
                 </div>
-                <div className="mt-4 flex items-center justify-between text-xs font-bold text-[#111111]">
+                <div className="mt-4 flex items-center justify-between text-xs font-semibold text-[#4F46E5]">
                   <span>{post.readingTime} min read</span>
                   <ArrowRight className="h-4 w-4" />
                 </div>

@@ -228,11 +228,11 @@ function GalaxyAppShell() {
                 key="not-found"
                 className="mx-auto w-full max-w-3xl px-4 pt-14 pb-16 text-center"
               >
-                <div className="rounded-[28px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-8 sm:p-10">
-                  <h1 className="font-display text-3xl font-bold text-[#111111] sm:text-4xl">
+                <div className="surface-card rounded-[28px] p-8 sm:p-10">
+                  <h1 className="font-display text-3xl font-bold text-[#141518] sm:text-4xl">
                     Page Not Found
                   </h1>
-                  <p className="mt-2 text-sm font-medium text-[#444444] sm:text-base">
+                  <p className="mt-2 text-sm font-medium text-[#52555E] sm:text-base">
                     That page does not exist or may have moved.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -242,7 +242,7 @@ function GalaxyAppShell() {
                         e.preventDefault()
                         navigate('/')
                       }}
-                      className="nb-press rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-6 py-3 font-display text-sm font-bold text-[#111111]"
+                      className="nb-press rounded-full bg-[#141518] px-6 py-3 font-display text-sm font-semibold text-white shadow-sm hover:bg-[#4F46E5]"
                     >
                       Go to Home
                     </a>
@@ -252,7 +252,7 @@ function GalaxyAppShell() {
                         e.preventDefault()
                         navigate('/blog')
                       }}
-                      className="nb-press rounded-full border-[1.5px] border-[#111111] bg-white px-6 py-3 font-display text-sm font-bold text-[#111111]"
+                      className="nb-press rounded-full border border-[#141518]/12 bg-white px-6 py-3 font-display text-sm font-semibold text-[#141518] hover:border-[#141518]/25"
                     >
                       Browse Blog
                     </a>

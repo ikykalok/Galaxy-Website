@@ -75,21 +75,21 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
         transition={{ type: 'spring', stiffness: 240, damping: 24 }}
         className="text-center"
       >
-        <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-[#FFD6E4] px-4 py-1 text-xs font-bold text-[#111111]">
-          <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
-          18 REAL FEATURES FROM SOURCE
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4F46E5]/20 bg-[#EEF2FF] px-4 py-1 text-xs font-semibold text-[#4F46E5]">
+          <Sparkles className="h-3.5 w-3.5" strokeWidth={2.25} />
+          18 Real Features from Source
         </span>
-        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
+        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#141518] sm:text-5xl">
           Packed with Tools. Zero Bloat.
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#444444] sm:text-base">
+        <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#52555E] sm:text-base">
           Every feature below is built directly into Galaxy for Android, from
           on-device AI search to 360° panoramas and an encrypted vault.
         </p>
       </motion.div>
 
       {/* Filter Pills */}
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
         {FEATURE_CATEGORIES.map((cat) => {
           const active = selectedCategory === cat
           return (
@@ -97,12 +97,19 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`nb-press rounded-full border-[1.5px] border-[#111111] px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+              className={`nb-press relative rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                 active
-                  ? 'bg-[#FFE566] text-[#111111]'
-                  : 'bg-white text-[#111111]/80 hover:bg-[#FFF3B0]'
+                  ? 'text-white'
+                  : 'border border-[#141518]/10 bg-white text-[#52555E] hover:border-[#141518]/20 hover:text-[#141518]'
               }`}
             >
+              {active && (
+                <motion.span
+                  layoutId="feature-cat-pill"
+                  transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                  className="absolute inset-0 -z-10 rounded-full bg-[#141518] shadow-sm"
+                />
+              )}
               {cat === 'All' ? 'All Features (18)' : cat}
             </button>
           )
@@ -129,24 +136,26 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
                   type: 'spring',
                   stiffness: 250,
                   damping: 22,
-                  delay: Math.min(idx * 0.03, 0.25),
+                  delay: Math.min(idx * 0.025, 0.2),
                 }}
-                className={`nb-card-lift flex flex-col justify-between rounded-[22px] border-[1.5px] border-[#111111] p-5 ${feature.pastel}`}
+                className="surface-card nb-card-lift flex flex-col justify-between rounded-[22px] p-5"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-[1.5px] border-[#111111] bg-white">
-                      <Icon className="h-5 w-5 text-[#111111]" strokeWidth={2.4} />
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#141518]/8 ${feature.pastel}`}
+                    >
+                      <Icon className="h-5 w-5 text-[#141518]" strokeWidth={2.1} />
                     </div>
-                    <span className="rounded-full border border-[#111111] bg-white/80 px-2.5 py-0.5 text-[10px] font-bold text-[#111111]">
+                    <span className="rounded-full border border-[#141518]/8 bg-[#F3F2EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#52555E]">
                       {feature.category}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-[#111111]">
+                  <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-[#141518]">
                     {feature.title}
                   </h3>
-                  <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#222222]/85">
+                  <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#52555E]">
                     {feature.summary}
                   </p>
                 </div>
