@@ -237,27 +237,27 @@ export function VirtualGalaxyPhone({
       <motion.div
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -left-2 top-24 z-20 hidden rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-4 py-2 text-xs font-bold text-[#111111] lg:flex lg:items-center lg:gap-1.5"
+        className="lg-glass-strong pointer-events-none absolute -left-2 top-24 z-20 hidden rounded-full px-4 py-2 text-xs font-semibold text-[#0F172A] lg:flex lg:items-center lg:gap-1.5"
       >
-        <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
+        <Sparkles className="h-3.5 w-3.5 text-[#2563EB]" strokeWidth={2.25} />
         Tap any photo to zoom & edit
       </motion.div>
 
       <motion.div
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-        className="pointer-events-none absolute -right-2 top-52 z-20 hidden rounded-full border-[1.5px] border-[#111111] bg-[#E5D9FF] px-4 py-2 text-xs font-bold text-[#111111] lg:flex lg:items-center lg:gap-1.5"
+        className="lg-glass-strong pointer-events-none absolute -right-2 top-52 z-20 hidden rounded-full px-4 py-2 text-xs font-semibold text-[#0F172A] lg:flex lg:items-center lg:gap-1.5"
       >
-        <Moon className="h-3.5 w-3.5" strokeWidth={2.5} />
+        <Moon className="h-3.5 w-3.5 text-[#6D28D9]" strokeWidth={2.25} />
         Try Dark Mode inside
       </motion.div>
 
       <motion.div
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        className="pointer-events-none absolute -left-4 bottom-32 z-20 hidden rounded-full border-[1.5px] border-[#111111] bg-[#D7F9E9] px-4 py-2 text-xs font-bold text-[#111111] lg:flex lg:items-center lg:gap-1.5"
+        className="lg-glass-strong pointer-events-none absolute -left-4 bottom-32 z-20 hidden rounded-full px-4 py-2 text-xs font-semibold text-[#0F172A] lg:flex lg:items-center lg:gap-1.5"
       >
-        <Lock className="h-3.5 w-3.5" strokeWidth={2.5} />
+        <Lock className="h-3.5 w-3.5 text-[#15803D]" strokeWidth={2.25} />
         Vault PIN: 1234
       </motion.div>
 
@@ -266,11 +266,11 @@ export function VirtualGalaxyPhone({
         initial={{ opacity: 0, y: 28, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 220, damping: 24, delay: 0.15 }}
-        className="relative mx-auto w-full max-w-[370px] rounded-[44px] border-[1.5px] border-[#111111] bg-[#18181B] p-2.5 sm:max-w-[390px]"
+        className="relative mx-auto w-full max-w-[370px] rounded-[46px] border border-white/80 bg-[#0F172A] p-2.5 shadow-[0_24px_60px_-14px_rgba(37,99,235,0.28)] sm:max-w-[390px]"
       >
         {/* Inner Phone Screen */}
         <div
-          className={`relative flex h-[690px] w-full flex-col overflow-hidden rounded-[34px] border-[1.5px] border-[#111111] transition-colors duration-300 ${bgMain}`}
+          className={`relative flex h-[690px] w-full flex-col overflow-hidden rounded-[36px] border border-white/20 transition-colors duration-300 ${bgMain}`}
         >
           {/* Android Status Bar */}
           <div className="flex shrink-0 items-center justify-between px-5 pt-3 pb-2 text-[11px] font-bold">
@@ -1337,12 +1337,12 @@ export function VirtualGalaxyPhone({
         <a
           href={latest.downloadUrl}
           onClick={() => notifyDownload(latest)}
-          className="nb-press inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-7 py-3.5 font-display text-sm font-bold text-[#111111] sm:text-base"
+          className="nb-press lg-btn-primary inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 font-display text-sm font-semibold sm:text-base"
         >
-          <Download className="h-4 w-4" strokeWidth={2.5} />
+          <Download className="h-4 w-4" strokeWidth={2.25} />
           Download Full Android App ({latest.version})
         </a>
-        <p className="text-xs font-semibold text-[#444444]">
+        <p className="text-xs font-medium text-[#475569]">
           Android 11+ • Direct APK ({latest.fileSizeMB}) • Zero Ads
         </p>
       </div>

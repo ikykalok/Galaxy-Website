@@ -1,22 +1,52 @@
-import type { DetailedHTMLProps } from 'react'
+const REFRACTION_SVG_ID = 'lg-navbar-refraction-filter'
 
-export interface LgNavbarElementInstance extends HTMLElement {
-  tone: 'light'
-  setCurrent: (index: number) => void
-  refresh: () => void
-}
+function ensureRefractionSvg() {
+  if (typeof document === 'undefined') return
+  if (document.getElementById(REFRACTION_SVG_ID)) return
 
-declare module 'react' {
-  namespace JSX {
-    interface IntrinsicElements {
-      'lg-navbar': DetailedHTMLProps<
-        React.HTMLAttributes<LgNavbarElementInstance>,
-        LgNavbarElementInstance
-      > & {
-        tone?: 'light'
-      }
-    }
-  }
+  const svgNS = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(svgNS, 'svg')
+  svg.setAttribute('id', REFRACTION_SVG_ID)
+  svg.setAttribute('aria-hidden', 'true')
+  svg.style.position = 'fixed'
+  svg.style.width = '0'
+  svg.style.height = '0'
+  svg.style.pointerEvents = 'none'
+  svg.style.opacity = '0'
+
+  const defs = document.createElementNS(svgNS, 'defs')
+  const filter = document.createElementNS(svgNS, 'filter')
+  filter.setAttribute('id', 'lg-refract')
+  filter.setAttribute('x', '-10%')
+  filter.setAttribute('y', '-10%')
+  filter.setAttribute('width', '120%')
+  filter.setAttribute('height', '120%')
+
+  const turbulence = document.createElementNS(svgNS, 'feTurbulence')
+  turbulence.setAttribute('type', 'fractalNoise')
+  turbulence.setAttribute('baseFrequency', '0.015 0.015')
+  turbulence.setAttribute('numOctaves', '2')
+  turbulence.setAttribute('seed', '7')
+  turbulence.setAttribute('result', 'noise')
+
+  const blur = document.createElementNS(svgNS, 'feGaussianBlur')
+  blur.setAttribute('in', 'noise')
+  blur.setAttribute('stdDeviation', '3')
+  blur.setAttribute('result', 'softNoise')
+
+  const displace = document.createElementNS(svgNS, 'feDisplacementMap')
+  displace.setAttribute('in', 'SourceGraphic')
+  displace.setAttribute('in2', 'softNoise')
+  displace.setAttribute('scale', '4')
+  displace.setAttribute('xChannelSelector', 'R')
+  displace.setAttribute('yChannelSelector', 'G')
+
+  filter.appendChild(turbulence)
+  filter.appendChild(blur)
+  filter.appendChild(displace)
+  defs.appendChild(filter)
+  svg.appendChild(defs)
+  document.body.appendChild(svg)
 }
 
 const TEMPLATE_STYLE = `
@@ -26,20 +56,20 @@ const TEMPLATE_STYLE = `
     position: relative;
     border-radius: 9999px;
     padding: 4px;
-    background: var(--lg-surface-strong, rgba(255, 255, 255, 0.78));
-    backdrop-filter: blur(22px) saturate(175%);
-    -webkit-backdrop-filter: blur(22px) saturate(175%);
-    border: 1px solid var(--lg-border, rgba(255, 255, 255, 0.68));
+    background: var(--lg-tint, rgba(255, 255, 255, 0.64));
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    border: 1px solid var(--lg-border, rgba(255, 255, 255, 0.82));
     box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.9),
-      0 8px 24px -6px rgba(30, 58, 138, 0.1),
-      0 2px 8px -2px rgba(15, 23, 42, 0.05);
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      0 8px 24px -6px rgba(37, 99, 235, 0.1),
+      0 2px 8px -2px rgba(15, 23, 42, 0.04);
     isolation: isolate;
   }
 
   @supports not (backdrop-filter: blur(1px)) {
     :host {
-      background: var(--lg-fallback, rgba(255, 255, 255, 0.92));
+      background: var(--lg-fallback, rgba(255, 255, 255, 0.9));
     }
   }
 
@@ -58,13 +88,13 @@ const TEMPLATE_STYLE = `
     border-radius: 9999px;
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(224, 231, 255, 0.85) 100%
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(224, 242, 254, 0.88) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.96);
     box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 1),
-      0 4px 12px -2px rgba(59, 130, 246, 0.16);
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 4px 12px -2px rgba(37, 99, 235, 0.16);
     pointer-events: none;
     z-index: 0;
     opacity: 0;
@@ -88,7 +118,7 @@ const TEMPLATE_STYLE = `
     justify-content: center;
     padding: 7px 14px;
     border-radius: 9999px;
-    font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
     font-size: 0.78rem;
     font-weight: 600;
     color: #334155;
@@ -127,6 +157,8 @@ class LgNavbarElement extends HTMLElement {
   }
 
   connectedCallback() {
+    ensureRefractionSvg()
+
     if (!this.shadowRoot) {
       const shadow = this.attachShadow({ mode: 'open' })
       const style = document.createElement('style')

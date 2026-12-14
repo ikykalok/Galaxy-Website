@@ -5,10 +5,8 @@ import { GITHUB_REPO_URL, type ReleaseInfo } from '../hooks/useLatestRelease'
 import { useAppToast } from '../context/DownloadToastContext'
 import { GitHubIcon } from './BrandIcons'
 import { fetchBlogIndex } from '../lib/blogCache'
-import {
-  type LgNavbarElementInstance,
-  registerLgNavbar,
-} from './lgNavbarElement'
+import type { LgNavbarElementInstance } from '../types/liquid-glass'
+import { registerLgNavbar } from '../lib/liquid-glass/lgNavbar'
 
 registerLgNavbar()
 

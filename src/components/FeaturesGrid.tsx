@@ -171,19 +171,19 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-        className="mt-12 flex flex-col items-center justify-between gap-5 rounded-[26px] border-[1.5px] border-[#111111] bg-[#E5D9FF] p-6 text-center sm:flex-row sm:p-8 sm:text-left"
+        className="lg-glass-strong mt-12 flex flex-col items-center justify-between gap-5 rounded-[28px] p-6 text-center sm:flex-row sm:p-8 sm:text-left"
       >
         <div className="flex items-center gap-4">
           <img
             src="/galaxy-logo.png"
             alt="Galaxy logo"
-            className="hidden h-14 w-14 shrink-0 rounded-2xl border-[1.5px] border-[#111111] object-contain sm:block"
+            className="hidden h-14 w-14 shrink-0 rounded-2xl border border-white/80 object-contain shadow-xs sm:block"
           />
           <div>
-            <p className="font-display text-xl font-bold text-[#111111] sm:text-2xl">
+            <p className="font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
               Ready for a cleaner Android gallery?
             </p>
-            <p className="mt-1 text-sm font-medium text-[#222222]/85">
+            <p className="mt-1 text-sm font-medium text-[#475569]">
               Grab {latest.version} ({latest.fileSizeMB}) directly from GitHub
               Releases.
             </p>
@@ -194,16 +194,16 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
           <a
             href={latest.downloadUrl}
             onClick={() => notifyDownload(latest)}
-            className="nb-press inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-6 py-3 font-display text-sm font-bold text-[#111111]"
+            className="nb-press lg-btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-sm font-semibold"
           >
-            <Download className="h-4 w-4" strokeWidth={2.5} />
+            <Download className="h-4 w-4" strokeWidth={2.25} />
             Download APK
           </a>
           <a
             href={GITHUB_RELEASES_URL}
             target="_blank"
             rel="noreferrer"
-            className="nb-press inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111111] bg-white px-5 py-3 font-display text-sm font-bold text-[#111111]"
+            className="nb-press lg-btn-glass inline-flex items-center gap-1.5 rounded-full px-5 py-3 font-display text-sm font-semibold"
           >
             Releases
             <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.5} />

@@ -59,14 +59,20 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-            className="fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl border-[1.5px] border-[#111111] bg-[#FFE566] p-4"
+            className="lg-glass-strong fixed bottom-5 right-5 z-50 max-w-sm rounded-3xl p-4"
           >
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-[#111111] bg-white">
+              <div
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/80 shadow-2xs ${
+                  toast.kind === 'download'
+                    ? 'bg-[#E0F2FE] text-[#0369A1]'
+                    : 'bg-[#DCFCE7] text-[#15803D]'
+                }`}
+              >
                 {toast.kind === 'download' ? (
-                  <Download className="h-5 w-5 text-[#111111]" strokeWidth={2.5} />
+                  <Download className="h-5 w-5" strokeWidth={2.25} />
                 ) : (
-                  <Check className="h-5 w-5 text-[#111111]" strokeWidth={2.5} />
+                  <Check className="h-5 w-5" strokeWidth={2.25} />
                 )}
               </div>
               <div className="min-w-0 flex-1">
