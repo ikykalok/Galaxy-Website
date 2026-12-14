@@ -70,10 +70,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-display text-sm font-bold text-[#111111]">
+                <p className="font-display text-sm font-bold text-[#0F172A]">
                   {toast.title}
                 </p>
-                <p className="mt-0.5 truncate text-xs font-medium text-[#111111]/80">
+                <p className="mt-0.5 truncate text-xs font-medium text-[#334155]">
                   {toast.subtitle}
                 </p>
                 {toast.kind === 'download' && toast.releasesUrl && (
@@ -81,7 +81,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                     href={toast.releasesUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#111111] underline decoration-2 underline-offset-2 hover:opacity-75"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#3B82F6] underline decoration-[#3B82F6]/30 underline-offset-4 hover:text-[#7C3AED]"
                   >
                     View on GitHub Releases
                     <ExternalLink className="h-3 w-3" />
@@ -92,9 +92,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setToast(null)}
                 aria-label="Close notification"
-                className="rounded-lg border-[1.5px] border-[#111111] bg-white p-1 text-[#111111] hover:bg-[#FAF8F3]"
+                className="rounded-xl border border-white/70 bg-white/70 p-1.5 text-[#0F172A] transition-colors hover:bg-white"
               >
-                <X className="h-3.5 w-3.5" strokeWidth={2.5} />
+                <X className="h-3.5 w-3.5" strokeWidth={2.25} />
               </button>
             </div>
           </motion.div>
@@ -104,6 +104,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   )
 }
 
+// oxlint-disable-next-line react/only-export-components
 export function useAppToast() {
   const ctx = useContext(ToastContext)
   if (!ctx) {

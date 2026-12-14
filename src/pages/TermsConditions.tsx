@@ -46,20 +46,20 @@ export function TermsConditions({
       <button
         type="button"
         onClick={() => onNavigate('/')}
-        className="nb-press inline-flex items-center gap-2 rounded-full border border-[#141518]/12 bg-white px-5 py-2.5 font-display text-xs font-semibold text-[#141518] shadow-2xs hover:border-[#141518]/25 sm:text-sm"
+        className="nb-press lg-glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs font-semibold text-[#0F172A] hover:bg-white sm:text-sm"
       >
         <ArrowLeft className="h-4 w-4" strokeWidth={2.25} />
         Back to Home
       </button>
 
-      <div className="surface-card mt-6 rounded-[28px] p-6 sm:p-8">
-        <span className="inline-block rounded-full border border-[#F59E0B]/25 bg-[#FEF3C7] px-3.5 py-1 text-xs font-semibold text-[#92400E]">
+      <div className="lg-glass-strong mt-6 rounded-[28px] p-6 sm:p-8">
+        <span className="inline-block rounded-full border border-white/80 bg-[#FEF3C7]/85 px-3.5 py-1 text-xs font-semibold text-[#92400E]">
           Last Updated: December 2026
         </span>
-        <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#141518] sm:text-5xl">
+        <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
           Terms & Conditions
         </h1>
-        <p className="mt-2 text-sm font-medium text-[#52555E] sm:text-base">
+        <p className="mt-2 text-sm font-medium text-[#334155] sm:text-base">
           Simple, transparent terms for using the Galaxy Android app and this
           official download website.
         </p>
@@ -70,17 +70,17 @@ export function TermsConditions({
             return (
               <div
                 key={item.title}
-                className="rounded-[22px] border border-[#141518]/8 bg-[#FAFAF8] p-5"
+                className="lg-glass rounded-3xl p-5"
               >
                 <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-xl border border-[#141518]/8 ${item.pastel}`}
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl border border-white/80 shadow-2xs ${item.pastel}`}
                 >
-                  <Icon className="h-5 w-5 text-[#141518]" strokeWidth={2.1} />
+                  <Icon className="h-5 w-5 text-[#0F172A]" strokeWidth={2.1} />
                 </div>
-                <h2 className="mt-4 font-display text-lg font-bold text-[#141518]">
+                <h2 className="mt-4 font-display text-lg font-bold text-[#0F172A]">
                   {item.title}
                 </h2>
-                <p className="mt-2 text-sm font-medium leading-relaxed text-[#52555E]">
+                <p className="mt-2 text-sm font-medium leading-relaxed text-[#334155]">
                   {item.body}
                 </p>
               </div>
@@ -88,17 +88,17 @@ export function TermsConditions({
           })}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-[#141518]/8 bg-[#FAFAF8] p-5">
-          <p className="font-display text-sm font-bold text-[#141518]">
+        <div className="lg-glass mt-6 rounded-2xl p-5">
+          <p className="font-display text-sm font-bold text-[#0F172A]">
             Support & Issue Reporting
           </p>
-          <p className="mt-1 text-sm font-medium text-[#52555E]">
+          <p className="mt-1 text-sm font-medium text-[#334155]">
             Need help or want to report a bug? Visit the{' '}
             <a
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-[#4F46E5] underline decoration-[#4F46E5]/30 underline-offset-4 hover:decoration-[#4F46E5]"
+              className="font-semibold text-[#3B82F6] underline decoration-[#3B82F6]/30 underline-offset-4 hover:text-[#7C3AED]"
             >
               Galaxy GitHub Repository
             </a>

@@ -22,14 +22,14 @@ export function FaqAccordion() {
         transition={{ type: 'spring', stiffness: 240, damping: 24 }}
         className="text-center"
       >
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0EA5E9]/20 bg-[#F0F9FF] px-4 py-1 text-xs font-semibold text-[#0369A1]">
+        <span className="lg-glass inline-flex items-center gap-1.5 rounded-full px-4 py-1 text-xs font-semibold text-[#3B82F6]">
           <HelpCircle className="h-3.5 w-3.5" strokeWidth={2.25} />
           Questions &amp; Straight Answers
         </span>
-        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#141518] sm:text-5xl">
+        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
           Got Questions? Covered.
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-[#52555E] sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-[#334155] sm:text-base">
           Everything you need to know about Galaxy, APK safety, privacy, and
           automatic updates.
         </p>
@@ -50,10 +50,10 @@ export function FaqAccordion() {
                 damping: 22,
                 delay: idx * 0.04,
               }}
-              className={`overflow-hidden rounded-[22px] border transition-colors duration-200 ${
+              className={`overflow-hidden rounded-3xl transition-all duration-200 ${
                 isOpen
-                  ? 'border-[#4F46E5]/25 bg-[#F8F9FF] shadow-sm'
-                  : 'border-[#141518]/10 bg-white shadow-2xs hover:border-[#141518]/20'
+                  ? 'lg-glass-strong ring-1 ring-[#3B82F6]/25'
+                  : 'lg-glass hover:bg-white/75'
               }`}
             >
               <button
@@ -62,7 +62,7 @@ export function FaqAccordion() {
                 aria-expanded={isOpen}
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
               >
-                <span className="font-display text-base font-bold text-[#141518] sm:text-lg">
+                <span className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
                   {item.question}
                 </span>
 
@@ -71,8 +71,8 @@ export function FaqAccordion() {
                   transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
                     isOpen
-                      ? 'border-[#4F46E5]/30 bg-[#4F46E5] text-white'
-                      : 'border-[#141518]/10 bg-[#FAFAF8] text-[#141518]'
+                      ? 'lg-btn-primary border-transparent'
+                      : 'border-white/70 bg-white/70 text-[#0F172A]'
                   }`}
                 >
                   <Plus className="h-4 w-4" strokeWidth={2.5} />
@@ -91,8 +91,8 @@ export function FaqAccordion() {
                     }}
                     className="overflow-hidden"
                   >
-                    <div className="border-t border-[#141518]/8 px-5 pb-5 pt-3.5 sm:px-6">
-                      <p className="text-sm font-medium leading-relaxed text-[#52555E] sm:text-base">
+                    <div className="border-t border-white/60 px-5 pb-5 pt-3.5 sm:px-6">
+                      <p className="text-sm font-medium leading-relaxed text-[#334155] sm:text-base">
                         {item.answer}
                       </p>
                     </div>

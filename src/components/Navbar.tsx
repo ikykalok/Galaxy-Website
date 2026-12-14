@@ -1,10 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { Download, Menu, X } from 'lucide-react'
 import { GITHUB_REPO_URL, type ReleaseInfo } from '../hooks/useLatestRelease'
 import { useAppToast } from '../context/DownloadToastContext'
 import { GitHubIcon } from './BrandIcons'
 import { fetchBlogIndex } from '../lib/blogCache'
+import {
+  type LgNavbarElementInstance,
+  registerLgNavbar,
+} from './lgNavbarElement'
+
+registerLgNavbar()
 
 export type RoutePath =
   | '/'
@@ -24,6 +30,7 @@ interface NavbarProps {
 export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const lgNavRef = useRef<LgNavbarElementInstance | null>(null)
   const { notifyDownload } = useAppToast()
 
   const { scrollYProgress } = useScroll()
@@ -41,14 +48,22 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
 
   const navItems: { label: string; path: RoutePath; hash?: string }[] = [
     { label: 'Home', path: '/', hash: '#top' },
-    { label: 'Live Demo', path: '/', hash: '#live-demo' },
+    { label: 'Demo', path: '/', hash: '#live-demo' },
     { label: 'Features', path: '/', hash: '#features' },
+    { label: 'Blog', path: '/blog' },
     { label: 'FAQ', path: '/', hash: '#faq' },
     { label: 'About', path: '/', hash: '#about' },
-    { label: 'Support', path: '/', hash: '#support' },
-    { label: 'Blog', path: '/blog' },
-    { label: 'Releases', path: '/releases' },
   ]
+
+  useEffect(() => {
+    let activeIdx = 0
+    if (currentPath === '/blog' || currentPath.startsWith('/blog/')) {
+      activeIdx = 3
+    } else if (currentPath === '/releases') {
+      activeIdx = 0
+    }
+    lgNavRef.current?.setCurrent(activeIdx)
+  }, [currentPath])
 
   const handleLink = (path: RoutePath, hash?: string) => {
     setMobileOpen(false)
@@ -60,13 +75,13 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
       {/* Top Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
-        className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#4F46E5] via-[#0EA5E9] to-[#10B981]"
+        className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#7C3AED]"
       />
 
       <header className="sticky top-3 z-40 mx-auto w-full max-w-6xl px-4">
         <nav
-          className={`surface-glass flex items-center justify-between rounded-full px-3.5 transition-all duration-200 sm:px-5 ${
-            scrolled ? 'py-2 shadow-md' : 'py-2.5'
+          className={`lg-glass-strong flex items-center justify-between rounded-full px-3.5 transition-all duration-200 sm:px-5 ${
+            scrolled ? 'py-2' : 'py-2.5'
           }`}
         >
           {/* Left: Logo + Wordmark */}
@@ -83,51 +98,38 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
               alt="Galaxy Android Gallery App Logo"
               width={36}
               height={36}
-              className="h-9 w-9 rounded-xl border border-[#141518]/10 object-contain shadow-xs"
+              className="h-9 w-9 rounded-xl border border-white/70 object-contain shadow-xs"
             />
-            <span className="font-display text-lg font-bold tracking-tight text-[#141518]">
+            <span className="font-display text-lg font-bold tracking-tight text-[#0F172A]">
               Galaxy
             </span>
           </a>
 
-          {/* Center Links (Desktop) */}
-          <div className="hidden items-center gap-1 lg:flex">
-            {navItems.map((item) => {
-              const isActive =
-                (item.path === '/releases' && currentPath === '/releases') ||
-                (item.path === '/blog' &&
-                  (currentPath === '/blog' || currentPath.startsWith('/blog/')))
-              const href = item.hash ? `${item.path}${item.hash}` : item.path
-              return (
-                <a
-                  key={item.label}
-                  href={href}
-                  onMouseEnter={
-                    item.path === '/blog'
-                      ? () => void fetchBlogIndex().catch(() => {})
-                      : undefined
-                  }
-                  onClick={(e) => {
-                    e.preventDefault()
-                    handleLink(item.path, item.hash)
-                  }}
-                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                    isActive
-                      ? 'text-[#4F46E5]'
-                      : 'text-[#52555E] hover:bg-[#141518]/[0.04] hover:text-[#141518]'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-[#EEF2FF]"
-                    />
-                  )}
-                  {item.label}
-                </a>
-              )
-            })}
+          {/* Center: Custom Liquid Glass Capsule (<lg-navbar>) */}
+          <div className="hidden lg:flex">
+            <lg-navbar ref={lgNavRef} tone="light">
+              {navItems.map((item, idx) => {
+                const href = item.hash ? `${item.path}${item.hash}` : item.path
+                return (
+                  <a
+                    key={item.label}
+                    href={href}
+                    onMouseEnter={
+                      item.path === '/blog'
+                        ? () => void fetchBlogIndex().catch(() => {})
+                        : undefined
+                    }
+                    onClick={(e) => {
+                      e.preventDefault()
+                      lgNavRef.current?.setCurrent(idx)
+                      handleLink(item.path, item.hash)
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                )
+              })}
+            </lg-navbar>
           </div>
 
           {/* Right Actions */}
@@ -137,7 +139,7 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
               target="_blank"
               rel="noreferrer"
               aria-label="Galaxy on GitHub"
-              className="nb-press hidden items-center gap-1.5 rounded-full border border-[#141518]/12 bg-white px-3.5 py-2 text-xs font-semibold text-[#141518] hover:border-[#141518]/25 sm:inline-flex"
+              className="nb-press hidden items-center gap-1.5 rounded-full border border-white/70 bg-white/70 px-3.5 py-2 text-xs font-semibold text-[#0F172A] shadow-2xs backdrop-blur-md hover:bg-white sm:inline-flex"
             >
               <GitHubIcon className="h-3.5 w-3.5" />
               <span className="hidden md:inline">GitHub</span>
@@ -146,7 +148,7 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
             <a
               href={latest.downloadUrl}
               onClick={() => notifyDownload(latest)}
-              className="nb-press inline-flex items-center gap-1.5 rounded-full bg-[#141518] px-4 py-2 font-display text-xs font-semibold text-white shadow-sm hover:bg-[#4F46E5] sm:text-sm"
+              className="nb-press lg-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-display text-xs font-semibold sm:text-sm"
             >
               <Download className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.25} />
               <span>Get the App</span>
@@ -157,7 +159,7 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
               type="button"
               onClick={() => setMobileOpen((o) => !o)}
               aria-label="Toggle menu"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#141518]/12 bg-white text-[#141518] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-white/75 text-[#0F172A] shadow-2xs backdrop-blur-md lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" strokeWidth={2.25} />
@@ -176,7 +178,7 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 340, damping: 28 }}
-              className="surface-glass mt-2.5 rounded-3xl p-4 lg:hidden"
+              className="lg-glass-strong mt-2.5 rounded-3xl p-4 lg:hidden"
             >
               <div className="grid grid-cols-2 gap-2">
                 {navItems.map((item) => {
@@ -189,7 +191,7 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
                         e.preventDefault()
                         handleLink(item.path, item.hash)
                       }}
-                      className="rounded-2xl border border-[#141518]/8 bg-white/90 px-3.5 py-2.5 text-left text-xs font-semibold text-[#141518] transition-colors hover:bg-[#EEF2FF] hover:text-[#4F46E5]"
+                      className="rounded-2xl border border-white/70 bg-white/75 px-3.5 py-2.5 text-left text-xs font-semibold text-[#0F172A] transition-colors hover:bg-white hover:text-[#3B82F6]"
                     >
                       {item.label}
                     </a>
@@ -201,14 +203,14 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
                   href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#141518]/12 bg-white py-2.5 text-xs font-semibold text-[#141518]"
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/70 bg-white/80 py-2.5 text-xs font-semibold text-[#0F172A]"
                 >
                   <GitHubIcon className="h-4 w-4" /> GitHub
                 </a>
                 <a
                   href={latest.downloadUrl}
                   onClick={() => notifyDownload(latest)}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#141518] py-2.5 text-xs font-semibold text-white"
+                  className="lg-btn-primary flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold"
                 >
                   <Download className="h-4 w-4" /> Get {latest.version}
                 </a>

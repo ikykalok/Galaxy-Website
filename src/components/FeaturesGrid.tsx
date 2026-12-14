@@ -75,14 +75,14 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
         transition={{ type: 'spring', stiffness: 240, damping: 24 }}
         className="text-center"
       >
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4F46E5]/20 bg-[#EEF2FF] px-4 py-1 text-xs font-semibold text-[#4F46E5]">
+        <span className="lg-glass inline-flex items-center gap-1.5 rounded-full px-4 py-1 text-xs font-semibold text-[#3B82F6]">
           <Sparkles className="h-3.5 w-3.5" strokeWidth={2.25} />
           18 Real Features from Source
         </span>
-        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#141518] sm:text-5xl">
+        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
           Packed with Tools. Zero Bloat.
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#52555E] sm:text-base">
+        <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#334155] sm:text-base">
           Every feature below is built directly into Galaxy for Android, from
           on-device AI search to 360° panoramas and an encrypted vault.
         </p>
@@ -100,14 +100,14 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
               className={`nb-press relative rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                 active
                   ? 'text-white'
-                  : 'border border-[#141518]/10 bg-white text-[#52555E] hover:border-[#141518]/20 hover:text-[#141518]'
+                  : 'lg-glass text-[#334155] hover:bg-white/80 hover:text-[#0F172A]'
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="feature-cat-pill"
                   transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                  className="absolute inset-0 -z-10 rounded-full bg-[#141518] shadow-sm"
+                  className="lg-btn-primary absolute inset-0 -z-10 rounded-full"
                 />
               )}
               {cat === 'All' ? 'All Features (18)' : cat}
@@ -138,24 +138,24 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
                   damping: 22,
                   delay: Math.min(idx * 0.025, 0.2),
                 }}
-                className="surface-card nb-card-lift flex flex-col justify-between rounded-[22px] p-5"
+                className="lg-glass nb-card-lift flex flex-col justify-between rounded-3xl p-5"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#141518]/8 ${feature.pastel}`}
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/80 shadow-2xs ${feature.pastel}`}
                     >
-                      <Icon className="h-5 w-5 text-[#141518]" strokeWidth={2.1} />
+                      <Icon className="h-5 w-5 text-[#0F172A]" strokeWidth={2.1} />
                     </div>
-                    <span className="rounded-full border border-[#141518]/8 bg-[#F3F2EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#52555E]">
+                    <span className="rounded-full border border-white/70 bg-white/65 px-2.5 py-0.5 text-[11px] font-semibold text-[#475569]">
                       {feature.category}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-[#141518]">
+                  <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-[#0F172A]">
                     {feature.title}
                   </h3>
-                  <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#52555E]">
+                  <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#334155]">
                     {feature.summary}
                   </p>
                 </div>

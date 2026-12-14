@@ -2,22 +2,33 @@
 
 @layer base {
   :root {
-    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --bg-canvas: #fafaf8;
-    --bg-surface: #ffffff;
-    --bg-subtle: #f3f2ee;
-    --text-primary: #141518;
-    --text-secondary: #52555e;
-    --text-muted: #717582;
-    --border-hairline: rgba(20, 21, 24, 0.09);
-    --border-strong: rgba(20, 21, 24, 0.16);
-    --accent-primary: #4f46e5;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Liquid Glass Design Tokens */
+    --lg-canvas: #f4f7fc;
+    --lg-surface: rgba(255, 255, 255, 0.58);
+    --lg-surface-strong: rgba(255, 255, 255, 0.78);
+    --lg-fallback: rgba(255, 255, 255, 0.84);
+    --lg-border: rgba(255, 255, 255, 0.68);
+    --lg-border-outer: rgba(148, 163, 184, 0.22);
+    --lg-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.88);
+    --lg-shadow-soft:
+      0 12px 32px -8px rgba(30, 58, 138, 0.1),
+      0 4px 12px -4px rgba(15, 23, 42, 0.05);
+    --lg-shadow-hover:
+      0 18px 40px -10px rgba(30, 58, 138, 0.14),
+      0 6px 16px -4px rgba(15, 23, 42, 0.07);
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
   }
 
   html {
     font-family: var(--font-sans);
-    background-color: var(--bg-canvas);
+    background-color: var(--lg-canvas);
     color: var(--text-primary);
     scroll-behavior: smooth;
   }
@@ -25,7 +36,7 @@
   body {
     margin: 0;
     overflow-x: hidden;
-    background-color: var(--bg-canvas);
+    background-color: var(--lg-canvas);
     color: var(--text-primary);
   }
 
@@ -35,36 +46,60 @@
   h4,
   .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
   }
 }
 
-/* Luminous gallery daylight canvas with subtle architectural grid */
+/* Serene Liquid Glass ambient canvas */
 .nb-dot-bg {
-  background-color: #fafaf8;
+  background-color: #f4f7fc;
   background-image:
-    radial-gradient(at 15% 0%, rgba(79, 70, 229, 0.045) 0px, transparent 50%),
-    radial-gradient(at 85% 10%, rgba(14, 165, 233, 0.045) 0px, transparent 45%),
-    radial-gradient(rgba(20, 21, 24, 0.07) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 28px 28px;
+    radial-gradient(circle at 12% 8%, rgba(191, 219, 254, 0.65) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(221, 214, 254, 0.6) 0%, transparent 44%),
+    radial-gradient(circle at 50% 55%, rgba(224, 231, 255, 0.45) 0%, transparent 55%),
+    radial-gradient(circle at 85% 88%, rgba(219, 234, 254, 0.55) 0%, transparent 42%);
+  background-attachment: fixed;
 }
 
-/* Premium light surface & elevation tokens */
-.surface-card {
-  background-color: #ffffff;
-  border: 1px solid rgba(20, 21, 24, 0.09);
-  box-shadow:
-    0 1px 2px rgba(20, 21, 24, 0.03),
-    0 8px 24px -6px rgba(20, 21, 24, 0.05);
+/* Liquid Glass surface & elevation utilities */
+.surface-card,
+.lg-glass {
+  background: var(--lg-surface);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-highlight), var(--lg-shadow-soft);
 }
 
-.surface-glass {
-  background-color: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(20, 21, 24, 0.09);
+.surface-glass,
+.lg-glass-strong {
+  background: var(--lg-surface-strong);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-highlight), var(--lg-shadow-soft);
+}
+
+/* Luminous sapphire-blue to soft-violet primary CTA */
+.lg-btn-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 52%, #7c3aed 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow:
-    0 1px 2px rgba(20, 21, 24, 0.04),
-    0 12px 32px -8px rgba(20, 21, 24, 0.07);
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 10px 24px -6px rgba(59, 130, 246, 0.38);
+}
+
+.lg-btn-primary:hover {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 14px 28px -6px rgba(99, 102, 241, 0.45);
 }
 
 /* Smooth 60fps tactile button & card interactions */
@@ -82,26 +117,22 @@
 }
 
 .nb-press:active {
-  transform: scale(0.98);
+  transform: scale(0.975);
 }
 
 .nb-card-lift {
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 200ms ease,
     background-color 200ms ease;
-  box-shadow:
-    0 1px 2px rgba(20, 21, 24, 0.03),
-    0 6px 20px -6px rgba(20, 21, 24, 0.05);
+  box-shadow: var(--lg-highlight), var(--lg-shadow-soft);
 }
 
 .nb-card-lift:hover {
   transform: translateY(-3px);
-  border-color: rgba(20, 21, 24, 0.16);
-  box-shadow:
-    0 4px 8px rgba(20, 21, 24, 0.04),
-    0 16px 32px -8px rgba(20, 21, 24, 0.09);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--lg-highlight), var(--lg-shadow-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -124,13 +155,13 @@
   background: transparent;
 }
 .phone-scroll::-webkit-scrollbar-thumb {
-  background: rgba(20, 21, 24, 0.18);
+  background: rgba(15, 23, 42, 0.18);
   border-radius: 9999px;
 }
 
 /* Blog article prose styling */
 .blog-prose {
-  color: #25272d;
+  color: #334155;
   font-size: 1.025rem;
   line-height: 1.78;
 }
@@ -139,8 +170,8 @@
   font-family: var(--font-display);
   font-size: 1.55rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #141518;
+  letter-spacing: -0.025em;
+  color: #0f172a;
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;
   scroll-margin-top: 6.5rem;
@@ -150,7 +181,7 @@
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
-  color: #141518;
+  color: #0f172a;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   scroll-margin-top: 6.5rem;
@@ -179,7 +210,7 @@
 }
 
 .blog-prose a {
-  color: #4f46e5;
+  color: #3b82f6;
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
@@ -187,19 +218,20 @@
 }
 
 .blog-prose a:hover {
-  color: #3730a3;
-  background-color: rgba(79, 70, 229, 0.08);
+  color: #7c3aed;
+  background-color: rgba(59, 130, 246, 0.08);
 }
 
 .blog-prose blockquote {
   margin: 1.5rem 0;
-  border: 1px solid rgba(79, 70, 229, 0.18);
-  border-left: 3px solid #4f46e5;
-  border-radius: 14px;
-  background-color: #f5f7ff;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-left: 3px solid #6366f1;
+  border-radius: 16px;
+  background: rgba(238, 242, 255, 0.65);
+  backdrop-filter: blur(10px);
   padding: 1rem 1.25rem;
   font-weight: 500;
-  color: #1e2028;
+  color: #1e293b;
 }
 
 .blog-prose blockquote p:last-child {
