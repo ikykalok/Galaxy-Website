@@ -75,21 +75,21 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
         transition={{ type: 'spring', stiffness: 240, damping: 24 }}
         className="text-center"
       >
-        <span className="lg-glass inline-flex items-center gap-1.5 rounded-full px-4 py-1 text-xs font-semibold text-[#3B82F6]">
-          <Sparkles className="h-3.5 w-3.5" strokeWidth={2.25} />
-          18 Real Features from Source
+        <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFD6E4] px-4 py-1 text-xs font-bold text-[#111111]">
+          <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
+          18 REAL FEATURES FROM SOURCE
         </span>
-        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
           Packed with Tools. Zero Bloat.
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#334155] sm:text-base">
+        <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#444444] sm:text-base">
           Every feature below is built directly into Galaxy for Android, from
           on-device AI search to 360° panoramas and an encrypted vault.
         </p>
       </motion.div>
 
       {/* Filter Pills */}
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
         {FEATURE_CATEGORIES.map((cat) => {
           const active = selectedCategory === cat
           return (
@@ -97,19 +97,12 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`nb-press relative rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+              className={`nb-press rounded-full border-2 border-[#111111] px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
                 active
-                  ? 'text-white'
-                  : 'lg-glass text-[#334155] hover:bg-white/80 hover:text-[#0F172A]'
+                  ? 'bg-[#FFE566] text-[#111111]'
+                  : 'bg-white text-[#111111]/80 hover:bg-[#FFF3B0]'
               }`}
             >
-              {active && (
-                <motion.span
-                  layoutId="feature-cat-pill"
-                  transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                  className="lg-btn-primary absolute inset-0 -z-10 rounded-full"
-                />
-              )}
               {cat === 'All' ? 'All Features (18)' : cat}
             </button>
           )
@@ -136,26 +129,24 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
                   type: 'spring',
                   stiffness: 250,
                   damping: 22,
-                  delay: Math.min(idx * 0.025, 0.2),
+                  delay: Math.min(idx * 0.03, 0.25),
                 }}
-                className="lg-glass nb-card-lift flex flex-col justify-between rounded-3xl p-5"
+                className={`nb-card-lift flex flex-col justify-between rounded-[22px] border-2 border-[#111111] p-5 ${feature.pastel}`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/80 shadow-2xs ${feature.pastel}`}
-                    >
-                      <Icon className="h-5 w-5 text-[#0F172A]" strokeWidth={2.1} />
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-[#111111] bg-white">
+                      <Icon className="h-5 w-5 text-[#111111]" strokeWidth={2.4} />
                     </div>
-                    <span className="rounded-full border border-white/70 bg-white/65 px-2.5 py-0.5 text-[11px] font-semibold text-[#475569]">
+                    <span className="rounded-full border border-[#111111] bg-white/80 px-2.5 py-0.5 text-[10px] font-bold text-[#111111]">
                       {feature.category}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-[#0F172A]">
+                  <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-[#111111]">
                     {feature.title}
                   </h3>
-                  <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#334155]">
+                  <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#222222]/85">
                     {feature.summary}
                   </p>
                 </div>
@@ -171,19 +162,19 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-        className="lg-glass-strong mt-12 flex flex-col items-center justify-between gap-5 rounded-[28px] p-6 text-center sm:flex-row sm:p-8 sm:text-left"
+        className="mt-12 flex flex-col items-center justify-between gap-5 rounded-[26px] border-2 border-[#111111] bg-[#E5D9FF] p-6 text-center sm:flex-row sm:p-8 sm:text-left"
       >
         <div className="flex items-center gap-4">
           <img
             src="/galaxy-logo.png"
             alt="Galaxy logo"
-            className="hidden h-14 w-14 shrink-0 rounded-2xl border border-white/80 object-contain shadow-xs sm:block"
+            className="hidden h-14 w-14 shrink-0 rounded-2xl border-2 border-[#111111] object-contain sm:block"
           />
           <div>
-            <p className="font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
+            <p className="font-display text-xl font-bold text-[#111111] sm:text-2xl">
               Ready for a cleaner Android gallery?
             </p>
-            <p className="mt-1 text-sm font-medium text-[#475569]">
+            <p className="mt-1 text-sm font-medium text-[#222222]/85">
               Grab {latest.version} ({latest.fileSizeMB}) directly from GitHub
               Releases.
             </p>
@@ -194,16 +185,16 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
           <a
             href={latest.downloadUrl}
             onClick={() => notifyDownload(latest)}
-            className="nb-press lg-btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-sm font-semibold"
+            className="nb-press inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FFE566] px-6 py-3 font-display text-sm font-bold text-[#111111]"
           >
-            <Download className="h-4 w-4" strokeWidth={2.25} />
+            <Download className="h-4 w-4" strokeWidth={2.5} />
             Download APK
           </a>
           <a
             href={GITHUB_RELEASES_URL}
             target="_blank"
             rel="noreferrer"
-            className="nb-press lg-btn-glass inline-flex items-center gap-1.5 rounded-full px-5 py-3 font-display text-sm font-semibold"
+            className="nb-press inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-white px-5 py-3 font-display text-sm font-bold text-[#111111]"
           >
             Releases
             <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.5} />

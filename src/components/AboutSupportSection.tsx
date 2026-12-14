@@ -49,19 +49,19 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-          className="lg-glass-strong flex flex-col justify-between rounded-[28px] p-6 sm:p-8"
+          className="nb-shadow-lg flex flex-col justify-between rounded-[26px] border-2 border-[#111111] bg-[#FFFDF7] p-6 sm:p-8"
         >
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-[#E0E7FF]/75 px-3.5 py-1 text-[11px] font-semibold text-[#3B82F6]">
-              <Sparkles className="h-3.5 w-3.5" strokeWidth={2.25} />
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#E5D9FF] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#111111]">
+              <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
               BUILT BY A STUDENT
             </span>
 
-            <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+            <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
               Hi, I&apos;m Alok.
             </h2>
 
-            <p className="mt-3 text-sm font-medium leading-relaxed text-[#334155] sm:text-base">
+            <p className="mt-3 text-sm font-medium leading-relaxed text-[#444444] sm:text-base">
               I&apos;m a student and independent developer who built Galaxy for a
               clean, ad-free photo and video gallery on Android. It combines
               thoughtful Material 3 design, fast performance, and open
@@ -74,7 +74,7 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="nb-press lg-glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs font-semibold text-[#0F172A] hover:bg-white sm:text-sm"
+              className="nb-press inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
             >
               <GitHubIcon className="h-4 w-4" />
               GitHub
@@ -84,7 +84,7 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
-              className="nb-press inline-flex items-center gap-2 rounded-full border border-white/75 bg-[#FCE7F3]/75 px-5 py-2.5 font-display text-xs font-semibold text-[#BE185D] backdrop-blur-md hover:bg-[#FCE7F3] sm:text-sm"
+              className="nb-press inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FFD6E4] px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
             >
               <InstagramIcon className="h-4 w-4" />
               Instagram
@@ -99,19 +99,19 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ type: 'spring', stiffness: 240, damping: 24, delay: 0.06 }}
-          className="lg-glass-strong flex scroll-mt-28 flex-col justify-between rounded-[28px] p-6 sm:p-8"
+          className="nb-shadow-lg flex scroll-mt-28 flex-col justify-between rounded-[26px] border-2 border-[#111111] bg-[#FFFDF7] p-6 sm:p-8"
         >
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-[#EDE9FE]/80 px-3.5 py-1 text-[11px] font-semibold text-[#7C3AED]">
-              <Heart className="h-3.5 w-3.5" strokeWidth={2.25} />
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFD6E4] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#111111]">
+              <Heart className="h-3.5 w-3.5" strokeWidth={2.5} />
               READY TO EXPLORE?
             </span>
 
-            <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+            <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
               Get Galaxy on Android.
             </h2>
 
-            <p className="mt-3 text-sm font-medium leading-relaxed text-[#334155] sm:text-base">
+            <p className="mt-3 text-sm font-medium leading-relaxed text-[#444444] sm:text-base">
               Download the latest verified APK release ({latest.version})
               directly, or fuel independent open-source development.
             </p>
@@ -123,9 +123,9 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
               <a
                 href={latest.downloadUrl}
                 onClick={() => notifyDownload(latest)}
-                className="nb-press lg-btn-primary inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-xs font-semibold sm:text-sm"
+                className="nb-press inline-flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-[#111111] bg-white px-5 py-3 font-display text-xs font-bold text-[#111111] sm:text-sm"
               >
-                <Download className="h-4 w-4" strokeWidth={2.25} />
+                <Download className="h-4 w-4" strokeWidth={2.5} />
                 Download App
               </a>
 
@@ -133,9 +133,9 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
                 href={COFFEE_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="nb-press inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/80 bg-[#FEF3C7]/85 px-5 py-3 font-display text-xs font-semibold text-[#92400E] backdrop-blur-md hover:bg-[#FEF3C7] sm:text-sm"
+                className="nb-press inline-flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-[#111111] bg-[#FDE047] px-5 py-3 font-display text-xs font-bold text-[#111111] sm:text-sm"
               >
-                <Coffee className="h-4 w-4" strokeWidth={2.25} />
+                <Coffee className="h-4 w-4" strokeWidth={2.5} />
                 Buy Me a Coffee
               </a>
             </div>
@@ -144,10 +144,8 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
             <button
               type="button"
               onClick={handleCopyUpi}
-              className={`nb-press flex w-full items-center justify-center gap-2 rounded-full border border-white/80 px-5 py-3 font-display text-xs font-semibold backdrop-blur-md transition-colors sm:text-sm ${
-                copied
-                  ? 'bg-[#D1FAE5]/85 text-[#065F46]'
-                  : 'bg-white/70 text-[#0F172A] hover:bg-white'
+              className={`nb-press flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#111111] px-5 py-3 font-display text-xs font-bold text-[#111111] sm:text-sm ${
+                copied ? 'bg-[#D7F9E9]' : 'bg-[#E5D9FF]'
               }`}
             >
               {copied ? (

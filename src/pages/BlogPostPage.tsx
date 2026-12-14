@@ -91,7 +91,7 @@ export function BlogPostPage({
   if (loading) {
     return (
       <main className="mx-auto w-full max-w-4xl px-4 pt-12 pb-16">
-        <div className="h-80 animate-pulse rounded-[28px] border-[1.5px] border-[#111111]/20 bg-white/70" />
+        <div className="h-80 animate-pulse rounded-[28px] border-2 border-[#111111]/20 bg-white/70" />
       </main>
     )
   }
@@ -99,17 +99,17 @@ export function BlogPostPage({
   if (notFound || !post) {
     return (
       <main className="mx-auto w-full max-w-3xl px-4 pt-12 pb-16 text-center">
-        <div className="lg-glass-strong rounded-[28px] p-10">
-          <h1 className="font-display text-3xl font-bold text-[#0F172A]">
+        <div className="rounded-[28px] border-2 border-[#111111] bg-white p-10">
+          <h1 className="font-display text-3xl font-bold text-[#111111]">
             Article Not Found
           </h1>
-          <p className="mt-2 text-sm text-[#475569]">
+          <p className="mt-2 text-sm text-[#444444]">
             That guide doesn&apos;t exist or may have moved.
           </p>
           <button
             type="button"
             onClick={() => onNavigate('/blog')}
-            className="nb-press lg-btn-primary mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-sm font-semibold"
+            className="nb-press mt-6 inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FFE566] px-6 py-3 font-display text-sm font-bold text-[#111111]"
           >
             <ArrowLeft className="h-4 w-4" /> Browse All Guides
           </button>
@@ -129,7 +129,7 @@ export function BlogPostPage({
       {/* Breadcrumbs */}
       <nav
         aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#475569]"
+        className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#555555]"
       >
         <a
           href="/"
@@ -137,7 +137,7 @@ export function BlogPostPage({
             e.preventDefault()
             onNavigate('/')
           }}
-          className="hover:text-[#0F172A]"
+          className="hover:text-[#111111]"
         >
           Home
         </a>
@@ -148,41 +148,41 @@ export function BlogPostPage({
             e.preventDefault()
             onNavigate('/blog')
           }}
-          className="hover:text-[#0F172A]"
+          className="hover:text-[#111111]"
         >
           Blog
         </a>
         <ChevronRight className="h-3.5 w-3.5" />
-        <span className="truncate text-[#0F172A]">{post.title}</span>
+        <span className="truncate text-[#111111]">{post.title}</span>
       </nav>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_270px]">
         {/* Main Article Card */}
-        <article className="lg-glass-strong min-w-0 rounded-[28px] p-6 sm:p-9">
+        <article className="nb-shadow-lg min-w-0 rounded-[28px] border-2 border-[#111111] bg-[#FFFDF7] p-6 sm:p-9">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-white/80 bg-[#E0E7FF]/80 px-3 py-1 text-xs font-semibold text-[#3B82F6]">
+            <span className="rounded-full border-2 border-[#111111] bg-[#E5D9FF] px-3 py-1 text-xs font-bold text-[#111111]">
               {post.category}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#475569]">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555]">
               <Clock className="h-3.5 w-3.5" /> {post.readingTime} min read
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#475569]">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555]">
               <Calendar className="h-3.5 w-3.5" /> Updated {post.updatedAt}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#475569]">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#555555]">
               <User className="h-3.5 w-3.5" /> {post.author}
             </span>
           </div>
 
-          <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-[#0F172A] sm:text-4xl">
+          <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-[#111111] sm:text-4xl">
             {post.title}
           </h1>
 
-          <p className="mt-3 text-base font-medium leading-relaxed text-[#334155]">
+          <p className="mt-3 text-base font-medium leading-relaxed text-[#444444]">
             {post.description}
           </p>
 
-          <hr className="my-6 border-t border-white/60" />
+          <hr className="my-6 border-t-[1.5px] border-[#111111]/15" />
 
           {/* Compiled MDX Content */}
           <div
@@ -193,11 +193,11 @@ export function BlogPostPage({
 
           {/* Tags */}
           {post.tags.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-2 border-t border-white/60 pt-5">
+            <div className="mt-8 flex flex-wrap gap-2 border-t-[1.5px] border-[#111111]/15 pt-5">
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-white/80 bg-white/75 px-3 py-1 text-xs font-semibold text-[#334155]"
+                  className="rounded-full border-2 border-[#111111] bg-white px-3 py-1 text-xs font-bold text-[#111111]"
                 >
                   #{tag}
                 </span>
@@ -206,21 +206,21 @@ export function BlogPostPage({
           )}
 
           {/* Download Galaxy CTA */}
-          <div className="lg-glass mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl p-5 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[22px] border-2 border-[#111111] bg-[#FFE566] p-5 sm:flex-row sm:items-center">
             <div>
-              <p className="font-display text-lg font-bold text-[#0F172A]">
+              <p className="font-display text-lg font-bold text-[#111111]">
                 Try Galaxy on Android ({latest.version})
               </p>
-              <p className="text-xs font-medium text-[#475569]">
+              <p className="text-xs font-medium text-[#222222]">
                 Free, ad-free, open-source gallery with local AI search &amp; vault.
               </p>
             </div>
             <a
               href={latest.downloadUrl}
               onClick={() => notifyDownload(latest)}
-              className="nb-press lg-btn-primary inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs font-semibold"
+              className="nb-press inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-[#111111] bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111]"
             >
-              <Download className="h-4 w-4" strokeWidth={2.25} />
+              <Download className="h-4 w-4" strokeWidth={2.5} />
               Download APK
             </a>
           </div>
@@ -234,17 +234,17 @@ export function BlogPostPage({
               e.preventDefault()
               onNavigate('/blog')
             }}
-            className="nb-press lg-btn-glass flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 font-display text-xs font-semibold"
+            className="nb-press flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#111111] bg-white px-4 py-2.5 font-display text-xs font-bold text-[#111111]"
           >
             <ArrowLeft className="h-4 w-4" /> All Blog Guides
           </a>
 
           {post.toc.length > 0 && (
-            <div className="lg-glass-strong rounded-3xl p-5">
-              <div className="flex items-center gap-2 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+            <div className="nb-shadow rounded-[22px] border-2 border-[#111111] bg-white p-5">
+              <div className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wide text-[#111111]">
                 <List className="h-4 w-4" /> On This Page
               </div>
-              <ul className="mt-3 space-y-1.5 text-xs font-medium text-[#475569]">
+              <ul className="mt-3 space-y-2 text-xs font-medium text-[#444444]">
                 {post.toc.map((item) => (
                   <li
                     key={item.id}
@@ -252,7 +252,7 @@ export function BlogPostPage({
                   >
                     <a
                       href={`#${item.id}`}
-                      className="block rounded-xl px-2.5 py-1.5 transition-colors hover:bg-white/80 hover:text-[#2563EB]"
+                      className="block rounded-lg px-2 py-1 hover:bg-[#FFF3B0] hover:text-[#111111]"
                     >
                       {item.text}
                     </a>
@@ -267,7 +267,7 @@ export function BlogPostPage({
       {/* Related Guides */}
       {post.related.length > 0 && (
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-bold text-[#0F172A]">
+          <h2 className="font-display text-2xl font-bold text-[#111111]">
             Related Guides
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -280,19 +280,19 @@ export function BlogPostPage({
                   e.preventDefault()
                   onNavigate(`/blog/${rel.slug}`)
                 }}
-                className="lg-glass-strong nb-card-lift flex flex-col justify-between rounded-3xl p-4 text-left"
+                className="nb-card-lift flex flex-col justify-between rounded-[20px] border-2 border-[#111111] bg-white p-4 text-left"
               >
                 <div>
-                  <span className="rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-2.5 py-0.5 text-[10px] font-semibold text-[#0369A1]">
+                  <span className="rounded-full border-2 border-[#111111] bg-[#D6EEFF] px-2.5 py-0.5 text-[10px] font-bold">
                     {rel.category}
                   </span>
-                  <h3 className="mt-2.5 font-display text-sm font-bold leading-snug text-[#0F172A]">
+                  <h3 className="mt-2.5 font-display text-sm font-bold leading-snug text-[#111111]">
                     {rel.title}
                   </h3>
                 </div>
-                <div className="mt-3 flex items-center justify-between text-[11px] font-semibold text-[#475569]">
+                <div className="mt-3 flex items-center justify-between text-[11px] font-bold text-[#444444]">
                   <span>{rel.readingTime} min</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#2563EB]" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#111111]" />
                 </div>
               </a>
             ))}

@@ -228,11 +228,11 @@ function GalaxyAppShell() {
                 key="not-found"
                 className="mx-auto w-full max-w-3xl px-4 pt-14 pb-16 text-center"
               >
-                <div className="lg-glass-strong rounded-[28px] p-8 sm:p-10">
-                  <h1 className="font-display text-3xl font-bold text-[#0F172A] sm:text-4xl">
+                <div className="rounded-[28px] border-[1.5px] border-[#111111] bg-[#FFFDF7] p-8 sm:p-10">
+                  <h1 className="font-display text-3xl font-bold text-[#111111] sm:text-4xl">
                     Page Not Found
                   </h1>
-                  <p className="mt-2 text-sm font-medium text-[#334155] sm:text-base">
+                  <p className="mt-2 text-sm font-medium text-[#444444] sm:text-base">
                     That page does not exist or may have moved.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -242,7 +242,7 @@ function GalaxyAppShell() {
                         e.preventDefault()
                         navigate('/')
                       }}
-                      className="nb-press lg-btn-primary rounded-full px-6 py-3 font-display text-sm font-semibold"
+                      className="nb-press rounded-full border-[1.5px] border-[#111111] bg-[#FFE566] px-6 py-3 font-display text-sm font-bold text-[#111111]"
                     >
                       Go to Home
                     </a>
@@ -252,7 +252,7 @@ function GalaxyAppShell() {
                         e.preventDefault()
                         navigate('/blog')
                       }}
-                      className="nb-press lg-glass rounded-full px-6 py-3 font-display text-sm font-semibold text-[#0F172A] hover:bg-white"
+                      className="nb-press rounded-full border-[1.5px] border-[#111111] bg-white px-6 py-3 font-display text-sm font-bold text-[#111111]"
                     >
                       Browse Blog
                     </a>
