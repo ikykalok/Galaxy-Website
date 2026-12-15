@@ -16,7 +16,6 @@ import {
   PixelHeartIcon,
   PixelNotebookIcon,
   PixelPackageIcon,
-  PixelPhoneIcon,
   PixelShieldIcon,
   PixelSparkleIcon,
 } from './PixelIcons'
@@ -53,14 +52,6 @@ export function Hero({
       icon: <PixelPackageIcon className="h-11 w-11 sm:h-12 sm:w-12" />,
       href: latest.downloadUrl,
       onClick: () => notifyDownload(latest),
-    },
-    {
-      id: 'demo',
-      label: 'LIVE DEMO',
-      subtitle: 'Virtual Galaxy Phone',
-      icon: <PixelPhoneIcon className="h-11 w-11 sm:h-12 sm:w-12" />,
-      href: '#live-demo',
-      onClick: () => onNavigate('/', '#live-demo'),
     },
     {
       id: 'features',
@@ -134,9 +125,9 @@ export function Hero({
         <div className="os-titlebar flex items-center justify-between px-3.5 py-2 sm:px-5">
           <div className="flex items-center gap-2.5">
             <img
-              src="/galaxy-logo.png"
-              alt="Galaxy App Icon"
-              className="pixelated h-5 w-5 border border-[#1E1410] bg-white object-contain"
+              src="/images/galaxy-logo-transparent.png"
+              alt="Galaxy App Logo"
+              className="h-6 w-6 object-contain"
             />
             <span className="font-pixel text-[11px] uppercase tracking-[0.06em] text-[#1E1410] sm:text-[12px]">
               GALAXY_DESKTOP.EXE — ANDROID GALLERY
@@ -193,14 +184,14 @@ export function Hero({
                   </a>
 
                   <a
-                    href="#live-demo"
+                    href="#features"
                     onClick={(e) => {
                       e.preventDefault()
-                      onNavigate('/', '#live-demo')
+                      onNavigate('/', '#features')
                     }}
                     className="os-btn inline-flex items-center gap-2 px-4 py-2.5"
                   >
-                    <span>TRY LIVE DEMO</span>
+                    <span>EXPLORE FEATURES</span>
                     <ArrowDown className="h-4 w-4" strokeWidth={2.5} />
                   </a>
 
@@ -216,8 +207,8 @@ export function Hero({
                 </div>
               </div>
 
-              {/* Interactive Pixel Desktop Icon Grid */}
-              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:gap-4">
+              {/* Interactive Pixel Desktop Icon Grid (4-col balanced 8-icon grid) */}
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
                 {desktopIcons.map((item) => {
                   const isSelected = selectedIcon === item.id
                   return (
@@ -294,7 +285,7 @@ export function Hero({
                       <p className="font-mono-os text-[12px] leading-[18px] text-[#1E1410]">
                         {companionMood === 'happy'
                           ? 'Welcome to Galaxy OS! 100% offline Android gallery — zero ads, zero tracking, instant on-device AI search.'
-                          : 'Tip: Scroll down to test the interactive Virtual Galaxy Phone or click BLOG to read 320+ Android media guides.'}
+                          : 'Tip: Click BLOG to read 320+ Android media guides, or explore all 18 built-in Galaxy features below.'}
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-2">
                         <button
@@ -334,18 +325,18 @@ export function Hero({
               )}
             </div>
 
-            {/* Right: Custom Pixel-Art Character Portrait Anchor */}
+            {/* Right: Sharp Transparent Character Portrait Anchor */}
             <div className="relative flex flex-col items-center justify-end lg:col-span-4">
               <div className="relative flex flex-col items-center">
                 <img
-                  src="/images/character-pixel.png"
+                  src="/images/alok-character-transparent.png"
                   alt="Alok — Creator of Galaxy Android Gallery"
-                  width={340}
-                  height={340}
-                  className="pixelated pointer-events-none relative z-10 h-56 w-auto select-none object-contain drop-shadow-[4px_4px_0px_rgba(30,20,16,0.35)] sm:h-64 lg:h-80"
+                  width={360}
+                  height={357}
+                  className="pointer-events-none relative z-10 h-60 w-auto select-none object-contain drop-shadow-[0_8px_16px_rgba(30,20,16,0.22)] sm:h-72 lg:h-84"
                 />
                 <div className="mt-2 border-2 border-[#1E1410] bg-[#FFFBF2] px-3 py-1 font-pixel text-[10px] text-[#1E1410] shadow-[2px_2px_0px_#1E1410]">
-                  ALOK • GALAXY CREATOR
+                  ALOK · GALAXY CREATOR
                 </div>
               </div>
             </div>

@@ -11,12 +11,12 @@ export function Footer({
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="flex items-center gap-3">
             <img
-              src="/galaxy-logo.png"
+              src="/images/galaxy-logo-transparent.png"
               alt="Galaxy Android Gallery logo"
-              width={28}
-              height={28}
+              width={32}
+              height={32}
               loading="lazy"
-              className="pixelated h-7 w-7 border-2 border-[#1E1410] bg-white object-contain"
+              className="h-8 w-8 object-contain"
             />
             <p className="font-mono text-[11px] font-bold text-[#1E1410]">
               © 2026 GALAXY OS • OPEN-SOURCE UNDER APACHE-2.0

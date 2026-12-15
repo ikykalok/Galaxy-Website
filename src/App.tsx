@@ -9,11 +9,6 @@ import { SunsetPixelSky } from './components/SunsetPixelSky'
 import { applyPageSeo } from './lib/seo'
 import { getHomeSchemaGraph, getSimplePageSchemaGraph } from './lib/schemas'
 
-const VirtualGalaxyPhone = lazy(() =>
-  import('./components/VirtualGalaxyPhone').then((m) => ({
-    default: m.VirtualGalaxyPhone,
-  }))
-)
 const FeaturesGrid = lazy(() =>
   import('./components/FeaturesGrid').then((m) => ({ default: m.FeaturesGrid }))
 )
@@ -179,10 +174,6 @@ function GalaxyAppShell() {
                 className="mx-auto w-full max-w-6xl space-y-10 px-3 pt-6 pb-8 sm:px-4 lg:space-y-12 lg:pt-8"
               >
                 <Hero latest={latest} onNavigate={navigate} />
-
-                <Suspense fallback={<SectionSkeleton height="h-[680px]" />}>
-                  <VirtualGalaxyPhone latest={latest} />
-                </Suspense>
 
                 <Suspense fallback={<SectionSkeleton height="h-80" />}>
                   <FeaturesGrid latest={latest} />

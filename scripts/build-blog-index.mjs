@@ -578,7 +578,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
 - **Developer**: Alok (https://github.com/ikykalok)
 
 ## Core Pages
-- [Home & Live Virtual App Demo](${SITE_URL}/): Overview, interactive browser phone demo, 18 core features, FAQ, and direct APK download.
+- [Home](${SITE_URL}/): Overview, 18 core features, FAQ, and direct APK download.
 - [Releases & Changelog](${SITE_URL}/releases): Live-synced APK versions, release notes, file sizes, and direct download links from GitHub Releases.
 - [Galaxy Blog (${allPosts.length} Guides)](${SITE_URL}/blog): Practical guides on Android photo management, on-device AI search, RAW/HEIC formats, privacy, and editing.
 - [Privacy Policy](${SITE_URL}/privacy): 100% local media policy, Android permissions explained, and zero-tracking guarantee.

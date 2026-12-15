@@ -54,7 +54,6 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
 
   const navItems: { label: string; path: RoutePath; hash?: string }[] = [
     { label: 'HOME', path: '/', hash: '#top' },
-    { label: 'DEMO', path: '/', hash: '#live-demo' },
     { label: 'FEATURES', path: '/', hash: '#features' },
     { label: 'FAQ', path: '/', hash: '#faq' },
     { label: 'BLOG', path: '/blog' },
@@ -88,11 +87,11 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
               className="flex shrink-0 items-center gap-2 focus:outline-none"
             >
               <img
-                src="/images/avatar-pixel.png"
-                alt="Alok Pixel Avatar"
+                src="/images/alok-profile-full.jpg"
+                alt="Alok Profile Avatar"
                 width={32}
                 height={32}
-                className="pixelated h-8 w-8 border-2 border-[#1E1410] bg-[#F4A582] object-cover"
+                className="h-8 w-8 border-2 border-[#1E1410] object-cover object-center"
               />
               <span className="font-pixel text-[13px] tracking-[0.04em] text-[#1E1410] sm:text-[14px]">
                 GALAXY OS

@@ -44,11 +44,11 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
             <div>
               <div className="flex items-center gap-3">
                 <img
-                  src="/images/avatar-pixel.png"
-                  alt="Alok Pixel Portrait"
-                  width={44}
-                  height={44}
-                  className="pixelated h-11 w-11 border-2 border-[#1E1410] bg-[#F4A582] object-cover"
+                  src="/images/alok-profile-full.jpg"
+                  alt="Alok Profile Portrait"
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 border-2 border-[#1E1410] object-cover object-center"
                 />
                 <span className="border border-[#1E1410] bg-[#6E1D2B] px-2.5 py-1 font-pixel text-[10px] uppercase tracking-[0.05em] text-[#FFFBF2]">
                   BUILT BY A STUDENT

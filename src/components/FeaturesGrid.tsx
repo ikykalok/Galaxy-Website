@@ -157,12 +157,12 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-2 border-[#1E1410] bg-[#FFFBF2] p-5 text-center shadow-[3px_3px_0px_#1E1410] sm:flex-row sm:p-6 sm:text-left">
           <div className="flex items-center gap-4">
             <img
-              src="/galaxy-logo.png"
+              src="/images/galaxy-logo-transparent.png"
               alt="Galaxy logo"
-              width={48}
-              height={48}
+              width={52}
+              height={52}
               loading="lazy"
-              className="pixelated hidden h-12 w-12 shrink-0 border-2 border-[#1E1410] bg-white object-contain p-1 sm:block"
+              className="hidden h-13 w-13 shrink-0 object-contain sm:block"
             />
             <div>
               <p className="font-pixel text-[16px] uppercase leading-[22px] text-[#1E1410] sm:text-[20px]">
