@@ -137,7 +137,7 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
                 type="button"
                 onClick={handleCopyUpi}
                 className={`retro-btn-secondary flex h-11 w-full items-center justify-center gap-2 px-5 font-mono text-[12px] ${
-                  copied ? 'bg-[#f4aa00] text-[#1b150d]' : 'bg-[#f1eadc]'
+                  copied ? 'bg-[#f8f4eb] text-[#1b150d]' : 'bg-[#f1eadc]'
                 }`}
               >
                 {copied ? (

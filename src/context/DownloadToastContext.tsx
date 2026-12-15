@@ -59,7 +59,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-            className="retro-plate fixed bottom-5 right-5 z-50 max-w-sm bg-[#f4aa00] p-4"
+            className="retro-plate fixed bottom-5 right-5 z-50 max-w-sm bg-[#f8f4eb] p-4"
           >
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#1b150d] bg-[#d8202a] text-white">

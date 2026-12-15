@@ -237,7 +237,7 @@ export function VirtualGalaxyPhone({
       <motion.div
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        className="retro-plate pointer-events-none absolute -left-4 top-14 z-20 hidden bg-[#f4aa00] px-3 py-1.5 font-mono text-[11px] font-bold text-[#1b150d] xl:flex xl:items-center xl:gap-1.5"
+        className="retro-plate pointer-events-none absolute -left-4 top-14 z-20 hidden bg-[#f8f4eb] px-3 py-1.5 font-mono text-[11px] font-bold text-[#1b150d] xl:flex xl:items-center xl:gap-1.5"
       >
         <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
         TAP ANY PHOTO TO ZOOM &amp; EDIT
@@ -266,7 +266,7 @@ export function VirtualGalaxyPhone({
         initial={{ opacity: 0, y: 20, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.3, delay: 0.1 }}
-        className="relative mx-auto w-full max-w-[360px] rounded-[38px] border-2 border-[#1b150d] bg-[#1b150d] p-2.5 shadow-[6px_6px_0px_#1b150d] sm:max-w-[380px]"
+        className="relative mx-auto w-full max-w-[360px] rounded-[38px] border-2 border-[#1b150d] bg-[#1b150d] p-2.5 sm:max-w-[380px]"
       >
         {/* Inner Phone Screen */}
         <div

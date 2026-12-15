@@ -218,7 +218,7 @@ export function BlogIndexPage({
                   }}
                   className={`px-3 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] transition-colors ${
                     active
-                      ? 'border-2 border-[#1b150d] bg-[#d8202a] text-white shadow-[2px_2px_0px_#1b150d]'
+                      ? 'border-2 border-[#1b150d] bg-[#d8202a] text-white'
                       : 'border border-[#1b150d] bg-white text-[#1b150d] hover:bg-[#1b150d] hover:text-white'
                   }`}
                 >
@@ -249,7 +249,7 @@ export function BlogIndexPage({
                   e.preventDefault()
                   onNavigate(`/blog/${post.slug}`)
                 }}
-                className="retro-plate flex flex-col justify-between bg-[#f4aa00] p-5 text-left transition-transform hover:-translate-y-0.5"
+                className="retro-plate flex flex-col justify-between bg-[#f8f4eb] p-5 text-left transition-colors hover:bg-white"
               >
                 <div>
                   <span className="inline-block bg-[#d8202a] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.04em] text-white">
@@ -383,7 +383,7 @@ export function BlogIndexPage({
                     }}
                     className={`h-10 min-w-[40px] border-2 border-[#1b150d] px-3 font-mono text-xs font-bold ${
                       p === safePage
-                        ? 'bg-[#d8202a] text-white shadow-[2px_2px_0px_#1b150d]'
+                        ? 'bg-[#d8202a] text-white'
                         : 'bg-white text-[#1b150d] hover:bg-[#1b150d] hover:text-white'
                     }`}
                   >

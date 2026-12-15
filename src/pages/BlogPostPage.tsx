@@ -210,7 +210,7 @@ export function BlogPostPage({
           )}
 
           {/* Download Galaxy CTA */}
-          <div className="retro-plate mt-8 flex flex-col items-start justify-between gap-4 bg-[#f4aa00] p-5 sm:flex-row sm:items-center">
+          <div className="retro-plate mt-8 flex flex-col items-start justify-between gap-4 bg-[#f8f4eb] p-5 sm:flex-row sm:items-center">
             <div>
               <p className="font-display text-[22px] uppercase text-[#1b150d]">
                 TRY GALAXY ON ANDROID ({latest.version})

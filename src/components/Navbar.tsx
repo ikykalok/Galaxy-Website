@@ -63,28 +63,6 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
         className="fixed left-0 right-0 top-0 z-50 h-1 origin-left bg-[#d8202a]"
       />
 
-      {/* Editorial Announcement / Release Banner */}
-      <div className="border-b-2 border-[#1b150d] bg-[#f4aa00] px-4 py-1.5 text-center text-[#1b150d]">
-        <a
-          href="/releases"
-          onClick={(e) => {
-            e.preventDefault()
-            handleLink('/releases')
-          }}
-          className="inline-flex flex-wrap items-center justify-center gap-2 text-[13px] font-bold tracking-wide hover:underline"
-        >
-          <span className="bg-[#1b150d] px-1.5 py-0.5 font-mono text-[11px] font-normal uppercase text-[#ffffff]">
-            {latest.version}
-          </span>
-          <span>
-            GALAXY ANDROID GALLERY — OPEN-SOURCE, AD-FREE &amp; ON-DEVICE AI
-          </span>
-          <span className="font-mono text-[11px] underline underline-offset-2">
-            VIEW RELEASES →
-          </span>
-        </a>
-      </div>
-
       <header
         className={`sticky top-0 z-40 w-full border-b-2 border-[#1b150d] bg-[#f1eadc] transition-all duration-150 ${
           scrolled ? 'py-2.5' : 'py-3.5'

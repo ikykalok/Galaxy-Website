@@ -71,7 +71,7 @@ export function ReleasesPage({
               key={`${rel.version}-${idx}`}
               className={`p-5 ${
                 idx === 0
-                  ? 'border-2 border-[#1b150d] bg-white shadow-[4px_4px_0px_#1b150d]'
+                  ? 'border-2 border-[#1b150d] bg-white'
                   : 'retro-card'
               }`}
             >

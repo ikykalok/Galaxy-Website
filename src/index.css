@@ -12,7 +12,7 @@
     --color-background: #f1eadc;
     --color-text: #1b150d;
     --color-error: #d8202a;
-    --color-banner: #f4aa00;
+    --color-banner: #f8f4eb;
 
     --font-display: 'Anton', Impact, system-ui, sans-serif;
     --font-sans: 'Zen Kaku Gothic New', system-ui, -apple-system, sans-serif;
@@ -66,21 +66,18 @@
   letter-spacing: 0.17px;
   border: 2px solid #1b150d;
   border-radius: 0px;
-  box-shadow: 4px 4px 0px #1b150d;
-  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 120ms ease;
+  box-shadow: none;
+  transition: background-color 140ms ease, opacity 140ms ease;
 }
 
 .retro-btn-primary:hover {
   background-color: #b91922;
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px #1b150d;
+  box-shadow: none;
 }
 
 .retro-btn-primary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #1b150d;
+  opacity: 0.9;
+  box-shadow: none;
 }
 
 .retro-btn-secondary {
@@ -92,27 +89,23 @@
   letter-spacing: 0.17px;
   border: 2px solid #1b150d;
   border-radius: 0px;
-  box-shadow: 4px 4px 0px #1b150d;
-  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 120ms ease,
-    color 120ms ease;
+  box-shadow: none;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
 }
 
 .retro-btn-secondary:hover {
   background-color: #1b150d;
   color: #ffffff;
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px #d8202a;
+  box-shadow: none;
 }
 
 .retro-btn-secondary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #1b150d;
+  opacity: 0.9;
+  box-shadow: none;
 }
 
 .retro-btn-amber {
-  background-color: #f4aa00;
+  background-color: #f8f4eb;
   color: #1b150d;
   font-family: var(--font-display);
   font-size: 17px;
@@ -120,27 +113,24 @@
   letter-spacing: 0.17px;
   border: 2px solid #1b150d;
   border-radius: 0px;
-  box-shadow: 4px 4px 0px #1b150d;
-  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 120ms ease;
+  box-shadow: none;
+  transition: background-color 140ms ease, opacity 140ms ease;
 }
 
 .retro-btn-amber:hover {
-  background-color: #e09c00;
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px #1b150d;
+  background-color: #eae2d0;
+  box-shadow: none;
 }
 
 .retro-btn-amber:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #1b150d;
+  opacity: 0.9;
+  box-shadow: none;
 }
 
 .retro-plate {
   border: 2px solid #1b150d;
   border-radius: 0px;
-  box-shadow: 4px 4px 0px #1b150d;
+  box-shadow: none;
 }
 
 .retro-card {

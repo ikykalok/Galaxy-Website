@@ -50,7 +50,7 @@ export function FaqAccordion() {
                 }}
                 className={`overflow-hidden rounded-[8px] transition-all duration-150 ${
                   isOpen
-                    ? 'border-2 border-[#1b150d] bg-white shadow-[4px_4px_0px_#1b150d]'
+                    ? 'border-2 border-[#1b150d] bg-white'
                     : 'border border-[#1b150d] bg-[#f1eadc] hover:bg-white'
                 }`}
               >

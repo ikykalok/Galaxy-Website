@@ -99,7 +99,7 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-2 text-[13px] font-bold uppercase tracking-wide transition-colors ${
                   active
-                    ? 'border-2 border-[#1b150d] bg-[#d8202a] text-white shadow-[3px_3px_0px_#1b150d]'
+                    ? 'border-2 border-[#1b150d] bg-[#d8202a] text-white'
                     : 'border border-[#1b150d] bg-transparent text-[#1b150d] hover:bg-[#1b150d] hover:text-white'
                 }`}
               >
@@ -161,7 +161,7 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.2 }}
-          className="retro-plate mt-12 flex flex-col items-center justify-between gap-5 bg-[#f4aa00] p-6 text-center sm:flex-row sm:p-8 sm:text-left"
+          className="retro-plate mt-12 flex flex-col items-center justify-between gap-5 bg-[#f8f4eb] p-6 text-center sm:flex-row sm:p-8 sm:text-left"
         >
           <div className="flex items-center gap-4">
             <img
