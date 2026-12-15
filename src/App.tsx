@@ -42,9 +42,9 @@ const BlogPostPage = lazy(() =>
 
 function SectionSkeleton({ height = 'h-64' }: { height?: string }) {
   return (
-    <div className="mx-auto mt-10 w-full max-w-5xl px-4">
+    <div className="mx-auto mt-10 w-full max-w-6xl px-4">
       <div
-        className={`${height} w-full animate-pulse rounded-[28px] border-[1.5px] border-[#111111]/15 bg-white/60`}
+        className={`${height} w-full animate-pulse border border-[#1b150d]/25 bg-[#f1eadc]`}
       />
     </div>
   )
@@ -156,7 +156,7 @@ function GalaxyAppShell() {
   )
 
   return (
-    <div className="nb-dot-bg min-h-screen flex flex-col justify-between">
+    <div className="retro-canvas min-h-screen flex flex-col justify-between">
       <div>
         <Navbar
           currentPath={currentPath}
@@ -174,13 +174,19 @@ function GalaxyAppShell() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.16 }}
               >
-                <Hero
-                  latest={latest}
-                  onOpenReleases={() => navigate('/releases')}
-                />
-                <Suspense fallback={<SectionSkeleton height="h-[680px]" />}>
-                  <VirtualGalaxyPhone latest={latest} />
-                </Suspense>
+                <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-4 pt-8 pb-12 lg:grid-cols-12 lg:gap-8 lg:pt-12 lg:pb-16">
+                  <div className="lg:col-span-7">
+                    <Hero
+                      latest={latest}
+                      onOpenReleases={() => navigate('/releases')}
+                    />
+                  </div>
+                  <div className="lg:col-span-5">
+                    <Suspense fallback={<SectionSkeleton height="h-[680px]" />}>
+                      <VirtualGalaxyPhone latest={latest} />
+                    </Suspense>
+                  </div>
+                </div>
                 <Suspense fallback={<SectionSkeleton height="h-80" />}>
                   <FeaturesGrid latest={latest} />
                 </Suspense>
@@ -228,23 +234,23 @@ function GalaxyAppShell() {
                 key="not-found"
                 className="mx-auto w-full max-w-3xl px-4 pt-14 pb-16 text-center"
               >
-                <div className="rounded-3xl border border-[#111111]/10 bg-[#FFFDF9] p-8 sm:p-10">
-                  <h1 className="font-display text-3xl font-bold text-[#111111] sm:text-4xl">
-                    Page Not Found
+                <div className="retro-plate bg-[#f1eadc] p-8 sm:p-10">
+                  <h1 className="font-display text-4xl uppercase text-[#1b150d] sm:text-5xl">
+                    PAGE NOT FOUND
                   </h1>
-                  <p className="mt-2 text-sm font-medium text-[#4B5563] sm:text-base">
+                  <p className="mt-3 text-[15px] leading-[25.5px] text-[#1b150d]">
                     That page does not exist or may have moved.
                   </p>
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
                     <a
                       href="/"
                       onClick={(e) => {
                         e.preventDefault()
                         navigate('/')
                       }}
-                      className="soft-pill rounded-full border border-[#111111]/12 bg-[#EDE9FE] px-6 py-3 font-display text-sm font-bold text-[#111111]"
+                      className="retro-btn-primary inline-flex h-11 items-center px-6"
                     >
-                      Go to Home
+                      GO TO HOME
                     </a>
                     <a
                       href="/blog"
@@ -252,9 +258,9 @@ function GalaxyAppShell() {
                         e.preventDefault()
                         navigate('/blog')
                       }}
-                      className="soft-pill rounded-full border border-[#111111]/12 bg-white px-6 py-3 font-display text-sm font-bold text-[#111111]"
+                      className="retro-btn-secondary inline-flex h-11 items-center px-6"
                     >
-                      Browse Blog
+                      BROWSE BLOG
                     </a>
                   </div>
                 </div>

@@ -1,19 +1,13 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import {
-  Check,
-  Coffee,
-  Copy,
-  Download,
-  Heart,
-  Sparkles,
-} from 'lucide-react'
+import { Check, Coffee, Copy, Download } from 'lucide-react'
 import { GITHUB_REPO_URL, type ReleaseInfo } from '../hooks/useLatestRelease'
 import { useAppToast } from '../context/DownloadToastContext'
 import { GitHubIcon, InstagramIcon } from './BrandIcons'
 
 const UPI_ID = '7014180967@fam'
-const INSTAGRAM_URL = 'https://www.instagram.com/ikyk.alok?fqnt=aW5xdm51YTF4Yjh3'
+const INSTAGRAM_URL =
+  'https://www.instagram.com/ikyk.alok?fqnt=aW5xdm51YTF4Yjh3'
 const COFFEE_URL = 'https://buymeacoffee.com/ikyk'
 
 export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
@@ -24,7 +18,6 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
     try {
       await navigator.clipboard.writeText(UPI_ID)
     } catch {
-      // Fallback for restricted clipboard environments
       const el = document.createElement('textarea')
       el.value = UPI_ID
       document.body.appendChild(el)
@@ -40,128 +33,128 @@ export function AboutSupportSection({ latest }: { latest: ReleaseInfo }) {
   return (
     <section
       id="about"
-      className="mx-auto mt-20 w-full max-w-6xl scroll-mt-28 px-4 sm:mt-24"
+      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 pt-12 lg:pt-[88px]"
     >
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Left Card — About Developer */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-          className="soft-card flex flex-col justify-between rounded-3xl border border-[#111111]/10 bg-[#FFFDF9] p-6 sm:p-8"
-        >
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/12 bg-[#EDE9FE] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#111111]">
-              <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />
-              BUILT BY A STUDENT
-            </span>
+      <div className="border-t-2 border-[#1b150d] pt-12 lg:pt-[88px]">
+        <div className="grid grid-cols-1 gap-[22px] lg:grid-cols-2">
+          {/* Left Panel — About Developer */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.2 }}
+            className="retro-plate flex flex-col justify-between bg-[#f1eadc] p-6 sm:p-8"
+          >
+            <div>
+              <span className="inline-block bg-[#d8202a] px-2.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] text-white">
+                BUILT BY A STUDENT
+              </span>
 
-            <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
-              Hi, I&apos;m Alok.
-            </h2>
+              <h2 className="mt-5 font-display text-[32px] uppercase leading-[38px] tracking-[0.32px] text-[#1b150d] sm:text-[38px] sm:leading-[46px] sm:tracking-[0.38px]">
+                HI, I&apos;M ALOK.
+              </h2>
 
-            <p className="mt-3 text-sm font-medium leading-relaxed text-[#4B5563] sm:text-base">
-              I&apos;m a student and independent developer who built Galaxy for a
-              clean, ad-free photo and video gallery on Android. It combines
-              thoughtful Material 3 design, fast performance, and open
-              development without corporate clutter.
-            </p>
-          </div>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href={GITHUB_REPO_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="soft-pill inline-flex items-center gap-2 rounded-full border border-[#111111]/12 bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              GitHub
-            </a>
-
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="soft-pill inline-flex items-center gap-2 rounded-full border border-[#111111]/12 bg-[#FCE7F3] px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
-            >
-              <InstagramIcon className="h-4 w-4" />
-              Instagram
-            </a>
-          </div>
-        </motion.div>
-
-        {/* Right Card — Download & Support */}
-        <motion.div
-          id="support"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ type: 'spring', stiffness: 240, damping: 24, delay: 0.06 }}
-          className="soft-card flex scroll-mt-28 flex-col justify-between rounded-3xl border border-[#111111]/10 bg-[#FFFDF9] p-6 sm:p-8"
-        >
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/12 bg-[#FCE7F3] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#111111]">
-              <Heart className="h-3.5 w-3.5" strokeWidth={2} />
-              READY TO EXPLORE?
-            </span>
-
-            <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
-              Get Galaxy on Android.
-            </h2>
-
-            <p className="mt-3 text-sm font-medium leading-relaxed text-[#4B5563] sm:text-base">
-              Download the latest verified APK release ({latest.version})
-              directly, or fuel independent open-source development.
-            </p>
-          </div>
-
-          <div className="mt-7 space-y-3">
-            {/* Button Row 1 */}
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={latest.downloadUrl}
-                onClick={() => notifyDownload(latest)}
-                className="soft-pill inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#111111]/12 bg-white px-5 py-3 font-display text-xs font-bold text-[#111111] sm:text-sm"
-              >
-                <Download className="h-4 w-4" strokeWidth={2.2} />
-                Download App
-              </a>
-
-              <a
-                href={COFFEE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="soft-pill inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#111111]/12 bg-[#FEF9C3] px-5 py-3 font-display text-xs font-bold text-[#111111] sm:text-sm"
-              >
-                <Coffee className="h-4 w-4" strokeWidth={2.2} />
-                Buy Me a Coffee
-              </a>
+              <p className="mt-3 text-[15px] leading-[25.5px] text-[#1b150d]">
+                I&apos;m a student and independent developer who built Galaxy
+                for a clean, ad-free photo and video gallery on Android. It
+                combines thoughtful Material 3 design, fast performance, and
+                open development without corporate clutter.
+              </p>
             </div>
 
-            {/* Button Row 2 — One-Click UPI Copy */}
-            <button
-              type="button"
-              onClick={handleCopyUpi}
-              className={`soft-pill flex w-full items-center justify-center gap-2 rounded-full border border-[#111111]/12 px-5 py-3 font-display text-xs font-bold text-[#111111] sm:text-sm ${
-                copied ? 'bg-[#DCFCE7]' : 'bg-[#EDE9FE]'
-              }`}
-            >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4" strokeWidth={2.75} />
-                  Copied UPI ID! ({UPI_ID})
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4" strokeWidth={2.4} />
-                  Support ({UPI_ID})
-                </>
-              )}
-            </button>
-          </div>
-        </motion.div>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="retro-btn-secondary inline-flex h-11 items-center gap-2 bg-white px-5"
+              >
+                <GitHubIcon className="h-4 w-4" />
+                <span>GITHUB</span>
+              </a>
+
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="retro-btn-secondary inline-flex h-11 items-center gap-2 bg-white px-5"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                <span>INSTAGRAM</span>
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right Panel — Download & Support */}
+          <motion.div
+            id="support"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.2, delay: 0.05 }}
+            className="retro-plate flex scroll-mt-24 flex-col justify-between bg-white p-6 sm:p-8"
+          >
+            <div>
+              <span className="inline-block bg-[#d8202a] px-2.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] text-white">
+                READY TO EXPLORE?
+              </span>
+
+              <h2 className="mt-5 font-display text-[32px] uppercase leading-[38px] tracking-[0.32px] text-[#1b150d] sm:text-[38px] sm:leading-[46px] sm:tracking-[0.38px]">
+                GET GALAXY ON ANDROID.
+              </h2>
+
+              <p className="mt-3 text-[15px] leading-[25.5px] text-[#1b150d]">
+                Download the latest verified APK release ({latest.version})
+                directly, or fuel independent open-source development.
+              </p>
+            </div>
+
+            <div className="mt-7 space-y-3.5">
+              {/* Button Row 1 */}
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={latest.downloadUrl}
+                  onClick={() => notifyDownload(latest)}
+                  className="retro-btn-primary inline-flex h-11 flex-1 items-center justify-center gap-2 px-5"
+                >
+                  <Download className="h-4 w-4" strokeWidth={2.5} />
+                  <span>DOWNLOAD APP</span>
+                </a>
+
+                <a
+                  href={COFFEE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="retro-btn-amber inline-flex h-11 flex-1 items-center justify-center gap-2 px-5"
+                >
+                  <Coffee className="h-4 w-4" strokeWidth={2.5} />
+                  <span>BUY ME A COFFEE</span>
+                </a>
+              </div>
+
+              {/* Button Row 2 — One-Click UPI Copy */}
+              <button
+                type="button"
+                onClick={handleCopyUpi}
+                className={`retro-btn-secondary flex h-11 w-full items-center justify-center gap-2 px-5 font-mono text-[12px] ${
+                  copied ? 'bg-[#f4aa00] text-[#1b150d]' : 'bg-[#f1eadc]'
+                }`}
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4" strokeWidth={2.5} />
+                    <span>COPIED UPI ID: {UPI_ID}</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" strokeWidth={2.5} />
+                    <span>SUPPORT (UPI: {UPI_ID})</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   )

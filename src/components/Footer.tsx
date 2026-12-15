@@ -6,31 +6,31 @@ export function Footer({
   onNavigate: (path: RoutePath, hash?: string) => void
 }) {
   return (
-    <footer className="mx-auto mt-14 w-full max-w-6xl px-4 pb-10">
-      <div className="border-t border-[#111111]/10 pt-7">
+    <footer className="mx-auto mt-16 w-full max-w-6xl px-4 pb-10 lg:mt-[88px]">
+      <div className="border-t-2 border-[#1b150d] pt-7">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <img
               src="/galaxy-logo.png"
               alt="Galaxy Android Gallery logo"
-              width={28}
-              height={28}
+              width={30}
+              height={30}
               loading="lazy"
-              className="h-7 w-7 rounded-lg border border-[#111111]/15 bg-white object-contain"
+              className="h-7 w-7 border-2 border-[#1b150d] bg-white object-contain"
             />
-            <p className="text-sm font-bold text-[#111111]">
-              © 2026 Galaxy. Open-source under Apache-2.0.
+            <p className="font-mono text-[12px] text-[#1b150d]">
+              © 2026 GALAXY. OPEN-SOURCE UNDER APACHE-2.0.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="/blog"
               onClick={(e) => {
                 e.preventDefault()
                 onNavigate('/blog')
               }}
-              className="soft-pill rounded-full border border-[#111111]/12 bg-[#EDE9FE] px-4 py-2 text-xs font-bold text-[#111111]"
+              className="border border-[#1b150d] bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#1b150d] transition-colors hover:bg-[#d8202a] hover:text-white"
             >
               Blog
             </a>
@@ -40,7 +40,7 @@ export function Footer({
                 e.preventDefault()
                 onNavigate('/releases')
               }}
-              className="soft-pill rounded-full border border-[#111111]/12 bg-[#DCFCE7] px-4 py-2 text-xs font-bold text-[#111111]"
+              className="border border-[#1b150d] bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#1b150d] transition-colors hover:bg-[#d8202a] hover:text-white"
             >
               Releases
             </a>
@@ -50,7 +50,7 @@ export function Footer({
                 e.preventDefault()
                 onNavigate('/privacy')
               }}
-              className="soft-pill rounded-full border border-[#111111]/12 bg-white px-4 py-2 text-xs font-bold text-[#111111]"
+              className="border border-[#1b150d] bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#1b150d] transition-colors hover:bg-[#d8202a] hover:text-white"
             >
               Privacy Policy
             </a>
@@ -60,9 +60,9 @@ export function Footer({
                 e.preventDefault()
                 onNavigate('/terms')
               }}
-              className="soft-pill rounded-full border border-[#111111]/12 bg-[#FEF9C3] px-4 py-2 text-xs font-bold text-[#111111]"
+              className="border border-[#1b150d] bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#1b150d] transition-colors hover:bg-[#d8202a] hover:text-white"
             >
-              Terms & Conditions
+              Terms &amp; Conditions
             </a>
           </div>
         </div>

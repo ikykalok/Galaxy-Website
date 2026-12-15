@@ -32,14 +32,6 @@ export interface BlogPostSummary {
 }
 
 const POSTS_PER_PAGE = 15
-const CARD_PASTELS = [
-  'bg-white',
-  'bg-[#FEF9C3]',
-  'bg-[#EDE9FE]',
-  'bg-[#FCE7F3]',
-  'bg-[#DCFCE7]',
-  'bg-[#E0F2FE]',
-]
 
 export function BlogIndexPage({
   onNavigate,
@@ -131,36 +123,39 @@ export function BlogIndexPage({
     >
       {/* Top Back + RSS Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => onNavigate('/')}
-          className="soft-pill inline-flex items-center gap-2 rounded-full border border-[#111111]/12 bg-white px-5 py-2.5 font-display text-xs font-bold text-[#111111] sm:text-sm"
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault()
+            onNavigate('/')
+          }}
+          className="retro-btn-secondary inline-flex h-11 items-center gap-2 bg-white px-4"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.5} />
-          Back to Home
-        </button>
+          <span>BACK TO HOME</span>
+        </a>
 
         <a
           href="/rss.xml"
           target="_blank"
           rel="noreferrer"
-          className="soft-pill inline-flex items-center gap-1.5 rounded-full border border-[#111111]/12 bg-[#FEF9C3] px-4 py-2 font-display text-xs font-bold text-[#111111]"
+          className="retro-btn-amber inline-flex h-11 items-center gap-1.5 px-4"
         >
-          <Rss className="h-3.5 w-3.5" strokeWidth={2.4} />
-          RSS Feed
+          <Rss className="h-4 w-4" strokeWidth={2.4} />
+          <span>RSS FEED</span>
         </a>
       </div>
 
       {/* Header */}
-      <div className="mt-6 rounded-[28px] border border-[#111111]/12 bg-[#FFFDF7] p-6 sm:p-9">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/12 bg-[#EDE9FE] px-3.5 py-1 text-xs font-bold text-[#111111]">
+      <div className="retro-plate mt-6 bg-[#f1eadc] p-6 sm:p-9">
+        <span className="inline-flex items-center gap-1.5 bg-[#d8202a] px-2.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] text-white">
           <BookOpen className="h-3.5 w-3.5" strokeWidth={2.5} />
           GALAXY FIELD NOTES • {data ? `${data.total} GUIDES` : 'LOADING...'}
         </span>
-        <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
-          Android Gallery, Privacy & Media Guides
+        <h1 className="mt-4 font-display text-[36px] uppercase leading-[1.12] tracking-[0.01em] text-[#1b150d] sm:text-[48px] sm:leading-[58px]">
+          ANDROID GALLERY, PRIVACY &amp; MEDIA GUIDES
         </h1>
-        <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-[#444444] sm:text-base">
+        <p className="mt-3 max-w-2xl text-[15px] leading-[25.5px] text-[#1b150d]">
           Practical, no-fluff engineering and workflow guides on photo
           organization, on-device AI search, encryption vaults, EXIF metadata,
           and modern Android media formats.
@@ -168,8 +163,8 @@ export function BlogIndexPage({
 
         {/* Search & Sort Controls */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex flex-1 items-center gap-2.5 rounded-full border border-[#111111]/12 bg-white px-4 py-2.5">
-            <Search className="h-4 w-4 shrink-0 text-[#555555]" />
+          <div className="flex flex-1 items-center gap-2.5 border-2 border-[#1b150d] bg-white px-3.5 py-3">
+            <Search className="h-4 w-4 shrink-0 text-[#1b150d]" />
             <input
               type="text"
               value={search}
@@ -178,7 +173,7 @@ export function BlogIndexPage({
                 setPage(1)
               }}
               placeholder="Search 300+ guides by topic, format, or keyword..."
-              className="w-full bg-transparent text-sm font-medium text-[#111111] outline-none placeholder:text-[#777777]"
+              className="w-full bg-transparent text-[15px] text-[#1b150d] outline-none placeholder:text-[#1b150d]/55"
             />
             {search && (
               <button
@@ -189,7 +184,7 @@ export function BlogIndexPage({
                 }}
                 aria-label="Clear search"
               >
-                <X className="h-4 w-4 text-[#555555]" />
+                <X className="h-4 w-4 text-[#1b150d]" />
               </button>
             )}
           </div>
@@ -200,7 +195,7 @@ export function BlogIndexPage({
               setSortBy(e.target.value as 'newest' | 'shortest' | 'az')
             }
             aria-label="Sort articles"
-            className="rounded-full border border-[#111111]/12 bg-[#FEF9C3] px-4 py-2.5 font-display text-xs font-bold text-[#111111] outline-none sm:text-sm"
+            className="border-2 border-[#1b150d] bg-white px-4 py-3 font-display text-[15px] uppercase text-[#1b150d] outline-none"
           >
             <option value="newest">Sort: Newest</option>
             <option value="shortest">Sort: Quickest Read</option>
@@ -221,10 +216,10 @@ export function BlogIndexPage({
                     setSelectedCategory(cat)
                     setPage(1)
                   }}
-                  className={`soft-pill rounded-full border border-[#111111]/12 px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                  className={`px-3 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] transition-colors ${
                     active
-                      ? 'bg-[#FEF9C3] text-[#111111]'
-                      : 'bg-white text-[#111111]/80 hover:bg-[#FEF9C3]'
+                      ? 'border-2 border-[#1b150d] bg-[#d8202a] text-white shadow-[2px_2px_0px_#1b150d]'
+                      : 'border border-[#1b150d] bg-white text-[#1b150d] hover:bg-[#1b150d] hover:text-white'
                   }`}
                 >
                   {cat}
@@ -239,12 +234,12 @@ export function BlogIndexPage({
       {!search && selectedCategory === 'All' && safePage === 1 && featuredPosts.length > 0 && (
         <div className="mt-8">
           <div className="mb-3 flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-[#111111]" />
-            <h2 className="font-display text-lg font-bold text-[#111111]">
-              Featured Deep Dives
+            <Sparkles className="h-4 w-4 text-[#d8202a]" />
+            <h2 className="font-display text-[24px] uppercase tracking-[0.24px] text-[#1b150d]">
+              FEATURED DEEP DIVES
             </h2>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-[22px] md:grid-cols-3">
             {featuredPosts.map((post) => (
               <a
                 key={post.slug}
@@ -254,21 +249,21 @@ export function BlogIndexPage({
                   e.preventDefault()
                   onNavigate(`/blog/${post.slug}`)
                 }}
-                className="soft-card flex flex-col justify-between rounded-[22px] border border-[#111111]/12 bg-[#FEF9C3] p-5 text-left"
+                className="retro-plate flex flex-col justify-between bg-[#f4aa00] p-5 text-left transition-transform hover:-translate-y-0.5"
               >
                 <div>
-                  <span className="inline-block rounded-full border border-[#111111]/12 bg-white px-2.5 py-0.5 text-[11px] font-bold">
+                  <span className="inline-block bg-[#d8202a] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.04em] text-white">
                     {post.category}
                   </span>
-                  <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#111111]">
+                  <h3 className="mt-3 font-display text-[22px] uppercase leading-[27px] text-[#1b150d]">
                     {post.title}
                   </h3>
-                  <p className="mt-2 line-clamp-2 text-xs font-medium leading-relaxed text-[#222222]/85">
+                  <p className="mt-2 line-clamp-2 text-[14px] leading-[22px] text-[#1b150d]">
                     {post.description}
                   </p>
                 </div>
-                <div className="mt-4 flex items-center justify-between text-xs font-bold text-[#111111]">
-                  <span>{post.readingTime} min read</span>
+                <div className="mt-4 flex items-center justify-between border-t border-[#1b150d]/30 pt-3 font-mono text-[12px] font-bold text-[#1b150d]">
+                  <span>{post.readingTime} MIN READ</span>
                   <ArrowRight className="h-4 w-4" />
                 </div>
               </a>
@@ -307,9 +302,8 @@ export function BlogIndexPage({
           </p>
         </div>
       ) : (
-        <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {pagedPosts.map((post, idx) => {
-            const bg = CARD_PASTELS[idx % CARD_PASTELS.length]
+        <div className="mt-5 grid grid-cols-1 gap-[22px] sm:grid-cols-2 lg:grid-cols-3">
+          {pagedPosts.map((post) => {
             return (
               <a
                 key={post.slug}
@@ -319,32 +313,32 @@ export function BlogIndexPage({
                   e.preventDefault()
                   onNavigate(`/blog/${post.slug}`)
                 }}
-                className={`soft-card flex flex-col justify-between rounded-[22px] border border-[#111111]/12 p-5 text-left ${bg}`}
+                className="retro-card flex flex-col justify-between p-5 text-left"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-[#111111]/12 bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#111111]">
+                    <span className="border border-[#1b150d] bg-white px-2 py-0.5 font-mono text-[11px] uppercase text-[#1b150d]">
                       {post.category}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#444444]">
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#1b150d]">
                       <Clock className="h-3 w-3" /> {post.readingTime} min
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#111111]">
+                  <h3 className="mt-3 font-display text-[22px] uppercase leading-[27px] text-[#1b150d]">
                     {post.title}
                   </h3>
-                  <p className="mt-2 line-clamp-3 text-xs font-medium leading-relaxed text-[#333333]">
+                  <p className="mt-2 line-clamp-3 text-[14px] leading-[22px] text-[#1b150d]/85">
                     {post.description}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#111111]/15 pt-3 text-[11px] font-bold text-[#111111]">
-                  <span className="inline-flex items-center gap-1 text-[#444444]">
+                <div className="mt-4 flex items-center justify-between border-t border-[#1b150d]/25 pt-3 font-mono text-[11px] text-[#1b150d]">
+                  <span className="inline-flex items-center gap-1">
                     <Calendar className="h-3 w-3" /> {post.publishedAt}
                   </span>
-                  <span className="inline-flex items-center gap-1">
-                    Read <ArrowRight className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1 font-bold text-[#d8202a]">
+                    READ <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
               </a>
@@ -363,9 +357,9 @@ export function BlogIndexPage({
               setPage((p) => Math.max(1, p - 1))
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            className="soft-pill rounded-full border border-[#111111]/12 bg-white px-4 py-2 text-xs font-bold text-[#111111] disabled:opacity-40"
+            className="retro-btn-secondary h-10 bg-white px-4 text-[14px] disabled:opacity-40"
           >
-            Previous
+            PREVIOUS
           </button>
 
           {Array.from({ length: totalPages }, (_, i) => i + 1)
@@ -387,10 +381,10 @@ export function BlogIndexPage({
                       setPage(p)
                       window.scrollTo({ top: 0, behavior: 'smooth' })
                     }}
-                    className={`soft-pill h-9 min-w-[36px] rounded-full border border-[#111111]/12 px-3 text-xs font-bold ${
+                    className={`h-10 min-w-[40px] border-2 border-[#1b150d] px-3 font-mono text-xs font-bold ${
                       p === safePage
-                        ? 'bg-[#FEF9C3] text-[#111111]'
-                        : 'bg-white text-[#111111]'
+                        ? 'bg-[#d8202a] text-white shadow-[2px_2px_0px_#1b150d]'
+                        : 'bg-white text-[#1b150d] hover:bg-[#1b150d] hover:text-white'
                     }`}
                   >
                     {p}
@@ -406,7 +400,7 @@ export function BlogIndexPage({
               setPage((p) => Math.min(totalPages, p + 1))
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            className="soft-pill rounded-full border border-[#111111]/12 bg-white px-4 py-2 text-xs font-bold text-[#111111] disabled:opacity-40"
+            className="retro-btn-secondary h-10 bg-white px-4 text-[14px] disabled:opacity-40"
           >
             Next
           </button>

@@ -52,8 +52,6 @@ const ICON_MAP: Record<GalaxyFeature['iconName'], React.ElementType> = {
   EyeOff,
 }
 
-const WIDE_BENTO_INDICES = new Set([0, 5, 6, 7, 12, 17])
-
 export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
   const [selectedCategory, setSelectedCategory] =
     useState<FeatureCategory>('All')
@@ -67,148 +65,145 @@ export function FeaturesGrid({ latest }: { latest: ReleaseInfo }) {
   return (
     <section
       id="features"
-      className="mx-auto mt-20 w-full max-w-6xl scroll-mt-28 px-4 sm:mt-24"
+      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 pt-12 lg:pt-[88px]"
     >
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-        className="text-center"
-      >
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/12 bg-[#FCE7F3] px-4 py-1 text-xs font-bold text-[#111111]">
-          <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />
-          18 REAL FEATURES FROM SOURCE
-        </span>
-        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-5xl">
-          Packed with Tools. Zero Bloat.
-        </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#4B5563] sm:text-base">
-          Every feature below is built directly into Galaxy for Android, from
-          on-device AI search to 360° panoramas and an encrypted vault.
-        </p>
-      </motion.div>
+      <div className="border-t-2 border-[#1b150d] pt-12 lg:pt-[88px]">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.2 }}
+          className="text-center"
+        >
+          <span className="inline-block bg-[#d8202a] px-2.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] text-white">
+            18 REAL FEATURES FROM SOURCE
+          </span>
+          <h2 className="mt-4 font-display text-[36px] uppercase leading-[1.15] tracking-[0.01em] text-[#1b150d] sm:text-[48px] sm:leading-[58px] sm:tracking-[0.48px]">
+            PACKED WITH TOOLS. <span className="text-[#d8202a]">ZERO BLOAT.</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-[25.5px] text-[#1b150d]">
+            Every feature below is built directly into Galaxy for Android, from
+            on-device AI search to 360° panoramas and an encrypted vault.
+          </p>
+        </motion.div>
 
-      {/* Filter Pills */}
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-        {FEATURE_CATEGORIES.map((cat) => {
-          const active = selectedCategory === cat
-          return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={`soft-pill rounded-full border px-4 py-2 text-xs font-bold sm:text-sm ${
-                active
-                  ? 'border-[#111111] bg-[#EDE9FE] text-[#111111]'
-                  : 'border-[#111111]/12 bg-white text-[#4B5563] hover:border-[#111111]/30 hover:text-[#111111]'
-              }`}
-            >
-              {cat === 'All' ? 'All Features (18)' : cat}
-            </button>
-          )
-        })}
-      </div>
-
-      {/* Asymmetric Pastel Bento Grid */}
-      <motion.div
-        layout
-        className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4"
-      >
-        <AnimatePresence mode="popLayout">
-          {visibleFeatures.map((feature, idx) => {
-            const Icon = ICON_MAP[feature.iconName]
-            const isWide =
-              selectedCategory === 'All'
-                ? WIDE_BENTO_INDICES.has(idx)
-                : idx % 3 === 0
-
+        {/* Rectangular Filter Tabs */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+          {FEATURE_CATEGORIES.map((cat) => {
+            const active = selectedCategory === cat
             return (
-              <motion.article
-                layout
-                key={feature.id}
-                initial={{ opacity: 0, y: 16, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 250,
-                  damping: 22,
-                  delay: Math.min(idx * 0.025, 0.2),
-                }}
-                className={`soft-card flex flex-col justify-between rounded-3xl border border-[#111111]/[0.08] p-5 sm:p-7 ${
-                  feature.pastel
-                } ${isWide ? 'col-span-2' : 'col-span-1'}`}
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3.5 py-2 text-[13px] font-bold uppercase tracking-wide transition-colors ${
+                  active
+                    ? 'border-2 border-[#1b150d] bg-[#d8202a] text-white shadow-[3px_3px_0px_#1b150d]'
+                    : 'border border-[#1b150d] bg-transparent text-[#1b150d] hover:bg-[#1b150d] hover:text-white'
+                }`}
               >
-                <div>
-                  <Icon
-                    className="h-7 w-7 text-[#111111] sm:h-8 sm:w-8"
-                    strokeWidth={1.8}
-                  />
-
-                  <h3 className="mt-4 font-display text-base font-bold tracking-tight text-[#111111] sm:text-xl">
-                    {feature.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#374151] sm:text-sm">
-                    {feature.summary}
-                  </p>
-                </div>
-              </motion.article>
+                {cat === 'All' ? 'All Features (18)' : cat}
+              </button>
             )
           })}
-        </AnimatePresence>
-      </motion.div>
+        </div>
 
-      {/* Mid-Page Download CTA Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-        className="mt-12 flex flex-col items-center justify-between gap-5 rounded-3xl border border-[#111111]/10 bg-[#EDE9FE]/80 p-6 text-center sm:flex-row sm:p-8 sm:text-left"
-      >
-        <div className="flex items-center gap-4">
-          <img
-            src="/galaxy-logo.png"
-            alt="Galaxy logo"
-            width={56}
-            height={56}
-            loading="lazy"
-            className="hidden h-14 w-14 shrink-0 rounded-2xl border border-[#111111]/12 bg-white object-contain p-1 sm:block"
-          />
-          <div>
-            <p className="font-display text-xl font-bold text-[#111111] sm:text-2xl">
-              Ready for a cleaner Android gallery?
-            </p>
-            <p className="mt-1 text-sm font-medium text-[#374151]">
-              Grab {latest.version} ({latest.fileSizeMB}) directly from GitHub
-              Releases.
-            </p>
+        {/* Editorial Paper-Panel Card Grid */}
+        <motion.div
+          layout
+          className="mt-8 grid grid-cols-1 gap-[22px] sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <AnimatePresence mode="popLayout">
+            {visibleFeatures.map((feature, idx) => {
+              const Icon = ICON_MAP[feature.iconName]
+              return (
+                <motion.article
+                  layout
+                  key={feature.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{
+                    duration: 0.18,
+                    delay: Math.min(idx * 0.02, 0.16),
+                  }}
+                  className="retro-card group flex flex-col justify-between p-5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 border-b border-[#1b150d]/25 pb-3">
+                      <Icon
+                        className="h-6 w-6 text-[#1b150d] transition-colors group-hover:text-[#d8202a]"
+                        strokeWidth={2}
+                      />
+                      <span className="border border-[#1b150d] bg-white px-2 py-0.5 font-mono text-[11px] uppercase text-[#1b150d]">
+                        {feature.category}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 font-display text-[24px] uppercase leading-[29px] tracking-[0.24px] text-[#1b150d]">
+                      {feature.title}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-[22px] text-[#1b150d]/90">
+                      {feature.summary}
+                    </p>
+                  </div>
+                </motion.article>
+              )
+            })}
+          </AnimatePresence>
+        </motion.div>
+
+        {/* Mid-Page Editorial CTA Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.2 }}
+          className="retro-plate mt-12 flex flex-col items-center justify-between gap-5 bg-[#f4aa00] p-6 text-center sm:flex-row sm:p-8 sm:text-left"
+        >
+          <div className="flex items-center gap-4">
+            <img
+              src="/galaxy-logo.png"
+              alt="Galaxy logo"
+              width={56}
+              height={56}
+              loading="lazy"
+              className="hidden h-14 w-14 shrink-0 border-2 border-[#1b150d] bg-white object-contain p-1 sm:block"
+            />
+            <div>
+              <p className="font-display text-[24px] uppercase leading-[29px] tracking-[0.24px] text-[#1b150d] sm:text-[32px] sm:leading-[38px]">
+                READY FOR A CLEANER ANDROID GALLERY?
+              </p>
+              <p className="mt-1 font-mono text-[12px] text-[#1b150d]">
+                RELEASE {latest.version} ({latest.fileSizeMB}) • DIRECT FROM
+                GITHUB RELEASES
+              </p>
+            </div>
           </div>
-        </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={latest.downloadUrl}
-            onClick={() => notifyDownload(latest)}
-            className="soft-pill inline-flex items-center gap-2 rounded-full border border-[#111111]/15 bg-[#FEF9C3] px-6 py-3 font-display text-sm font-bold text-[#111111]"
-          >
-            <Download className="h-4 w-4" strokeWidth={2.2} />
-            Download APK
-          </a>
-          <a
-            href={GITHUB_RELEASES_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="soft-pill inline-flex items-center gap-1.5 rounded-full border border-[#111111]/15 bg-white px-5 py-3 font-display text-sm font-bold text-[#111111]"
-          >
-            Releases
-            <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.2} />
-          </a>
-        </div>
-      </motion.div>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={latest.downloadUrl}
+              onClick={() => notifyDownload(latest)}
+              className="retro-btn-primary inline-flex h-11 items-center gap-2 px-5"
+            >
+              <Download className="h-4 w-4" strokeWidth={2.5} />
+              <span>DOWNLOAD APK</span>
+            </a>
+            <a
+              href={GITHUB_RELEASES_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="retro-btn-secondary inline-flex h-11 items-center gap-1.5 bg-white px-5"
+            >
+              <span>RELEASES</span>
+              <ExternalLink className="h-4 w-4" strokeWidth={2.5} />
+            </a>
+          </div>
+        </motion.div>
+      </div>
     </section>
   )
 }

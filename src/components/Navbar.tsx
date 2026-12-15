@@ -60,15 +60,37 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
       {/* Top Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
-        className="fixed left-0 right-0 top-0 z-50 h-1 origin-left bg-[#FFE566] border-b border-[#111111]"
+        className="fixed left-0 right-0 top-0 z-50 h-1 origin-left bg-[#d8202a]"
       />
 
-      <header className="sticky top-3 z-40 mx-auto w-full max-w-6xl px-4">
-        <nav
-          className={`nb-shadow flex items-center justify-between rounded-full border-2 border-[#111111] bg-[#FFFDF7] px-3.5 transition-all duration-200 sm:px-5 ${
-            scrolled ? 'py-2' : 'py-2.5'
-          }`}
+      {/* Editorial Announcement / Release Banner */}
+      <div className="border-b-2 border-[#1b150d] bg-[#f4aa00] px-4 py-1.5 text-center text-[#1b150d]">
+        <a
+          href="/releases"
+          onClick={(e) => {
+            e.preventDefault()
+            handleLink('/releases')
+          }}
+          className="inline-flex flex-wrap items-center justify-center gap-2 text-[13px] font-bold tracking-wide hover:underline"
         >
+          <span className="bg-[#1b150d] px-1.5 py-0.5 font-mono text-[11px] font-normal uppercase text-[#ffffff]">
+            {latest.version}
+          </span>
+          <span>
+            GALAXY ANDROID GALLERY — OPEN-SOURCE, AD-FREE &amp; ON-DEVICE AI
+          </span>
+          <span className="font-mono text-[11px] underline underline-offset-2">
+            VIEW RELEASES →
+          </span>
+        </a>
+      </div>
+
+      <header
+        className={`sticky top-0 z-40 w-full border-b-2 border-[#1b150d] bg-[#f1eadc] transition-all duration-150 ${
+          scrolled ? 'py-2.5' : 'py-3.5'
+        }`}
+      >
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-4">
           {/* Left: Logo + Wordmark */}
           <a
             href="/#top"
@@ -81,17 +103,17 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
             <img
               src="/galaxy-logo.png"
               alt="Galaxy Android Gallery App Logo"
-              width={36}
-              height={36}
-              className="h-9 w-9 rounded-xl border-2 border-[#111111] object-contain"
+              width={38}
+              height={38}
+              className="h-9 w-9 border-2 border-[#1b150d] bg-white object-contain"
             />
-            <span className="font-display text-lg font-bold tracking-tight text-[#111111]">
-              Galaxy
+            <span className="font-display text-2xl uppercase tracking-[0.03em] text-[#1b150d]">
+              GALAXY
             </span>
           </a>
 
           {/* Center Links (Desktop) */}
-          <div className="hidden items-center gap-1 lg:flex">
+          <div className="hidden items-center gap-5 lg:flex">
             {navItems.map((item) => {
               const isActive =
                 (item.path === '/releases' && currentPath === '/releases') ||
@@ -111,10 +133,10 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
                     e.preventDefault()
                     handleLink(item.path, item.hash)
                   }}
-                  className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`text-[14px] font-bold leading-5 transition-colors ${
                     isActive
-                      ? 'bg-[#E5D9FF] text-[#111111]'
-                      : 'text-[#111111]/80 hover:bg-[#FFF3B0] hover:text-[#111111]'
+                      ? 'border-b-2 border-[#d8202a] pb-0.5 text-[#d8202a]'
+                      : 'text-[#1b150d] hover:text-[#d8202a]'
                   }`}
                 >
                   {item.label}
@@ -124,25 +146,25 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
           </div>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <a
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noreferrer"
               aria-label="Galaxy on GitHub"
-              className="nb-press hidden items-center gap-1.5 rounded-full border-2 border-[#111111] bg-white px-3.5 py-2 text-xs font-bold text-[#111111] sm:inline-flex"
+              className="retro-btn-secondary hidden h-11 items-center gap-2 px-4 sm:inline-flex"
             >
-              <GitHubIcon className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">GitHub</span>
+              <GitHubIcon className="h-4 w-4" />
+              <span className="hidden md:inline">GITHUB</span>
             </a>
 
             <a
               href={latest.downloadUrl}
               onClick={() => notifyDownload(latest)}
-              className="nb-press inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFE566] px-4 py-2 font-display text-xs font-bold text-[#111111] sm:text-sm"
+              className="retro-btn-primary inline-flex h-11 items-center gap-2 px-4 sm:px-5"
             >
-              <Download className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.5} />
-              <span>Get the App</span>
+              <Download className="h-4 w-4" strokeWidth={2.5} />
+              <span>GET THE APP</span>
             </a>
 
             {/* Mobile Hamburger */}
@@ -150,12 +172,12 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
               type="button"
               onClick={() => setMobileOpen((o) => !o)}
               aria-label="Toggle menu"
-              className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#111111] bg-[#E5D9FF] text-[#111111] lg:hidden"
+              className="retro-plate flex h-11 w-11 items-center justify-center bg-white text-[#1b150d] lg:hidden"
             >
               {mobileOpen ? (
-                <X className="h-4 w-4" strokeWidth={2.5} />
+                <X className="h-5 w-5" strokeWidth={2.5} />
               ) : (
-                <Menu className="h-4 w-4" strokeWidth={2.5} />
+                <Menu className="h-5 w-5" strokeWidth={2.5} />
               )}
             </button>
           </div>
@@ -165,11 +187,11 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-              className="mt-2.5 rounded-3xl border-2 border-[#111111] bg-[#FFFDF7] p-4 lg:hidden"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.16 }}
+              className="retro-plate mx-4 mt-3 bg-[#f1eadc] p-4 lg:hidden"
             >
               <div className="grid grid-cols-2 gap-2">
                 {navItems.map((item) => {
@@ -182,28 +204,28 @@ export function Navbar({ currentPath, onNavigate, latest }: NavbarProps) {
                         e.preventDefault()
                         handleLink(item.path, item.hash)
                       }}
-                      className="rounded-2xl border-2 border-[#111111] bg-white px-3.5 py-2.5 text-left text-xs font-bold text-[#111111] hover:bg-[#FFF3B0]"
+                      className="border border-[#1b150d] bg-white px-3 py-2.5 text-left text-[13px] font-bold text-[#1b150d] hover:bg-[#1b150d] hover:text-white"
                     >
                       {item.label}
                     </a>
                   )
                 })}
               </div>
-              <div className="mt-3 flex gap-2">
+              <div className="mt-3 flex gap-2.5">
                 <a
                   href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-[#111111] bg-white py-2.5 text-xs font-bold text-[#111111]"
+                  className="retro-btn-secondary flex h-11 flex-1 items-center justify-center gap-1.5"
                 >
-                  <GitHubIcon className="h-4 w-4" /> GitHub
+                  <GitHubIcon className="h-4 w-4" /> GITHUB
                 </a>
                 <a
                   href={latest.downloadUrl}
                   onClick={() => notifyDownload(latest)}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFE566] py-2.5 text-xs font-bold text-[#111111]"
+                  className="retro-btn-primary flex h-11 flex-1 items-center justify-center gap-1.5"
                 >
-                  <Download className="h-4 w-4" /> Get {latest.version}
+                  <Download className="h-4 w-4" /> GET {latest.version}
                 </a>
               </div>
             </motion.div>
