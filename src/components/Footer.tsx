@@ -6,33 +6,33 @@ export function Footer({
   onNavigate: (path: RoutePath, hash?: string) => void
 }) {
   return (
-    <footer className="mx-auto mt-16 w-full max-w-6xl px-4 pb-10 lg:mt-[88px]">
-      <div className="border-t-2 border-[#1b150d] pt-7">
+    <footer className="relative z-10 mx-auto mt-10 w-full max-w-6xl px-3 pb-8 sm:px-4">
+      <div className="os-window px-4 py-5 sm:px-6">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="flex items-center gap-3">
             <img
               src="/galaxy-logo.png"
               alt="Galaxy Android Gallery logo"
-              width={30}
-              height={30}
+              width={28}
+              height={28}
               loading="lazy"
-              className="h-7 w-7 border-2 border-[#1b150d] bg-white object-contain"
+              className="pixelated h-7 w-7 border-2 border-[#1E1410] bg-white object-contain"
             />
-            <p className="font-mono text-[12px] text-[#1b150d]">
-              © 2026 GALAXY. OPEN-SOURCE UNDER APACHE-2.0.
+            <p className="font-mono text-[11px] font-bold text-[#1E1410]">
+              © 2026 GALAXY OS • OPEN-SOURCE UNDER APACHE-2.0
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             <a
               href="/blog"
               onClick={(e) => {
                 e.preventDefault()
                 onNavigate('/blog')
               }}
-              className="border border-[#1b150d] bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#1b150d] transition-colors hover:bg-[#d8202a] hover:text-white"
+              className="os-btn px-3 py-1.5 text-[11px]"
             >
-              Blog
+              BLOG
             </a>
             <a
               href="/releases"
@@ -40,9 +40,9 @@ export function Footer({
                 e.preventDefault()
                 onNavigate('/releases')
               }}
-              className="border border-[#1b150d] bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#1b150d] transition-colors hover:bg-[#d8202a] hover:text-white"
+              className="os-btn px-3 py-1.5 text-[11px]"
             >
-              Releases
+              RELEASES
             </a>
             <a
               href="/privacy"
@@ -50,9 +50,9 @@ export function Footer({
                 e.preventDefault()
                 onNavigate('/privacy')
               }}
-              className="border border-[#1b150d] bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#1b150d] transition-colors hover:bg-[#d8202a] hover:text-white"
+              className="os-btn px-3 py-1.5 text-[11px]"
             >
-              Privacy Policy
+              PRIVACY
             </a>
             <a
               href="/terms"
@@ -60,9 +60,9 @@ export function Footer({
                 e.preventDefault()
                 onNavigate('/terms')
               }}
-              className="border border-[#1b150d] bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#1b150d] transition-colors hover:bg-[#d8202a] hover:text-white"
+              className="os-btn px-3 py-1.5 text-[11px]"
             >
-              Terms &amp; Conditions
+              TERMS
             </a>
           </div>
         </div>

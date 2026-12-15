@@ -5,6 +5,7 @@ import { useLatestRelease } from './hooks/useLatestRelease'
 import { Navbar, type RoutePath } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { Footer } from './components/Footer'
+import { SunsetPixelSky } from './components/SunsetPixelSky'
 import { applyPageSeo } from './lib/seo'
 import { getHomeSchemaGraph, getSimplePageSchemaGraph } from './lib/schemas'
 
@@ -156,8 +157,10 @@ function GalaxyAppShell() {
   )
 
   return (
-    <div className="retro-canvas min-h-screen flex flex-col justify-between">
-      <div>
+    <div className="relative min-h-screen flex flex-col justify-between overflow-x-hidden">
+      <SunsetPixelSky />
+
+      <div className="relative z-10">
         <Navbar
           currentPath={currentPath}
           onNavigate={navigate}
@@ -173,26 +176,22 @@ function GalaxyAppShell() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.16 }}
+                className="mx-auto w-full max-w-6xl space-y-10 px-3 pt-6 pb-8 sm:px-4 lg:space-y-12 lg:pt-8"
               >
-                <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-4 pt-8 pb-12 lg:grid-cols-12 lg:gap-8 lg:pt-12 lg:pb-16">
-                  <div className="lg:col-span-7">
-                    <Hero
-                      latest={latest}
-                      onOpenReleases={() => navigate('/releases')}
-                    />
-                  </div>
-                  <div className="lg:col-span-5">
-                    <Suspense fallback={<SectionSkeleton height="h-[680px]" />}>
-                      <VirtualGalaxyPhone latest={latest} />
-                    </Suspense>
-                  </div>
-                </div>
+                <Hero latest={latest} onNavigate={navigate} />
+
+                <Suspense fallback={<SectionSkeleton height="h-[680px]" />}>
+                  <VirtualGalaxyPhone latest={latest} />
+                </Suspense>
+
                 <Suspense fallback={<SectionSkeleton height="h-80" />}>
                   <FeaturesGrid latest={latest} />
                 </Suspense>
+
                 <Suspense fallback={<SectionSkeleton height="h-64" />}>
                   <FaqAccordion />
                 </Suspense>
+
                 <Suspense fallback={<SectionSkeleton height="h-64" />}>
                   <AboutSupportSection latest={latest} />
                 </Suspense>
@@ -232,36 +231,46 @@ function GalaxyAppShell() {
             {currentPath === '/404' && (
               <main
                 key="not-found"
-                className="mx-auto w-full max-w-3xl px-4 pt-14 pb-16 text-center"
+                className="mx-auto w-full max-w-3xl px-4 pt-12 pb-16 text-center"
               >
-                <div className="retro-plate bg-[#f1eadc] p-8 sm:p-10">
-                  <h1 className="font-display text-4xl uppercase text-[#1b150d] sm:text-5xl">
-                    PAGE NOT FOUND
-                  </h1>
-                  <p className="mt-3 text-[15px] leading-[25.5px] text-[#1b150d]">
-                    That page does not exist or may have moved.
-                  </p>
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-                    <a
-                      href="/"
-                      onClick={(e) => {
-                        e.preventDefault()
-                        navigate('/')
-                      }}
-                      className="retro-btn-primary inline-flex h-11 items-center px-6"
-                    >
-                      GO TO HOME
-                    </a>
-                    <a
-                      href="/blog"
-                      onClick={(e) => {
-                        e.preventDefault()
-                        navigate('/blog')
-                      }}
-                      className="retro-btn-secondary inline-flex h-11 items-center px-6"
-                    >
-                      BROWSE BLOG
-                    </a>
+                <div className="os-window overflow-hidden">
+                  <div className="os-titlebar flex items-center justify-between px-4 py-2">
+                    <span className="font-pixel text-[11px] uppercase text-[#1E1410]">
+                      ERROR_404.EXE
+                    </span>
+                    <span className="border border-[#1E1410] bg-[#6E1D2B] px-1.5 py-0.5 font-pixel text-[9px] text-[#FFFBF2]">
+                      NOT FOUND
+                    </span>
+                  </div>
+                  <div className="p-8 sm:p-10">
+                    <h1 className="font-pixel text-[28px] uppercase text-[#1E1410] sm:text-[36px]">
+                      PAGE NOT FOUND
+                    </h1>
+                    <p className="mt-3 font-mono-os text-[14px] leading-[22px] text-[#6B5649]">
+                      That page does not exist or may have moved.
+                    </p>
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+                      <a
+                        href="/"
+                        onClick={(e) => {
+                          e.preventDefault()
+                          navigate('/')
+                        }}
+                        className="os-btn-crimson inline-flex items-center px-5 py-2.5"
+                      >
+                        GO TO HOME
+                      </a>
+                      <a
+                        href="/blog"
+                        onClick={(e) => {
+                          e.preventDefault()
+                          navigate('/blog')
+                        }}
+                        className="os-btn inline-flex items-center px-5 py-2.5"
+                      >
+                        BROWSE BLOG
+                      </a>
+                    </div>
                   </div>
                 </div>
               </main>

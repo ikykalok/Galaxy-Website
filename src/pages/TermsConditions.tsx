@@ -2,6 +2,8 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, CheckCircle2, FileText, Scale, Wrench } from 'lucide-react'
 import type { RoutePath } from '../components/Navbar'
 import { GITHUB_REPO_URL } from '../hooks/useLatestRelease'
+import { OSWindow } from '../components/OSWindow'
+import { PixelDocIcon } from '../components/PixelIcons'
 
 export function TermsConditions({
   onNavigate,
@@ -51,57 +53,63 @@ export function TermsConditions({
         <span>BACK TO HOME</span>
       </a>
 
-      <div className="retro-plate mt-6 bg-[#f1eadc] p-6 sm:p-8">
-        <span className="inline-block bg-[#d8202a] px-2.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] text-white">
-          LAST UPDATED: DECEMBER 2026
-        </span>
-        <h1 className="mt-4 font-display text-[36px] uppercase leading-[1.12] tracking-[0.01em] text-[#1b150d] sm:text-[48px] sm:leading-[58px]">
-          TERMS &amp; CONDITIONS
-        </h1>
-        <p className="mt-2 text-[15px] leading-[25.5px] text-[#1b150d]">
-          Simple, transparent terms for using the Galaxy Android app and this
-          official download website.
-        </p>
+      <div className="mt-6">
+        <OSWindow
+          title="TERMS_AND_LICENSE.TXT — APACHE-2.0"
+          badge="OPEN SOURCE"
+          icon={<PixelDocIcon className="h-4 w-4" />}
+        >
+          <span className="inline-block border border-[#1E1410] bg-[#6E1D2B] px-2.5 py-1 font-pixel text-[10px] uppercase tracking-[0.04em] text-[#FFFBF2]">
+            LAST UPDATED: DECEMBER 2026
+          </span>
+          <h1 className="mt-4 font-pixel text-[24px] uppercase leading-[1.28] text-[#1E1410] sm:text-[34px]">
+            TERMS &amp; CONDITIONS
+          </h1>
+          <p className="mt-2 font-mono-os text-[13px] leading-[22px] text-[#6B5649] sm:text-[14px]">
+            Simple, transparent terms for using the Galaxy Android app and this
+            official download website.
+          </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-[22px] sm:grid-cols-2">
-          {terms.map((item) => {
-            const Icon = item.icon
-            return (
-              <div
-                key={item.title}
-                className="retro-card bg-white p-5"
-              >
-                <div className="flex h-10 w-10 items-center justify-center border border-[#1b150d] bg-[#f1eadc]">
-                  <Icon className="h-5 w-5 text-[#1b150d]" strokeWidth={2.2} />
+          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {terms.map((item) => {
+              const Icon = item.icon
+              return (
+                <div
+                  key={item.title}
+                  className="retro-card p-5"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center border-2 border-[#1E1410] bg-[#FAF3E6]">
+                    <Icon className="h-5 w-5 text-[#1E1410]" strokeWidth={2.2} />
+                  </div>
+                  <h2 className="mt-4 font-pixel text-[15px] uppercase text-[#1E1410]">
+                    {item.title}
+                  </h2>
+                  <p className="mt-2 font-mono-os text-[13px] leading-[21px] text-[#1E1410]">
+                    {item.body}
+                  </p>
                 </div>
-                <h2 className="mt-4 font-display text-[22px] uppercase text-[#1b150d]">
-                  {item.title}
-                </h2>
-                <p className="mt-2 text-[14px] leading-[22px] text-[#1b150d]">
-                  {item.body}
-                </p>
-              </div>
-            )
-          })}
-        </div>
+              )
+            })}
+          </div>
 
-        <div className="mt-6 border-2 border-[#1b150d] bg-white p-5">
-          <p className="font-display text-[18px] uppercase text-[#1b150d]">
-            SUPPORT &amp; ISSUE REPORTING
-          </p>
-          <p className="mt-1 text-[14px] leading-[22px] text-[#1b150d]">
-            Need help or want to report a bug? Visit the{' '}
-            <a
-              href={GITHUB_REPO_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="font-bold text-[#d8202a] underline decoration-2 underline-offset-2"
-            >
-              Galaxy GitHub Repository
-            </a>
-            .
-          </p>
-        </div>
+          <div className="mt-6 border-2 border-[#1E1410] bg-[#FFFBF2] p-5">
+            <p className="font-pixel text-[14px] uppercase text-[#1E1410]">
+              SUPPORT &amp; ISSUE REPORTING
+            </p>
+            <p className="mt-1.5 font-mono-os text-[13px] leading-[21px] text-[#1E1410]">
+              Need help or want to report a bug? Visit the{' '}
+              <a
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="font-bold text-[#6E1D2B] underline decoration-2 underline-offset-2"
+              >
+                Galaxy GitHub Repository
+              </a>
+              .
+            </p>
+          </div>
+        </OSWindow>
       </div>
     </motion.main>
   )

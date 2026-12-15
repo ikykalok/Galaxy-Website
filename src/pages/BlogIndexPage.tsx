@@ -19,6 +19,8 @@ import {
 } from '../lib/blogCache'
 import { applyPageSeo } from '../lib/seo'
 import { getBlogIndexSchemaGraph } from '../lib/schemas'
+import { OSWindow } from '../components/OSWindow'
+import { PixelNotebookIcon } from '../components/PixelIcons'
 
 export interface BlogPostSummary {
   title: string
@@ -146,88 +148,94 @@ export function BlogIndexPage({
         </a>
       </div>
 
-      {/* Header */}
-      <div className="retro-plate mt-6 bg-[#f1eadc] p-6 sm:p-9">
-        <span className="inline-flex items-center gap-1.5 bg-[#d8202a] px-2.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] text-white">
-          <BookOpen className="h-3.5 w-3.5" strokeWidth={2.5} />
-          GALAXY FIELD NOTES • {data ? `${data.total} GUIDES` : 'LOADING...'}
-        </span>
-        <h1 className="mt-4 font-display text-[36px] uppercase leading-[1.12] tracking-[0.01em] text-[#1b150d] sm:text-[48px] sm:leading-[58px]">
-          ANDROID GALLERY, PRIVACY &amp; MEDIA GUIDES
-        </h1>
-        <p className="mt-3 max-w-2xl text-[15px] leading-[25.5px] text-[#1b150d]">
-          Practical, no-fluff engineering and workflow guides on photo
-          organization, on-device AI search, encryption vaults, EXIF metadata,
-          and modern Android media formats.
-        </p>
+      {/* Header OS Window */}
+      <div className="mt-6">
+        <OSWindow
+          title={`BLOG_INDEX.EXE — ${data ? `${data.total} GUIDES` : 'LOADING'}`}
+          badge="FIELD NOTES"
+          icon={<PixelNotebookIcon className="h-4 w-4" />}
+        >
+          <span className="inline-flex items-center gap-1.5 border border-[#1E1410] bg-[#6E1D2B] px-2.5 py-1 font-pixel text-[10px] uppercase tracking-[0.04em] text-[#FFFBF2]">
+            <BookOpen className="h-3.5 w-3.5" strokeWidth={2.5} />
+            GALAXY FIELD NOTES • {data ? `${data.total} GUIDES` : 'LOADING...'}
+          </span>
+          <h1 className="mt-4 font-pixel text-[24px] uppercase leading-[1.28] text-[#1E1410] sm:text-[34px]">
+            ANDROID GALLERY, PRIVACY &amp; MEDIA GUIDES
+          </h1>
+          <p className="mt-3 max-w-2xl font-mono-os text-[13px] leading-[22px] text-[#6B5649] sm:text-[14px]">
+            Practical, no-fluff engineering and workflow guides on photo
+            organization, on-device AI search, encryption vaults, EXIF metadata,
+            and modern Android media formats.
+          </p>
 
-        {/* Search & Sort Controls */}
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex flex-1 items-center gap-2.5 border-2 border-[#1b150d] bg-white px-3.5 py-3">
-            <Search className="h-4 w-4 shrink-0 text-[#1b150d]" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value)
-                setPage(1)
-              }}
-              placeholder="Search 300+ guides by topic, format, or keyword..."
-              className="w-full bg-transparent text-[15px] text-[#1b150d] outline-none placeholder:text-[#1b150d]/55"
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearch('')
+          {/* Search & Sort Controls */}
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="flex flex-1 items-center gap-2.5 border-2 border-[#1E1410] bg-[#FFFBF2] px-3.5 py-2.5">
+              <Search className="h-4 w-4 shrink-0 text-[#1E1410]" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value)
                   setPage(1)
                 }}
-                aria-label="Clear search"
-              >
-                <X className="h-4 w-4 text-[#1b150d]" />
-              </button>
-            )}
-          </div>
-
-          <select
-            value={sortBy}
-            onChange={(e) =>
-              setSortBy(e.target.value as 'newest' | 'shortest' | 'az')
-            }
-            aria-label="Sort articles"
-            className="border-2 border-[#1b150d] bg-white px-4 py-3 font-display text-[15px] uppercase text-[#1b150d] outline-none"
-          >
-            <option value="newest">Sort: Newest</option>
-            <option value="shortest">Sort: Quickest Read</option>
-            <option value="az">Sort: Title A–Z</option>
-          </select>
-        </div>
-
-        {/* Category Filter Pills */}
-        {data && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {['All', ...data.categories].map((cat) => {
-              const active = selectedCategory === cat
-              return (
+                placeholder="Search 300+ guides by topic, format, or keyword..."
+                className="w-full bg-transparent font-mono-os text-[13px] text-[#1E1410] outline-none placeholder:text-[#6B5649]/70"
+              />
+              {search && (
                 <button
-                  key={cat}
                   type="button"
                   onClick={() => {
-                    setSelectedCategory(cat)
+                    setSearch('')
                     setPage(1)
                   }}
-                  className={`px-3 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] transition-colors ${
-                    active
-                      ? 'border-2 border-[#1b150d] bg-[#d8202a] text-white'
-                      : 'border border-[#1b150d] bg-white text-[#1b150d] hover:bg-[#1b150d] hover:text-white'
-                  }`}
+                  aria-label="Clear search"
                 >
-                  {cat}
+                  <X className="h-4 w-4 text-[#1E1410]" />
                 </button>
-              )
-            })}
+              )}
+            </div>
+
+            <select
+              value={sortBy}
+              onChange={(e) =>
+                setSortBy(e.target.value as 'newest' | 'shortest' | 'az')
+              }
+              aria-label="Sort articles"
+              className="border-2 border-[#1E1410] bg-[#FFFBF2] px-4 py-2.5 font-pixel text-[11px] uppercase text-[#1E1410] outline-none"
+            >
+              <option value="newest">Sort: Newest</option>
+              <option value="shortest">Sort: Quickest Read</option>
+              <option value="az">Sort: Title A–Z</option>
+            </select>
           </div>
-        )}
+
+          {/* Category Filter Pills */}
+          {data && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {['All', ...data.categories].map((cat) => {
+                const active = selectedCategory === cat
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(cat)
+                      setPage(1)
+                    }}
+                    className={`border-2 border-[#1E1410] px-2.5 py-1 font-pixel text-[10px] uppercase tracking-[0.04em] transition-colors ${
+                      active
+                        ? 'bg-[#6E1D2B] text-[#FFFBF2]'
+                        : 'bg-[#FFFBF2] text-[#1E1410] hover:bg-[#1E1410] hover:text-[#FFFBF2]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+        </OSWindow>
       </div>
 
       {/* Featured Strip (only on page 1 when unfiltered) */}
@@ -273,7 +281,7 @@ export function BlogIndexPage({
       )}
 
       {/* Results Count */}
-      <div className="mt-8 flex items-center justify-between text-xs font-bold text-[#555555]">
+      <div className="mt-8 flex items-center justify-between border-2 border-[#1E1410] bg-[#FAF3E6] px-4 py-2 font-mono text-xs font-bold text-[#1E1410]">
         <span>
           Showing {pagedPosts.length} of {filteredPosts.length} articles
         </span>
@@ -381,10 +389,10 @@ export function BlogIndexPage({
                       setPage(p)
                       window.scrollTo({ top: 0, behavior: 'smooth' })
                     }}
-                    className={`h-10 min-w-[40px] border-2 border-[#1b150d] px-3 font-mono text-xs font-bold ${
+                    className={`h-10 min-w-[40px] border-2 border-[#1E1410] px-3 font-pixel text-[11px] ${
                       p === safePage
-                        ? 'bg-[#d8202a] text-white'
-                        : 'bg-white text-[#1b150d] hover:bg-[#1b150d] hover:text-white'
+                        ? 'bg-[#6E1D2B] text-[#FFFBF2]'
+                        : 'bg-[#FFFBF2] text-[#1E1410] hover:bg-[#1E1410] hover:text-[#FFFBF2]'
                     }`}
                   >
                     {p}
