@@ -333,7 +333,7 @@ export function Hero({
                   alt="Alok — Creator of Galaxy Android Gallery"
                   width={360}
                   height={357}
-                  className="pointer-events-none relative z-10 h-60 w-auto select-none object-contain drop-shadow-[0_8px_16px_rgba(30,20,16,0.22)] sm:h-72 lg:h-84"
+                  className="pointer-events-none relative z-10 h-60 w-auto select-none object-contain sm:h-72 lg:h-84"
                 />
                 <div className="mt-2 border-2 border-[#1E1410] bg-[#FFFBF2] px-3 py-1 font-pixel text-[10px] text-[#1E1410] shadow-[2px_2px_0px_#1E1410]">
                   ALOK · GALAXY CREATOR
